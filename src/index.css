@@ -66,22 +66,51 @@
     font-size: clamp(1rem, 1.55vw, 1.1875rem);
   }
 
-  /* 제목 뒤로 화면 폭 전체에 걸린 작은 줄조명 */
-  .fairy-lights {
-    position: absolute;
-    top: 0;
+  /* 제목은 화면 한가운데, 조명 트리는 바로 오른쪽에 둔다. 왼쪽을 트리 폭만큼 비워 가운데를 맞춘다 */
+  .bar-title {
+    --tree: clamp(50px, 25vw - 40px, 142px);
+    position: relative;
     left: 50%;
-    width: 100vw;
-    height: max(130px, 10.84vw);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: calc(100vw - 2rem);
+    padding: 0.75rem 0 0 var(--tree);
     transform: translateX(-50%);
+  }
+  /* 넓은 화면에서는 인사말 옆까지 내려와 제목 높이를 늘리지 않는다 */
+  .light-tree {
+    flex: none;
+    width: var(--tree);
+    margin-bottom: clamp(-30px, 640px - 100vw, 0px);
+    overflow: visible;
     pointer-events: none;
   }
-  .twinkle {
-    animation: twinkle 4s ease-in-out infinite;
+  /* 글자 뒤로 새어 나오는 빛. 간판 그림(1200x354)보다 사방 90px 크다 */
+  .title-glow {
+    position: absolute;
+    top: -25.4%;
+    left: -7.5%;
+    width: 115%;
+    max-width: none;
+    pointer-events: none;
   }
-  @keyframes twinkle {
-    50% {
-      opacity: 0.35;
+  /* 간판 조명과 트리가 함께 10초에 한 번, 0.5초 남짓 네온처럼 지지직거린다 */
+  .neon {
+    animation: neon 10s step-end infinite;
+  }
+  @keyframes neon {
+    0%, 92.8%, 95.2%, 97.6% {
+      opacity: 1;
+    }
+    92% {
+      opacity: 0.3;
+    }
+    94.2% {
+      opacity: 0.12;
+    }
+    96.6% {
+      opacity: 0.45;
     }
   }
 
@@ -182,7 +211,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .twinkle,
+  .neon,
   .flake,
   .sway {
     animation: none;

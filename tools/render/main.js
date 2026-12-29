@@ -244,5 +244,26 @@ window.trimImage = async (dataUrl) => {
   return trim(c).toDataURL("image/webp", 0.9);
 };
 
+// 간판 글자 뒤로 새어 나오는 빛. 완성된 간판 그림에서 초록 글자만 골라 번지게 한다 (둘레에 90px 여유)
+window.makeGlow = async (dataUrl) => {
+  const image = await createImageBitmap(await (await fetch(dataUrl)).blob());
+  const { width: w, height: h } = image, pad = 90;
+  const letters = new OffscreenCanvas(w, h), lc = letters.getContext("2d");
+  lc.drawImage(image, 0, 0);
+  const pixels = lc.getImageData(0, 0, w, h), d = pixels.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const x = (i / 4) % w, green = d[i + 3] > 200 && d[i] < 100 && d[i + 1] > d[i] + 12 && d[i + 1] < 140 && x < w * 0.9;
+    d.set([255, 176, 46, green ? 255 : 0], i);
+  }
+  lc.putImageData(pixels, 0, 0);
+  const canvas = document.createElement("canvas");
+  canvas.width = w + pad * 2; canvas.height = h + pad * 2;
+  const c = canvas.getContext("2d");
+  for (const [blur, alpha] of [[34, 0.75], [16, 0.65], [7, 0.55]]) {
+    c.filter = `blur(${blur}px)`; c.globalAlpha = alpha; c.drawImage(letters, pad, pad);
+  }
+  return canvas.toDataURL("image/webp", 0.85);
+};
+
 window.makePaper = makePaper;
 window.ready = true;
