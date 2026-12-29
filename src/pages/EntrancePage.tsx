@@ -1,15 +1,16 @@
 // 나무문이 열리며 입장하는 첫 화면 (별명과 음주 가능 여부 입력)
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
+import CocktailArt from "../components/CocktailArt";
 import { loadGuest, saveGuest } from "../lib/guest";
 
+// 색과 선만으로 그린 문 한 짝. 위쪽은 아치 창, 아래쪽은 네모 판
 function Door({ side }: { side: "left" | "right" }) {
   return (
-    <div className={`door door-${side}`}>
-      {["top-[7%]", "bottom-[7%]"].map((pos) => (
-        <img key={pos} src="/textures/hinge.webp" alt="" className={`brass ${pos} w-[78%] max-w-56 ${side === "left" ? "left-0" : "right-0 -scale-x-100"}`} />
-      ))}
-      <img src="/textures/handle.webp" alt="" className={`brass bottom-[1.5%] h-36 ${side === "left" ? "right-1" : "left-1"}`} />
+    <div className={`door door-${side}`} aria-hidden="true">
+      <span className="door-panel top-[5%] bottom-[46%] rounded-t-full" />
+      <span className="door-panel top-[58%] bottom-[5%]" />
+      <span className={`absolute top-[54%] size-5 rounded-full bg-cream shadow-md ${side === "left" ? "right-3" : "left-3"}`} />
     </div>
   );
 }
@@ -37,20 +38,22 @@ export default function EntrancePage() {
   }
 
   return (
-    <main className={`relative grid min-h-dvh place-items-center overflow-hidden bg-[radial-gradient(circle_at_center,#ffdf9e,#c9833c_45%,#3b2417)] px-5 py-10 perspective-distant ${opening ? "opening" : ""}`}>
-      <p className="absolute px-6 text-center font-menu text-2xl font-bold" aria-live="polite">
+    <main className={`relative grid min-h-dvh place-items-center overflow-hidden bg-cream px-5 py-8 perspective-distant ${opening ? "opening" : ""}`}>
+      <p className="absolute px-6 text-center font-cute text-3xl" aria-live="polite">
         {opening && `어서 오세요, ${nickname.trim()}님!`}
       </p>
       <Door side="left" />
       <Door side="right" />
 
-      <form onSubmit={enter} inert={opening} className={`paper z-10 w-full max-w-sm px-6 pt-9 pb-7 transition-opacity duration-300 [--tilt:-0.8deg] ${opening ? "opacity-0" : ""}`}>
-        <span className="tape" aria-hidden="true" />
-        <h1 className="text-center text-5xl leading-tight">
-          <span className="font-menu font-bold">지도리</span> <span className="font-script">Bar</span>
-        </h1>
+      <form onSubmit={enter} inert={opening} className={`poster z-10 w-full max-w-sm px-6 pt-6 pb-6 transition-opacity duration-300 ${opening ? "opacity-0" : ""}`}>
+        <h1 className="text-center font-cute text-5xl leading-tight">지도리 Bar</h1>
+        <div className="mt-4 flex items-end justify-center bg-[#F5CFC0] px-2 pt-2" aria-hidden="true">
+          {["blue-lagoon", "daiquiri", "june-bug"].map((id) => (
+            <CocktailArt key={id} id={id} name="" eager className="w-1/3" />
+          ))}
+        </div>
 
-        <label htmlFor="nickname" className="mt-6 block font-semibold">별명</label>
+        <label htmlFor="nickname" className="mt-5 block font-semibold">별명</label>
         <input
           id="nickname"
           value={nickname}
@@ -59,7 +62,7 @@ export default function EntrancePage() {
           required
           autoComplete="off"
           placeholder="뭐라고 불러 드릴까요?"
-          className="mt-2 h-12 w-full rounded-sm border-2 border-oak-dark bg-white/60 px-3 placeholder:text-ink/75"
+          className="mt-2 h-12 w-full rounded-xl border-2 border-cocoa bg-white px-4 placeholder:text-cocoa"
         />
 
         <fieldset className="mt-5">
@@ -68,14 +71,14 @@ export default function EntrancePage() {
             { value: true, text: "네, 마실 수 있어요" },
             { value: false, text: "아니요, 무알코올만 볼게요" },
           ].map(({ value, text }) => (
-            <label key={text} className="mt-2 flex min-h-11 cursor-pointer items-center gap-3 rounded-sm border-2 border-oak-dark/60 px-3 has-checked:border-ink has-checked:bg-oak/30">
+            <label key={text} className="mt-2 flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border-2 border-cocoa/50 px-4 has-checked:border-ink has-checked:bg-[#F5CFC0]/50">
               <input type="radio" name="adult" required checked={adult === value} onChange={() => setAdult(value)} className="size-5 accent-order" />
               {text}
             </label>
           ))}
         </fieldset>
 
-        <button className="mt-6 h-13 w-full rounded-sm order-button text-lg font-bold text-white">문 열고 들어가기</button>
+        <button className="mt-5 h-14 w-full rounded-full bg-order font-cute text-xl text-white">문 열고 들어가기</button>
       </form>
     </main>
   );

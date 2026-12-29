@@ -24,21 +24,28 @@ export default function CocktailPage() {
   return (
     <div className="mx-auto max-w-xl px-4 py-5">
       {/* 메뉴판에서 왔으면 보던 위치로 돌아간다 */}
-      <button onClick={() => (key === "default" ? navigate("/menu") : navigate(-1))} className="plank min-h-11 rounded-sm px-4 font-semibold shadow-md">
+      <button onClick={() => (key === "default" ? navigate("/menu") : navigate(-1))} className="min-h-11 rounded-full bg-poster px-4 font-semibold">
         ← 메뉴판으로
       </button>
 
-      <main className="paper mt-7 px-5 pt-8 pb-7 [--tilt:-0.4deg] sm:px-8">
-        <span className="tape" aria-hidden="true" />
-        <CocktailArt id={item.id} name={item.nameKo} eager className="mx-auto w-72 max-w-full" />
-        <p className="mt-3 text-center font-script text-4xl leading-tight">{item.nameEn}</p>
-        <h1 className="text-center font-menu text-3xl font-bold">{item.nameKo}</h1>
-        <p className="mt-3 text-center font-menu text-lg">“{item.bartenderNote}”</p>
+      <main className="poster mt-5 px-5 pt-7 pb-7 sm:px-8">
+        <h1 className="text-center font-cute text-4xl leading-tight text-balance">{item.nameKo}</h1>
+        <p className="mt-1 text-center font-cute text-lg text-cocoa">{item.nameEn}</p>
+        <div className="mt-5" style={{ background: item.panel }}>
+          <CocktailArt id={item.id} name={item.nameKo} eager className="mx-auto w-72 max-w-full pt-4 pb-3" />
+        </div>
+        <p className="mt-5 text-center font-cute text-xl text-balance">“{item.bartenderNote}”</p>
 
-        <dl className="mt-6 divide-y-2 divide-dashed divide-oak/60 [&>div]:py-4 [&_dt]:font-bold [&_dd]:mt-1">
+        <dl className="mt-6 divide-y divide-ink/40 border-y border-ink/40 [&>div]:py-4 [&_dt]:font-cute [&_dt]:text-xl [&_dd]:mt-1">
           <div>
             <dt>재료</dt>
-            <dd>{item.ingredientNames.join(", ")}</dd>
+            <dd>
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
+                {item.ingredientNames.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            </dd>
           </div>
           <div>
             <dt>맛</dt>
@@ -58,7 +65,7 @@ export default function CocktailPage() {
             <dd>
               <div className="mt-2 grid grid-cols-4 gap-1" aria-hidden="true">
                 {DRUNK_LEVELS.map((name, i) => (
-                  <span key={name} className={`h-3 rounded-full border border-oak-dark ${i <= level ? "bg-order" : ""}`} />
+                  <span key={name} className={`h-3 rounded-full border border-cocoa ${i <= level ? "bg-order" : ""}`} />
                 ))}
               </div>
               <p className="mt-2">취기 게이지: <strong>{DRUNK_LEVELS[level]}</strong></p>
@@ -81,7 +88,7 @@ export default function CocktailPage() {
         </dl>
 
         {/* TODO: 3단계에서 실제 주문으로 연결 */}
-        <button onClick={() => setNotice(true)} className="mt-3 h-13 w-full rounded-sm order-button text-lg font-bold text-white">
+        <button onClick={() => setNotice(true)} className="mt-6 h-14 w-full rounded-full bg-order font-cute text-xl text-white">
           이걸로 주문하기
         </button>
         <p role="status" className="mt-2 min-h-6 text-center">{notice && "주문 기능은 아직 준비 중이에요."}</p>

@@ -1,21 +1,20 @@
-/* 오크·종이 콜라주 디자인 토큰과 질감, 문 열림 연출 */
+/* 갈색 벽에 걸린 포스터 느낌의 색, 글꼴, 문 열림 연출 */
 @import "tailwindcss";
 
 @theme {
-  --color-oak: #b98a56;
-  --color-oak-dark: #6b4226;
-  --color-paper: #f6e9d2;
-  --color-ink: #3b2417;
-  --color-brass: #a87a2a;
-  --color-order: #8c2f2b;
-  --font-script: "Pinyon Script", cursive;
-  --font-menu: "Gowun Batang", serif;
+  --color-wall: #b48767;
+  --color-poster: #fcf8f0;
+  --color-cream: #fff8ec;
+  --color-ink: #33231a;
+  --color-cocoa: #6e5748;
+  --color-order: #b24a35;
+  --font-cute: "Jua", "Pretendard Variable", sans-serif;
   --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
 }
 
 @layer base {
   body {
-    background: var(--color-oak) url("/textures/oak.webp") 0 0 / 640px;
+    background: var(--color-wall);
     color: var(--color-ink);
     word-break: keep-all;
     overflow-wrap: anywhere;
@@ -24,100 +23,16 @@
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid var(--color-order);
+    outline: 3px solid var(--color-ink);
     outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* 종이만 기울이고 글자는 수평을 유지한다 */
-  .paper {
-    position: relative;
-    isolation: isolate;
-  }
-  .paper::before,
-  .paper::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    transform: rotate(var(--tilt, 0deg));
-  }
-  /* 손으로 뜬 종이. 마스크를 모르는 브라우저에서는 곧은 가장자리로 보인다 */
-  .paper::before {
-    z-index: -1;
-    background: var(--color-paper) url("/textures/paper.webp") 0 0 / 384px;
-    -webkit-mask-box-image: url("/textures/deckle.webp") 60 fill / 30px / 0 round;
-  }
-  /* 종이 그림자. 안쪽에도 종이를 깔아 마스크 조각 사이로 나무가 비치지 않게 한다 */
-  .paper::after {
-    z-index: -2;
-    inset: 7px;
-    background: var(--color-paper) url("/textures/paper.webp") -7px -7px / 384px;
-    box-shadow: 0 2px 3px 4px rgb(45 22 8 / 0.5), 0 7px 9px 2px rgb(45 22 8 / 0.3), 0 18px 26px -4px rgb(45 22 8 / 0.42);
-  }
-  .tape {
-    position: absolute;
-    top: -17px;
-    left: 50%;
-    width: 128px;
-    height: 37px;
-    background: var(--tape, url("/textures/tape-1.webp")) center / 100% 100%;
-    filter: drop-shadow(0 1px 1px rgb(45 22 8 / 0.3));
-    transform: translateX(-50%) rotate(var(--tape-tilt, -2.5deg));
-  }
-  .plank {
-    background: linear-gradient(rgb(52 25 10 / 0.8), rgb(44 20 8 / 0.86)), url("/textures/oak.webp") 0 0 / 640px;
-    color: var(--color-paper);
-  }
-  /* 네 귀퉁이를 황동 나사로 박은 간판 */
-  .signboard {
-    --screw: radial-gradient(circle 6px, #f3d78f, #c4933c 45%, #6b4a14 88%, transparent) no-repeat;
-    border-radius: 5px;
-    background:
-      var(--screw) 9px 9px / 13px 13px,
-      var(--screw) calc(100% - 9px) 9px / 13px 13px,
-      var(--screw) 9px calc(100% - 9px) / 13px 13px,
-      var(--screw) calc(100% - 9px) calc(100% - 9px) / 13px 13px,
-      linear-gradient(rgb(52 25 10 / 0.8), rgb(44 20 8 / 0.86)),
-      url("/textures/oak.webp") 0 0 / 640px;
-    box-shadow:
-      inset 0 2px 1px rgb(255 222 170 / 0.35), inset 0 -3px 3px rgb(15 6 2 / 0.6), inset 0 0 0 6px rgb(20 8 3 / 0.18),
-      0 2px 4px rgb(45 22 8 / 0.6), 0 14px 24px -4px rgb(45 22 8 / 0.5);
-  }
-  .shelf {
-    height: 26px;
-    background: url("/textures/shelf.webp") center / 100% 100%;
-    filter: drop-shadow(0 8px 7px rgb(45 22 8 / 0.42));
-  }
-  .order-button {
-    background: linear-gradient(#a03a33, #8c2f2b 45%, #772521);
-    box-shadow: inset 0 1px 0 rgb(255 215 195 / 0.45), inset 0 -2px 2px rgb(50 8 6 / 0.45), 0 2px 4px rgb(45 22 8 / 0.45);
-  }
-
-  .menu-list > li {
-    --tilt: -0.6deg;
-  }
-  .menu-list > li:nth-child(3n + 2) {
-    --tilt: 0.8deg;
-    --tape: url("/textures/tape-2.webp");
-    --tape-tilt: 2deg;
-  }
-  .menu-list > li:nth-child(3n) {
-    --tilt: 0.3deg;
-    --tape: url("/textures/tape-3.webp");
-    --tape-tilt: -1deg;
-  }
-  /* 그림 위치를 번갈아 둔다: 1열은 한 장씩, 2열은 줄마다 엇갈리게 */
-  @media (width < 48rem) {
-    .menu-list > li:nth-child(even) .menu-card {
-      flex-direction: row-reverse;
-    }
-  }
-  @media (width >= 48rem) {
-    .menu-list > li:nth-child(4n + 2) .menu-card,
-    .menu-list > li:nth-child(4n + 3) .menu-card {
-      flex-direction: row-reverse;
-    }
+  /* 벽에 걸린 포스터. 오른쪽 위에서 창빛이 옅게 든다 */
+  .poster {
+    background: linear-gradient(115deg, rgb(120 90 70 / 0.07), transparent 45%, #fff 62%, transparent 63%, #fff 70%, transparent 71%) var(--color-poster);
+    box-shadow: 0 1px 2px rgb(70 40 22 / 0.35), 0 8px 18px -4px rgb(70 40 22 / 0.4);
   }
 
   .door {
@@ -125,9 +40,16 @@
     top: 0;
     bottom: 0;
     width: 50%;
-    background: url("/textures/door.webp") center / 100% 100%;
-    box-shadow: 0 0 24px rgb(20 8 3 / 0.7);
+    background: var(--color-wall);
+    box-shadow: inset 0 0 0 1px rgb(90 55 33 / 0.55);
     transition: transform 1.3s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  .door-panel {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    background: #a97c5d;
+    box-shadow: inset 2px 3px 0 rgb(90 55 33 / 0.35), inset -2px -2px 0 rgb(255 240 220 / 0.25);
   }
   .door-left {
     left: 0;
@@ -142,10 +64,6 @@
   }
   .opening .door-right {
     transform: rotateY(105deg);
-  }
-  .brass {
-    position: absolute;
-    filter: drop-shadow(0 3px 3px rgb(20 8 3 / 0.65));
   }
 }
 

@@ -1,4 +1,4 @@
-// 칵테일 그림을 뽑아 public/drinks에 저장하는 명령: node tools/render/render.mjs [레시피id ...|textures] [--samples=300] [--out=폴더]
+// 칵테일 그림을 뽑아 public/drinks에 저장하는 명령: node tools/render/render.mjs [레시피id ...] [--samples=300] [--out=폴더]
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -10,10 +10,8 @@ const here = fileURLToPath(new URL(".", import.meta.url));
 const option = (name, fallback) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1] ?? fallback;
 const all = JSON.parse(readFileSync(join(here, "../../seed/recipes.json"), "utf8")).map((r) => r.id);
 const wanted = process.argv.slice(2).filter((a) => !a.startsWith("--"));
-const TEXTURES = ["oak", "paper", "deckle", "tape-1", "tape-2", "tape-3", "shelf", "door", "hinge", "handle"];
-const textures = wanted[0] === "textures";
-const ids = textures ? (wanted.length > 1 ? wanted.slice(1) : TEXTURES) : wanted.length ? wanted : all;
-const out = option("out", join(here, textures ? "../../public/textures" : "../../public/drinks"));
+const ids = wanted.length ? wanted : all;
+const out = option("out", join(here, "../../public/drinks"));
 mkdirSync(out, { recursive: true });
 
 const server = await createServer({ configFile: join(here, "vite.config.mjs") });
@@ -47,8 +45,7 @@ try {
   for (let i = 0; i < 80 && !(await run("window.ready === true")); i++) await sleep(250);
   for (const id of ids) {
     const start = Date.now();
-    const maker = !textures ? "renderDrink" : id === "hinge" || id === "handle" ? "renderBrass" : "renderTexture";
-    const url = await run(`${maker}(${JSON.stringify(id)}, ${Number(option("samples", 300))})`);
+    const url = await run(`renderDrink(${JSON.stringify(id)}, ${Number(option("samples", 300))})`);
     const bytes = Buffer.from(url.split(",")[1], "base64");
     writeFileSync(join(out, `${id}.webp`), bytes);
     console.log(id, `${Math.round(bytes.length / 1024)}KB`, `${((Date.now() - start) / 1000).toFixed(1)}초`);

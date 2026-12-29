@@ -325,36 +325,3 @@ export function buildDrink(recipe) {
   }
   return scene;
 }
-
-// 황동 경첩(가로 9.6 x 3)과 손잡이(가로 2.4 x 12)
-export function buildBrass(name) {
-  const group = new THREE.Group();
-  const brass = physical({ color: "#c08a35", metalness: 1, roughness: 0.27 });
-  const dark = physical({ color: "#7a5520", metalness: 1, roughness: 0.4 });
-  const put = (geometry, x, y, z, material = brass) => {
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.set(x, y, z);
-    group.add(mesh);
-    return mesh;
-  };
-  if (name === "hinge") {
-    const s = new THREE.Shape();
-    s.moveTo(-3.7, -0.95); s.lineTo(-3.7, 0.95);
-    s.bezierCurveTo(-1.5, 0.9, 0.5, 0.35, 2.4, 0.32);
-    s.bezierCurveTo(2.7, 0.95, 3.6, 0.95, 4.4, 0);
-    s.bezierCurveTo(3.6, -0.95, 2.7, -0.95, 2.4, -0.32);
-    s.bezierCurveTo(0.5, -0.35, -1.5, -0.9, -3.7, -0.95);
-    put(new THREE.ExtrudeGeometry(s, { depth: 0.12, bevelSize: 0.1, bevelThickness: 0.14, bevelSegments: 6, curveSegments: 40 }), 0, 0, 0);
-    group.rotation.set(0.24, -0.34, 0); // 판이 창문 조명을 받도록 기울인다
-    [-0.82, 0, 0.82].forEach((y) => put(new THREE.CapsuleGeometry(0.42, 0.1, 10, 40), -4.1, y, 0.35));
-    [[-3.0, 0.5], [-3.0, -0.5], [-0.9, 0], [3.1, 0]].forEach(([x, y]) => {
-      const head = put(new THREE.SphereGeometry(0.27, 32, 20), x, y, 0.24, dark);
-      head.scale.z = 0.45;
-    });
-  } else {
-    const profile = [[0, -5.3], [0.3, -5.25], [0.42, -4.95], [0.28, -4.6], [0.4, -4.3], [0.33, -3.6], [0.42, 0], [0.33, 3.6], [0.4, 4.3], [0.28, 4.6], [0.42, 4.95], [0.3, 5.25], [0, 5.3]];
-    put(new THREE.LatheGeometry(curve(profile, 160).map(v2), 64), 0, 0, 1);
-    [-4.45, 4.45].forEach((y) => put(new THREE.CylinderGeometry(0.72, 0.8, 0.3, 48), 0, y, 0).rotateX(Math.PI / 2));
-  }
-  return group;
-}

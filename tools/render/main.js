@@ -3,8 +3,7 @@ import * as THREE from "three/webgpu";
 import { WebGPUPathTracer } from "three-gpu-pathtracer/webgpu";
 import { TRANSMISSIVE_BACKGROUND_ENVIRONMENT } from "three-gpu-pathtracer/src/webgpu/constants.js";
 import recipes from "../../seed/recipes.json";
-import { buildBrass, buildDrink } from "./models.js";
-import { renderTexture } from "./textures.js";
+import { buildDrink } from "./models.js";
 import { addInk, paint } from "./painter.js";
 
 const W = 720, H = 864;
@@ -100,38 +99,4 @@ window.renderDrink = async (id, samples) => {
   return small.toDataURL("image/webp", 0.8);
 };
 
-// 문에 다는 황동 경첩과 손잡이
-window.renderBrass = async (name, samples) => {
-  const [w, h] = name === "hinge" ? [480, 150] : [120, 600];
-  const scene = new THREE.Scene();
-  scene.add(buildBrass(name));
-  const cam = new THREE.OrthographicCamera(-w / 100, w / 100, h / 100, -h / 100, 0.1, 50);
-  cam.position.set(0, 0, 20);
-  cam.updateMatrixWorld();
-  renderer.setSize(w, h, false);
-  renderer.setClearColor(0, 0);
-  scene.overrideMaterial = new THREE.MeshNormalMaterial();
-  renderer.render(scene, cam);
-  const mask = grab(w, h);
-  scene.overrideMaterial = null;
-  scene.background = new THREE.Color("#6d5530");
-  scene.environment = environment;
-  const pt = new WebGPUPathTracer(renderer);
-  Object.assign(pt, { dynamicLowRes: false, fadeDuration: 0, targetFrameTime: 60, maxSamples: samples, clampIndirect: 4 });
-  await pt.setScene(scene, cam);
-  while (!pt.complete) { pt.renderSample(); await frame(); }
-  pt.renderSample();
-  const image = grab(w, h);
-  for (let i = 3; i < image.data.length; i += 4) image.data[i] = mask.data[i];
-  const canvas = document.createElement("canvas");
-  canvas.width = w; canvas.height = h;
-  canvas.getContext("2d").putImageData(image, 0, 0);
-  const half = document.createElement("canvas");
-  half.width = w / 2; half.height = h / 2;
-  const c = half.getContext("2d");
-  c.imageSmoothingQuality = "high";
-  c.drawImage(canvas, 0, 0, w / 2, h / 2);
-  return half.toDataURL("image/webp", 0.9);
-};
-window.renderTexture = renderTexture;
 window.ready = true;

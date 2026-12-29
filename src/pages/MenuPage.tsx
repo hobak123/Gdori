@@ -19,7 +19,7 @@ function FilterRow({ title, options, selected, onSelect }: {
           key={key}
           aria-pressed={selected === key}
           onClick={() => onSelect(selected === key ? null : key)}
-          className="min-h-11 rounded-full border-2 border-paper/70 px-3.5 aria-pressed:border-paper aria-pressed:bg-paper aria-pressed:font-bold aria-pressed:text-ink"
+          className="min-h-11 rounded-full bg-poster px-3.5 aria-pressed:bg-ink aria-pressed:text-poster"
         >
           {label}
         </button>
@@ -47,13 +47,11 @@ export default function MenuPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
-      <header className="plank signboard px-5 pt-6 pb-7">
-        <h1 className="text-center text-5xl leading-tight">
-          <span className="font-menu font-bold">지도리</span> <span className="font-script">Bar</span>
-        </h1>
-        <p className="text-center font-menu text-lg">{guest.nickname}님, 오늘은 뭐로 드릴까요?</p>
+      <header className="pt-4">
+        <h1 className="text-center font-cute text-6xl leading-tight text-cream">지도리 Bar</h1>
+        <p className="text-center text-lg font-semibold">{guest.nickname}님, 오늘은 뭐로 드릴까요?</p>
         {guest.adult ? (
-          <div className="mt-4">
+          <div className="mt-5 sm:flex sm:justify-center sm:gap-10">
             <FilterRow title="맛" options={Object.entries(TASTES)} selected={taste} onSelect={(v) => select("taste", v)} />
             <FilterRow title="도수" options={Object.entries(STRENGTHS).map(([k, s]) => [k, s.label])} selected={strength} onSelect={(v) => select("strength", v)} />
           </div>
@@ -64,20 +62,17 @@ export default function MenuPage() {
 
       <main>
         {items.length === 0 && (
-          <div className="paper mt-9 px-6 py-8 text-center">
+          <div className="poster mt-8 px-6 py-8 text-center">
             <p>이 조합에 맞는 메뉴가 아직 없어요.</p>
             <button onClick={() => setParams({}, { replace: true })} className="mt-3 min-h-11 font-bold underline underline-offset-4">
               필터 지우고 전체 보기
             </button>
           </div>
         )}
-        <ul className="menu-list mt-9 grid gap-x-8 gap-y-9 md:grid-cols-2">
+        <ul className="mt-8 grid grid-cols-2 gap-4 pb-6 md:grid-cols-3 md:gap-9">
           {items.map((item, i) => (
-            <li key={item.id} className="flex flex-col">
-              <div className="flex-1">
-                <MenuCard item={item} eager={i < 2} />
-              </div>
-              <div className="shelf mt-5" aria-hidden="true" />
+            <li key={item.id}>
+              <MenuCard item={item} eager={i < 4} />
             </li>
           ))}
         </ul>
