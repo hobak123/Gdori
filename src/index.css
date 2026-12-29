@@ -11,7 +11,7 @@
 
 @layer base {
   body {
-    background: url("/petals.svg") 0 0 / 900px, url("/paper.webp") 0 0 / 300px, #fff;
+    background: url("/snow.svg") 0 0 / 900px, url("/paper.webp") 0 0 / 300px, #fff;
     background-blend-mode: normal, multiply;
     color: var(--color-ink);
     overflow-x: hidden;
@@ -67,6 +67,25 @@
     font-size: clamp(1rem, 1.55vw, 1.1875rem);
   }
 
+  /* 제목 뒤로 화면 폭 전체에 걸린 작은 줄조명 */
+  .fairy-lights {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: max(130px, 10.84vw);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .twinkle {
+    animation: twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
   /* 누른 자리의 탄산 기포. 떠오르다가 끝에서 커지며 터진다 */
   .fizz-bubble,
   .fizz-ring {
@@ -115,5 +134,11 @@
       transform: scale(1);
       opacity: 0;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle {
+    animation: none;
   }
 }

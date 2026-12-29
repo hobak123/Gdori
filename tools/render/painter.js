@@ -20,7 +20,7 @@ export function noiseField(w, h, cell, seed) {
 }
 
 // 네 방향 구역 중 색이 가장 고른 쪽의 평균을 택해 붓으로 칠한 면처럼 만든다 (Kuwahara)
-function brush({ data, width: w, height: h }, radius) {
+export function brush({ data, width: w, height: h }, radius) {
   const out = new Uint8ClampedArray(data.length);
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {

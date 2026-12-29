@@ -5,7 +5,8 @@ import { TRANSMISSIVE_BACKGROUND_ENVIRONMENT } from "three-gpu-pathtracer/src/we
 import recipes from "../../seed/recipes.json";
 import { buildBulb, buildDrink } from "./models.js";
 import { makePaper } from "./paper.js";
-import { addInk, paint } from "./painter.js";
+import { addInk, brush, noiseField, paint } from "./painter.js";
+import { buildTitle } from "./title.js";
 
 const W = 720, H = 864;
 const BACKDROP = 0.69; // 잔 뒤 배경의 밝기(선형값). 1보다 낮아야 흰 반사광이 구분된다
@@ -163,6 +164,59 @@ window.renderBulb = async (samples) => {
     c.filter = `blur(${blur / 2}px)`; c.globalAlpha = alpha; c.drawImage(hot, 0, 0);
   }
   return canvas.toDataURL("image/webp", 0.92);
+};
+
+// 겨울 간판
+window.renderTitle = async (samples) => {
+  const w = 1800, h = 640;
+  const scene = await buildTitle();
+  const cam = new THREE.OrthographicCamera(-9, 9, 5, -1.4, 0.1, 60);
+  cam.position.set(0, 0, 30);
+  cam.updateMatrixWorld();
+  const meshes = [];
+  scene.traverse((o) => o.isMesh && meshes.push(o));
+  renderer.setSize(w, h, false);
+  renderer.setClearColor(0, 0);
+  scene.overrideMaterial = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide });
+  renderer.render(scene, cam);
+  const mask = grab(w, h);
+  scene.overrideMaterial = null;
+
+  scene.background = new THREE.Color(BACKDROP, BACKDROP, BACKDROP);
+  scene.environment = environment;
+  const pt = new WebGPUPathTracer(renderer);
+  Object.assign(pt, { dynamicLowRes: false, fadeDuration: 0, targetFrameTime: 250, maxSamples: samples, maxBounces: 4, clampIndirect: 4 });
+  await pt.setScene(scene, cam);
+  while (!pt.complete) { pt.renderSample(); await frame(); }
+  pt.renderSample();
+  const raw = grab(w, h);
+
+  // 칵테일 그림과 같은 붓결과 종이 결을 입힌다
+  const painted = brush(raw, 2), px = painted.data;
+  const grain = noiseField(w, h, 2.3, 11), wash = noiseField(w, h, 46, 5);
+  for (let i = 0; i < w * h; i++) {
+    const k = i * 4, shade = 1.06 + (grain[i] - 0.5) * 0.06 + (wash[i] - 0.5) * 0.09;
+    for (let n = 0; n < 3; n++) px[k + n] = (px[k + n] * 0.6 + raw.data[k + n] * 0.4) * shade;
+    px[k + 3] = mask.data[k + 3];
+  }
+  const art = new OffscreenCanvas(w, h);
+  art.getContext("2d").putImageData(painted, 0, 0);
+  const shadow = new OffscreenCanvas(w, h), s = shadow.getContext("2d");
+  s.drawImage(art, 0, 0);
+  s.globalCompositeOperation = "source-in";
+  s.fillStyle = "#53687a"; s.fillRect(0, 0, w, h);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200; canvas.height = Math.round((h * 1200) / w);
+  const c = canvas.getContext("2d");
+  c.imageSmoothingQuality = "high";
+  c.scale(1200 / w, 1200 / w);
+  for (const [dx, dy, b, a] of [[-7, 12, 9, 0.28], [-2, 4, 3, 0.3]]) {
+    c.filter = `blur(${b}px)`; c.globalAlpha = a; c.drawImage(shadow, dx, dy);
+  }
+  c.filter = "none"; c.globalAlpha = 1;
+  c.drawImage(art, 0, 0);
+  return trim(canvas).toDataURL("image/webp", 0.9);
 };
 
 // 위아래 빈 곳을 잘라 카드 가운데에 놓이게 한다. 폭은 그대로 두어 잔끼리의 크기 비율을 지킨다
