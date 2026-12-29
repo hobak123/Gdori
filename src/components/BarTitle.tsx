@@ -1,30 +1,24 @@
-// 작은 줄조명이 걸린 '지도리 Bar' 겨울 간판 (제목 그림은 tools/render로 제작)
+// 작은 줄조명 한 줄이 걸린 '지도리 Bar' 겨울 간판 (제목 그림은 tools/render로 제작)
 import { useId } from "react";
 
-// 가는 전선 두 줄이 엇갈려 늘어진다: 지나는 점들의 [x, y]
-const WIRES = [
-  [[-20, 14], [150, 78], [330, 40], [480, 12], [700, 8], [860, 34], [1040, 88], [1220, 20]],
-  [[-20, 62], [120, 28], [290, 92], [430, 48], [600, 4], [770, 48], [930, 96], [1090, 30], [1220, 66]],
-];
+// 화면 위쪽에 걸린 전선. PEGS: 걸린 곳의 x, SAGS: 그 사이가 늘어진 깊이
+const PEGS = [-70, 185, 440, 760, 1015, 1270];
+const SAGS = [56, 56, 12, 56, 56];
+const TOP = -4, GAP = 42;
 
-// 점들을 부드럽게 잇는 곡선 위의 위치 (Catmull-Rom)
-function pointAt(points: number[][], at: number): [number, number] {
-  const i = Math.min(points.length - 2, Math.floor(at)), t = at - i;
-  const p = [i - 1, i, i + 1, i + 2].map((k) => points[Math.min(points.length - 1, Math.max(0, k))]);
-  const mix = (k: number) =>
-    0.5 * (2 * p[1][k] + (p[2][k] - p[0][k]) * t + (2 * p[0][k] - 5 * p[1][k] + 4 * p[2][k] - p[3][k]) * t ** 2 + (3 * p[1][k] - p[0][k] - 3 * p[2][k] + p[3][k]) * t ** 3);
-  return [mix(0), mix(1)];
-}
+// 줄이 제 무게로 늘어진 곡선 (현수선). u는 -1~1
+const hang = (sag: number, u: number) => TOP + (sag * (Math.cosh(1.5) - Math.cosh(1.5 * u))) / (Math.cosh(1.5) - 1);
 
-const wirePath = (points: number[][]) =>
-  "M" + Array.from({ length: (points.length - 1) * 12 + 1 }, (_, i) => pointAt(points, i / 12).map((v) => v.toFixed(1)).join(" ")).join("L");
-
-const lights = WIRES.flatMap((points, w) =>
-  Array.from({ length: (points.length - 1) * 4 }, (_, i) => {
-    const [x, y] = pointAt(points, (i + 0.5) / 4);
-    return { x, y: y + (i % 2 ? 3.5 : -3.5), wireY: y, size: [1, 0.78, 1.15, 0.88][(i + w) % 4], delay: -((i * 1.37 + w * 0.9) % 4) };
-  }),
-);
+const spans = SAGS.map((sag, i) => {
+  const from = PEGS[i], width = PEGS[i + 1] - from, count = Math.round(width / GAP);
+  const at = (t: number) => ({ x: from + width * t, y: hang(sag, t * 2 - 1) });
+  return {
+    path: "M" + Array.from({ length: 25 }, (_, k) => at(k / 24)).map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("L"),
+    bulbs: Array.from({ length: count }, (_, k) => ({ ...at((k + 0.5) / count), delay: -((k * 1.37 + i * 0.9) % 4) })),
+  };
+});
+const wire = spans.map((s) => s.path).join("");
+const bulbs = spans.flatMap((s) => s.bulbs);
 
 function FairyLights() {
   const id = useId();
@@ -37,15 +31,13 @@ function FairyLights() {
           <stop offset="1" stopColor="#FFD98F" stopOpacity="0" />
         </radialGradient>
       </defs>
-      {WIRES.map((points, i) => (
-        <path key={i} d={wirePath(points)} fill="none" stroke="#A9855A" strokeWidth="1.1" />
-      ))}
-      {lights.map(({ x, y, wireY, size, delay }, i) => (
-        <g key={i}>
-          <path d={`M${x} ${wireY}V${y}`} stroke="#A9855A" strokeWidth="1.1" />
-          <circle className="twinkle" style={{ animationDelay: `${delay}s` }} cx={x} cy={y} r={19 * size} fill={`url(#${id})`} />
-          <ellipse cx={x} cy={y} rx={2.7 * size} ry={3.5 * size} fill="#FFD36B" stroke="#E79A2C" strokeWidth=".7" />
-          <circle cx={x - 0.5} cy={y - 0.8} r={1.3 * size} fill="#FFFBEA" />
+      <path d={wire} fill="none" stroke="#6B5F48" strokeWidth="1.2" strokeLinejoin="round" />
+      {bulbs.map(({ x, y, delay }, i) => (
+        <g key={i} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
+          <circle className="twinkle" style={{ animationDelay: `${delay}s` }} cy="9" r="22" fill={`url(#${id})`} />
+          <rect x="-1.8" y="0" width="3.6" height="4.6" rx="0.8" fill="#5A4F38" />
+          <path d="M-1.8 4.4C-4 7 -3.9 10.8 0 14.4C3.9 10.8 4 7 1.8 4.4Z" fill="#FFD063" stroke="#E79A2C" strokeWidth=".6" />
+          <ellipse cx="-0.5" cy="8.2" rx="1.3" ry="2.2" fill="#FFFBEA" />
         </g>
       ))}
     </svg>
