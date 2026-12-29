@@ -46,9 +46,8 @@ export default function EntrancePage() {
 
       <form onSubmit={enter} inert={opening} className={`paper z-10 w-full max-w-sm px-6 pt-9 pb-7 transition-opacity duration-300 [--tilt:-0.8deg] ${opening ? "opacity-0" : ""}`}>
         <span className="tape" aria-hidden="true" />
-        <h1 className="text-center">
-          <span className="block font-script text-6xl leading-tight">Jidori Bar</span>
-          <span className="font-menu text-lg font-bold">지도리 바</span>
+        <h1 className="text-center text-5xl leading-tight">
+          <span className="font-menu font-bold">지도리</span> <span className="font-script">Bar</span>
         </h1>
 
         <label htmlFor="nickname" className="mt-6 block font-semibold">별명</label>

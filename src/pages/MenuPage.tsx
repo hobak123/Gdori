@@ -48,7 +48,9 @@ export default function MenuPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
       <header className="plank rounded-sm px-5 pt-5 pb-6 shadow-xl">
-        <h1 className="text-center font-script text-6xl leading-tight">Jidori Bar</h1>
+        <h1 className="text-center text-5xl leading-tight">
+          <span className="font-menu font-bold">지도리</span> <span className="font-script">Bar</span>
+        </h1>
         <p className="text-center font-menu text-lg">{guest.nickname}님, 오늘은 뭐로 드릴까요?</p>
         {guest.adult ? (
           <div className="mt-4">
