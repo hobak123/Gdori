@@ -125,15 +125,6 @@
     overflow: hidden;
     pointer-events: none;
   }
-  .flake {
-    position: absolute;
-    top: 0;
-    animation: snow-fall linear infinite;
-  }
-  .sway {
-    display: block;
-    animation: snow-sway ease-in-out infinite alternate;
-  }
   .drift {
     position: absolute;
     bottom: 0;
@@ -142,23 +133,6 @@
     max-width: none;
     transform: translateX(-50%);
   }
-  @keyframes snow-fall {
-    from {
-      transform: translateY(-40px);
-    }
-    to {
-      transform: translateY(100vh);
-    }
-  }
-  @keyframes snow-sway {
-    from {
-      transform: translateX(calc(var(--drift) * -1));
-    }
-    to {
-      transform: translateX(var(--drift)) rotate(var(--turn));
-    }
-  }
-
   /* 누른 자리의 탄산 기포. 떠오르다가 끝에서 커지며 터진다 */
   .fizz-bubble,
   .fizz-ring {
@@ -211,12 +185,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .neon,
-  .flake,
-  .sway {
+  .neon {
     animation: none;
-  }
-  .flake {
-    transform: translateY(var(--rest));
   }
 }
