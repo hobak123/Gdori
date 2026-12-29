@@ -29,8 +29,7 @@ export default function CocktailPage() {
       </button>
 
       <main className="px-1 pt-2 pb-6">
-        <h1 className="text-center font-title text-4xl leading-tight text-balance">{item.nameKo}</h1>
-        <p className="mt-1 text-center font-title text-lg text-cocoa">{item.nameEn}</p>
+        <h1 className="border-b border-ink/30 pb-3 text-center font-title text-4xl leading-tight text-balance">{item.nameKo}</h1>
         <div className="mt-5 flex flex-wrap gap-x-8 gap-y-5">
           <CocktailArt id={item.id} name={item.nameKo} className="max-h-[34rem] w-0 min-w-0 flex-[1_1_18rem] self-start" />
           <div className="min-w-0 flex-[1_1_18rem]">
