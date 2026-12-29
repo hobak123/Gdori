@@ -24,16 +24,14 @@ export default function CocktailPage() {
   return (
     <div className="mx-auto max-w-xl px-4 py-5">
       {/* 메뉴판에서 왔으면 보던 위치로 돌아간다 */}
-      <button onClick={() => (key === "default" ? navigate("/menu") : navigate(-1))} className="min-h-11 rounded-full bg-poster px-4 font-semibold">
+      <button onClick={() => (key === "default" ? navigate("/menu") : navigate(-1))} className="min-h-11 rounded-full border border-cocoa/50 bg-white px-4 font-semibold">
         ← 메뉴판으로
       </button>
 
-      <main className="poster mt-5 px-5 pt-7 pb-7 sm:px-8">
+      <main className="paper mt-5 px-5 pt-7 pb-7 sm:px-8">
         <h1 className="text-center font-cute text-4xl leading-tight text-balance">{item.nameKo}</h1>
         <p className="mt-1 text-center font-cute text-lg text-cocoa">{item.nameEn}</p>
-        <div className="mt-5" style={{ background: item.panel }}>
-          <CocktailArt id={item.id} name={item.nameKo} eager className="mx-auto w-72 max-w-full pt-4 pb-3" />
-        </div>
+        <CocktailArt id={item.id} name={item.nameKo} panel={item.panel} eager className="mt-5 w-full p-4" />
         <p className="mt-5 text-center font-cute text-xl text-balance">“{item.bartenderNote}”</p>
 
         <dl className="mt-6 divide-y divide-ink/40 border-y border-ink/40 [&>div]:py-4 [&_dt]:font-cute [&_dt]:text-xl [&_dd]:mt-1">

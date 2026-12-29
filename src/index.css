@@ -1,10 +1,8 @@
-/* 갈색 벽에 걸린 포스터 느낌의 색, 글꼴, 문 열림 연출 */
+/* 아이보리 바탕과 질감 있는 종이 카드의 색, 글꼴 */
 @import "tailwindcss";
 
 @theme {
-  --color-wall: #b48767;
-  --color-poster: #fcf8f0;
-  --color-cream: #fff8ec;
+  --color-ivory: #f6f0e3;
   --color-ink: #33231a;
   --color-cocoa: #6e5748;
   --color-order: #b24a35;
@@ -14,7 +12,7 @@
 
 @layer base {
   body {
-    background: var(--color-wall);
+    background: var(--color-ivory);
     color: var(--color-ink);
     word-break: keep-all;
     overflow-wrap: anywhere;
@@ -29,47 +27,16 @@
 }
 
 @layer components {
-  /* 벽에 걸린 포스터. 오른쪽 위에서 창빛이 옅게 든다 */
-  .poster {
-    background: linear-gradient(115deg, rgb(120 90 70 / 0.07), transparent 45%, #fff 62%, transparent 63%, #fff 70%, transparent 71%) var(--color-poster);
-    box-shadow: 0 1px 2px rgb(70 40 22 / 0.35), 0 8px 18px -4px rgb(70 40 22 / 0.4);
+  /* 도톰한 종이. 위쪽 모서리는 빛을 받고 아래로 옅은 그림자가 진다 */
+  .paper {
+    background: #faf6ee url("/paper.webp") 0 0 / 280px;
+    border-radius: 3px;
+    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(110 87 72 / 0.18), 0 1px 2px rgb(90 65 45 / 0.28), 0 6px 14px -4px rgb(90 65 45 / 0.25);
   }
-
-  .door {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 50%;
-    background: var(--color-wall);
-    box-shadow: inset 0 0 0 1px rgb(90 55 33 / 0.55);
-    transition: transform 1.3s cubic-bezier(0.5, 0, 0.2, 1);
-  }
-  .door-panel {
-    position: absolute;
-    left: 12%;
-    right: 12%;
-    background: #a97c5d;
-    box-shadow: inset 2px 3px 0 rgb(90 55 33 / 0.35), inset -2px -2px 0 rgb(255 240 220 / 0.25);
-  }
-  .door-left {
-    left: 0;
-    transform-origin: left;
-  }
-  .door-right {
-    right: 0;
-    transform-origin: right;
-  }
-  .opening .door-left {
-    transform: rotateY(-105deg);
-  }
-  .opening .door-right {
-    transform: rotateY(105deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
+  /* 종이 결이 비치는 색면 */
+  .tinted-paper {
+    background-image: url("/paper.webp");
+    background-size: 280px;
+    background-blend-mode: multiply;
   }
 }

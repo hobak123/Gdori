@@ -4,6 +4,7 @@ import { WebGPUPathTracer } from "three-gpu-pathtracer/webgpu";
 import { TRANSMISSIVE_BACKGROUND_ENVIRONMENT } from "three-gpu-pathtracer/src/webgpu/constants.js";
 import recipes from "../../seed/recipes.json";
 import { buildDrink } from "./models.js";
+import { makePaper } from "./paper.js";
 import { addInk, paint } from "./painter.js";
 
 const W = 720, H = 864;
@@ -99,4 +100,5 @@ window.renderDrink = async (id, samples) => {
   return small.toDataURL("image/webp", 0.8);
 };
 
+window.makePaper = makePaper;
 window.ready = true;

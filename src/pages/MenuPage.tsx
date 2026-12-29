@@ -19,7 +19,7 @@ function FilterRow({ title, options, selected, onSelect }: {
           key={key}
           aria-pressed={selected === key}
           onClick={() => onSelect(selected === key ? null : key)}
-          className="min-h-11 rounded-full bg-poster px-3.5 aria-pressed:bg-ink aria-pressed:text-poster"
+          className="min-h-11 rounded-full border border-cocoa/50 bg-white px-3.5 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
         >
           {label}
         </button>
@@ -48,7 +48,7 @@ export default function MenuPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
       <header className="pt-4">
-        <h1 className="text-center font-cute text-6xl leading-tight text-cream">지도리 Bar</h1>
+        <h1 className="text-center font-cute text-5xl leading-tight">지도리 Bar</h1>
         <p className="text-center text-lg font-semibold">{guest.nickname}님, 오늘은 뭐로 드릴까요?</p>
         {guest.adult ? (
           <div className="mt-5 sm:flex sm:justify-center sm:gap-10">
@@ -62,17 +62,17 @@ export default function MenuPage() {
 
       <main>
         {items.length === 0 && (
-          <div className="poster mt-8 px-6 py-8 text-center">
+          <div className="paper mt-8 px-6 py-8 text-center">
             <p>이 조합에 맞는 메뉴가 아직 없어요.</p>
             <button onClick={() => setParams({}, { replace: true })} className="mt-3 min-h-11 font-bold underline underline-offset-4">
               필터 지우고 전체 보기
             </button>
           </div>
         )}
-        <ul className="mt-8 grid grid-cols-2 gap-4 pb-6 md:grid-cols-3 md:gap-9">
+        <ul className="mt-7 grid gap-4 pb-8 md:grid-cols-2 md:gap-6">
           {items.map((item, i) => (
             <li key={item.id}>
-              <MenuCard item={item} eager={i < 4} />
+              <MenuCard item={item} eager={i < 3} />
             </li>
           ))}
         </ul>

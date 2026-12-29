@@ -29,9 +29,9 @@ export type TasteKey = keyof typeof TASTES;
 
 export const STRENGTHS = {
   none: { label: "무알코올", match: (abv: number) => abv === 0 },
-  light: { label: "가볍게 (1~7%)", match: (abv: number) => abv > 0 && abv <= 7 },
-  medium: { label: "적당히 (8~14%)", match: (abv: number) => abv >= 8 && abv < 15 },
-  strong: { label: "진하게 (15%~)", match: (abv: number) => abv >= 15 },
+  light: { label: "가볍게 (1~7도)", match: (abv: number) => abv > 0 && abv <= 7 },
+  medium: { label: "적당히 (8~14도)", match: (abv: number) => abv >= 8 && abv < 15 },
+  strong: { label: "진하게 (15도~)", match: (abv: number) => abv >= 15 },
 };
 export type StrengthKey = keyof typeof STRENGTHS;
 
@@ -45,10 +45,10 @@ export function filterMenu(items: MenuItem[], taste: string | null, strength: st
 
 export function tasteLine(item: MenuItem): string {
   const strong = (Object.keys(TASTES) as TasteKey[]).filter((k) => item.taste[k] >= 3).map((k) => TASTES[k]);
-  return [...strong, item.taste.tags[0]].join(" · ");
+  return [...item.taste.tags, ...strong].join(", ");
 }
 
-export const abvText = (abv: number) => (abv === 0 ? "무알코올" : `약 ${abv}%`);
+export const abvText = (abv: number) => (abv === 0 ? "무알코올" : `약 ${abv}도`);
 
 export const DRUNK_LEVELS = ["말짱함", "볼 빨개짐", "노래 시작", "내일의 나에게 맡김"];
 export const drunkLevel = (abv: number) => (abv === 0 ? 0 : abv <= 7 ? 1 : abv < 15 ? 2 : 3);
