@@ -19,6 +19,11 @@ test("샘플 9종의 도수가 PRD 표와 같다", () => {
   expect(Object.fromEntries(menu.map((m) => [m.id, m.abv]))).toEqual(PRD_ABV);
 });
 
+test("모든 메뉴에 칵테일 그림이 있다", () => {
+  const files = Object.keys(import.meta.glob("/public/drinks/*.webp"));
+  expect(menu.filter((m) => !files.includes(`/public/drinks/${m.id}.webp`)).map((m) => m.id)).toEqual([]);
+});
+
 test("무알코올 필터는 신데렐라만 남긴다", () => {
   expect(filterMenu(menu, null, "none").map((m) => m.id)).toEqual(["cinderella"]);
 });

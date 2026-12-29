@@ -15,7 +15,7 @@
 
 @layer base {
   body {
-    background: var(--color-oak) url("/oak.webp");
+    background: var(--color-oak) url("/textures/oak.webp") 0 0 / 640px;
     color: var(--color-ink);
     word-break: keep-all;
     overflow-wrap: anywhere;
@@ -35,36 +35,63 @@
     position: relative;
     isolation: isolate;
   }
-  .paper::before {
+  .paper::before,
+  .paper::after {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: -1;
-    background: var(--color-paper) url("/paper.webp");
-    border-radius: 3px;
-    box-shadow: 0 1px 1px rgb(59 36 23 / 0.35), 0 10px 22px -6px rgb(59 36 23 / 0.55);
     transform: rotate(var(--tilt, 0deg));
+  }
+  /* 손으로 뜬 종이. 마스크를 모르는 브라우저에서는 곧은 가장자리로 보인다 */
+  .paper::before {
+    z-index: -1;
+    background: var(--color-paper) url("/textures/paper.webp") 0 0 / 384px;
+    -webkit-mask-box-image: url("/textures/deckle.webp") 60 fill / 30px / 0 round;
+  }
+  /* 종이 그림자. 안쪽에도 종이를 깔아 마스크 조각 사이로 나무가 비치지 않게 한다 */
+  .paper::after {
+    z-index: -2;
+    inset: 7px;
+    background: var(--color-paper) url("/textures/paper.webp") -7px -7px / 384px;
+    box-shadow: 0 2px 3px 4px rgb(45 22 8 / 0.5), 0 7px 9px 2px rgb(45 22 8 / 0.3), 0 18px 26px -4px rgb(45 22 8 / 0.42);
   }
   .tape {
     position: absolute;
-    top: -12px;
+    top: -17px;
     left: 50%;
-    width: 92px;
-    height: 25px;
-    background: rgb(233 208 150 / 0.88);
-    box-shadow: 0 1px 2px rgb(59 36 23 / 0.25);
-    clip-path: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 3% 100%, 97% 100%, 100% 80%, 97% 60%, 100% 40%, 97% 20%, 100% 0);
-    transform: translateX(-50%) rotate(-3deg);
+    width: 128px;
+    height: 37px;
+    background: var(--tape, url("/textures/tape-1.webp")) center / 100% 100%;
+    filter: drop-shadow(0 1px 1px rgb(45 22 8 / 0.3));
+    transform: translateX(-50%) rotate(var(--tape-tilt, -2.5deg));
   }
   .plank {
-    background: linear-gradient(rgb(66 36 18 / 0.66), rgb(66 36 18 / 0.66)), url("/oak.webp");
+    background: linear-gradient(rgb(52 25 10 / 0.8), rgb(44 20 8 / 0.86)), url("/textures/oak.webp") 0 0 / 640px;
     color: var(--color-paper);
   }
+  /* 네 귀퉁이를 황동 나사로 박은 간판 */
+  .signboard {
+    --screw: radial-gradient(circle 6px, #f3d78f, #c4933c 45%, #6b4a14 88%, transparent) no-repeat;
+    border-radius: 5px;
+    background:
+      var(--screw) 9px 9px / 13px 13px,
+      var(--screw) calc(100% - 9px) 9px / 13px 13px,
+      var(--screw) 9px calc(100% - 9px) / 13px 13px,
+      var(--screw) calc(100% - 9px) calc(100% - 9px) / 13px 13px,
+      linear-gradient(rgb(52 25 10 / 0.8), rgb(44 20 8 / 0.86)),
+      url("/textures/oak.webp") 0 0 / 640px;
+    box-shadow:
+      inset 0 2px 1px rgb(255 222 170 / 0.35), inset 0 -3px 3px rgb(15 6 2 / 0.6), inset 0 0 0 6px rgb(20 8 3 / 0.18),
+      0 2px 4px rgb(45 22 8 / 0.6), 0 14px 24px -4px rgb(45 22 8 / 0.5);
+  }
   .shelf {
-    height: 14px;
-    border-radius: 2px;
-    background: linear-gradient(#8a5a35, #6b4226 35%, #4f2e19);
-    box-shadow: 0 7px 9px -3px rgb(40 22 10 / 0.55);
+    height: 26px;
+    background: url("/textures/shelf.webp") center / 100% 100%;
+    filter: drop-shadow(0 8px 7px rgb(45 22 8 / 0.42));
+  }
+  .order-button {
+    background: linear-gradient(#a03a33, #8c2f2b 45%, #772521);
+    box-shadow: inset 0 1px 0 rgb(255 215 195 / 0.45), inset 0 -2px 2px rgb(50 8 6 / 0.45), 0 2px 4px rgb(45 22 8 / 0.45);
   }
 
   .menu-list > li {
@@ -72,9 +99,13 @@
   }
   .menu-list > li:nth-child(3n + 2) {
     --tilt: 0.8deg;
+    --tape: url("/textures/tape-2.webp");
+    --tape-tilt: 2deg;
   }
   .menu-list > li:nth-child(3n) {
     --tilt: 0.3deg;
+    --tape: url("/textures/tape-3.webp");
+    --tape-tilt: -1deg;
   }
   /* 그림 위치를 번갈아 둔다: 1열은 한 장씩, 2열은 줄마다 엇갈리게 */
   @media (width < 48rem) {
@@ -94,8 +125,8 @@
     top: 0;
     bottom: 0;
     width: 50%;
-    background: linear-gradient(rgb(66 36 18 / 0.35), rgb(66 36 18 / 0.5)), url("/oak.webp");
-    box-shadow: inset 0 0 0 10px rgb(66 36 18 / 0.45), inset 0 0 40px rgb(40 22 10 / 0.5);
+    background: url("/textures/door.webp") center / 100% 100%;
+    box-shadow: 0 0 24px rgb(20 8 3 / 0.7);
     transition: transform 1.3s cubic-bezier(0.5, 0, 0.2, 1);
   }
   .door-left {
@@ -114,8 +145,7 @@
   }
   .brass {
     position: absolute;
-    background: linear-gradient(110deg, #7d5819, #e2bd6b 45%, #a87a2a 60%, #6e4c14);
-    box-shadow: 0 2px 4px rgb(40 22 10 / 0.6);
+    filter: drop-shadow(0 3px 3px rgb(20 8 3 / 0.65));
   }
 }
 

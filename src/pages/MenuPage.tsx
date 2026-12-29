@@ -19,7 +19,7 @@ function FilterRow({ title, options, selected, onSelect }: {
           key={key}
           aria-pressed={selected === key}
           onClick={() => onSelect(selected === key ? null : key)}
-          className="min-h-11 rounded-full border-2 border-paper/70 px-4 aria-pressed:border-paper aria-pressed:bg-paper aria-pressed:font-bold aria-pressed:text-ink"
+          className="min-h-11 rounded-full border-2 border-paper/70 px-3.5 aria-pressed:border-paper aria-pressed:bg-paper aria-pressed:font-bold aria-pressed:text-ink"
         >
           {label}
         </button>
@@ -47,7 +47,7 @@ export default function MenuPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
-      <header className="plank rounded-sm px-5 pt-5 pb-6 shadow-xl">
+      <header className="plank signboard px-5 pt-6 pb-7">
         <h1 className="text-center text-5xl leading-tight">
           <span className="font-menu font-bold">지도리</span> <span className="font-script">Bar</span>
         </h1>
@@ -72,12 +72,12 @@ export default function MenuPage() {
           </div>
         )}
         <ul className="menu-list mt-9 grid gap-x-8 gap-y-9 md:grid-cols-2">
-          {items.map((item) => (
+          {items.map((item, i) => (
             <li key={item.id} className="flex flex-col">
               <div className="flex-1">
-                <MenuCard item={item} />
+                <MenuCard item={item} eager={i < 2} />
               </div>
-              <div className="shelf mt-6" aria-hidden="true" />
+              <div className="shelf mt-5" aria-hidden="true" />
             </li>
           ))}
         </ul>

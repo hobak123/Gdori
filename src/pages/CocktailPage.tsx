@@ -30,7 +30,7 @@ export default function CocktailPage() {
 
       <main className="paper mt-7 px-5 pt-8 pb-7 [--tilt:-0.4deg] sm:px-8">
         <span className="tape" aria-hidden="true" />
-        <CocktailArt visual={item.visual} garnish={item.garnish} label={`${item.nameKo} 그림`} className="mx-auto w-60" />
+        <CocktailArt id={item.id} name={item.nameKo} eager className="mx-auto w-72 max-w-full" />
         <p className="mt-3 text-center font-script text-4xl leading-tight">{item.nameEn}</p>
         <h1 className="text-center font-menu text-3xl font-bold">{item.nameKo}</h1>
         <p className="mt-3 text-center font-menu text-lg">“{item.bartenderNote}”</p>
@@ -81,7 +81,7 @@ export default function CocktailPage() {
         </dl>
 
         {/* TODO: 3단계에서 실제 주문으로 연결 */}
-        <button onClick={() => setNotice(true)} className="mt-3 h-13 w-full rounded-sm bg-order text-lg font-bold text-white">
+        <button onClick={() => setNotice(true)} className="mt-3 h-13 w-full rounded-sm order-button text-lg font-bold text-white">
           이걸로 주문하기
         </button>
         <p role="status" className="mt-2 min-h-6 text-center">{notice && "주문 기능은 아직 준비 중이에요."}</p>

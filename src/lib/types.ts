@@ -13,12 +13,13 @@ export type IngredientType = {
 export type GlassId = "highball" | "rocks" | "hurricane" | "coupe" | "martini";
 export type GarnishId = "lemon" | "lime" | "orange" | "cherry" | "pineapple" | "coffee-beans";
 
+// tools/render가 칵테일 그림을 만들 때 쓰는 값
 export type Visual = {
   glass: GlassId;
   colors: string[]; // 위에서 아래 순서
   ice: "cubes" | "crushed" | "none";
   topping: "fizz" | "foam" | "none";
-  backdrop: string; // 그림 뒤에 붙이는 색종이 색
+  clarity: number; // 술의 투명한 정도. 0 불투명 ~ 1 맑음
 };
 
 export type Recipe = {

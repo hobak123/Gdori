@@ -6,10 +6,10 @@ import { loadGuest, saveGuest } from "../lib/guest";
 function Door({ side }: { side: "left" | "right" }) {
   return (
     <div className={`door door-${side}`}>
-      {["top-[14%]", "bottom-[14%]"].map((pos) => (
-        <span key={pos} className={`brass ${pos} h-5 w-[38%] ${side === "left" ? "left-0 rounded-r-full" : "right-0 rounded-l-full"}`} />
+      {["top-[7%]", "bottom-[7%]"].map((pos) => (
+        <img key={pos} src="/textures/hinge.webp" alt="" className={`brass ${pos} w-[78%] max-w-56 ${side === "left" ? "left-0" : "right-0 -scale-x-100"}`} />
       ))}
-      <span className={`brass top-[80%] h-20 w-3 rounded-full ${side === "left" ? "right-4" : "left-4"}`} />
+      <img src="/textures/handle.webp" alt="" className={`brass bottom-[1.5%] h-36 ${side === "left" ? "right-1" : "left-1"}`} />
     </div>
   );
 }
@@ -75,7 +75,7 @@ export default function EntrancePage() {
           ))}
         </fieldset>
 
-        <button className="mt-6 h-13 w-full rounded-sm bg-order text-lg font-bold text-white">문 열고 들어가기</button>
+        <button className="mt-6 h-13 w-full rounded-sm order-button text-lg font-bold text-white">문 열고 들어가기</button>
       </form>
     </main>
   );
