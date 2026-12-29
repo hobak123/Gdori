@@ -31,9 +31,9 @@ export default function LightTree() {
     <svg viewBox="0 0 200 222" className="light-tree" aria-hidden="true">
       <defs>
         <radialGradient id={`${id}glow`}>
-          <stop offset="0" stopColor="#FFB02E" stopOpacity=".85" />
-          <stop offset=".35" stopColor="#FFC357" stopOpacity=".4" />
-          <stop offset="1" stopColor="#FFDC94" stopOpacity="0" />
+          <stop offset="0" stopColor="#FFE23D" stopOpacity="1" />
+          <stop offset=".4" stopColor="#FFC20A" stopOpacity=".6" />
+          <stop offset="1" stopColor="#FF9A00" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`${id}ball`} cx=".35" cy=".3" r=".75">
           <stop offset="0" stopColor="#FF8B80" />
@@ -53,16 +53,16 @@ export default function LightTree() {
       <polygon points={star(24, 11)} fill="#F6E8C8" stroke="#D9B467" strokeWidth="1.6" strokeLinejoin="round" />
 
       <g className="neon">
-        <circle cx="100" cy="25" r="40" fill={`url(#${id}glow)`} opacity=".6" />
-        <polygon points={star(21, 9.5)} fill="#FFE7A6" />
+        <circle cx="100" cy="25" r="40" fill={`url(#${id}glow)`} opacity=".85" />
+        <polygon points={star(21, 9.5)} fill="#FFE04A" />
         {bulbs.map(([x, y], i) => (
           <circle key={i} cx={x} cy={y} r={[13, 10.5, 14.5][i % 3]} fill={`url(#${id}glow)`} />
         ))}
         {bulbs.map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r="2.9" fill="#FFF7DC" stroke="#FFB937" strokeWidth="1.1" />
+          <circle key={i} cx={x} cy={y} r="3.1" fill="#FFFEF0" stroke="#FFC400" strokeWidth="1.1" />
         ))}
         {starBulbs.map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r="2.3" fill="#FFFDF2" stroke="#FFC04A" strokeWidth=".9" />
+          <circle key={i} cx={x} cy={y} r="2.3" fill="#FFFFFF" stroke="#FFB300" strokeWidth=".9" />
         ))}
       </g>
 

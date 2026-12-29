@@ -5,7 +5,7 @@ export default function BarTitle() {
   return (
     <div className="bar-title">
       <h1 className="relative min-w-0 flex-[0_1_26rem]">
-        <img src="/glow.webp" alt="" className="neon title-glow" />
+        <img src="/glow.webp?bright" alt="" className="neon title-glow" />
         <img src="/title.webp" width={1200} height={354} alt="지도리 Bar" className="relative h-auto w-full" />
       </h1>
       <LightTree />
