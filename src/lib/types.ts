@@ -31,6 +31,7 @@ export type Recipe = {
   method: "build" | "shake" | "stir";
   steps: string[];
   taste: { sweet: number; sour: number; bitter: number; tags: string[] };
+  description: string; // 메뉴판의 맛 설명. 주재료를 나열하고 직관적인 맛 하나로 끝낸다
   origin?: string;
   originVerified: boolean;
   bartenderNote: string;

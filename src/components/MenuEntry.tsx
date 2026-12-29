@@ -1,6 +1,6 @@
 // 메뉴판 한 페이지에 놓이는 칵테일 한 줄 (왼쪽 그림, 오른쪽 설명)
 import { Link } from "react-router";
-import { abvText, tasteLine, type MenuItem } from "../lib/menu";
+import { abvText, type MenuItem } from "../lib/menu";
 import CocktailArt from "./CocktailArt";
 
 export default function MenuEntry({ item }: { item: MenuItem }) {
@@ -10,8 +10,7 @@ export default function MenuEntry({ item }: { item: MenuItem }) {
       <div className="min-w-0 flex-1">
         <h2 className="entry-name border-b border-ink/30 pb-2 text-center font-title leading-tight">{item.nameKo}</h2>
         <dl className="entry-text mt-3 space-y-0.5 leading-snug [&_dd]:inline [&_dt]:inline [&_dt]:font-bold">
-          <div><dt>재료: </dt><dd>{item.ingredientNames.join(", ")}</dd></div>
-          <div><dt>맛: </dt><dd>{tasteLine(item)}</dd></div>
+          <div className="text-balance"><dt>맛: </dt><dd>{item.description}</dd></div>
           <div><dt>도수: </dt><dd>{abvText(item.abv)}</dd></div>
         </dl>
       </div>
