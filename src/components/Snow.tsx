@@ -10,7 +10,7 @@ const FLAKES = Array.from({ length: 26 }, (_, i) => {
     size,
     style: {
       left: `${(mix(0.7549) * 100).toFixed(1)}%`,
-      opacity: 0.2 + mix(0.271) * 0.25,
+      opacity: 0.6 + mix(0.271) * 0.35,
       "--rest": `${(mix(0.5698) * 90).toFixed(1)}vh`,
       "--drift": `${14 + mix(0.43) * 26}px`,
       "--turn": `${i % 2 ? 160 : -160}deg`,
@@ -28,7 +28,7 @@ export default function Snow() {
     <div className="snow" aria-hidden="true">
       {FLAKES.map(({ size, style, sway }, i) => (
         <span key={i} className="flake" style={style}>
-          <svg className="sway" style={sway} width={size} height={size} viewBox="-11 -11 22 22" fill="none" stroke="#7FA6C2" strokeWidth="1.2" strokeLinecap="round">
+          <svg className="sway" style={sway} width={size} height={size} viewBox="-11 -11 22 22" fill="none" stroke="#fff" strokeWidth="1.2" strokeLinecap="round">
             {[0, 60, 120, 180, 240, 300].map((a) => (
               <path key={a} d={ARM} transform={`rotate(${a})`} />
             ))}
