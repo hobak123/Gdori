@@ -6,7 +6,7 @@ import recipes from "../../seed/recipes.json";
 import { buildBulb, buildDrink } from "./models.js";
 import { makePaper } from "./paper.js";
 import { addInk, brush, noiseField, paint } from "./painter.js";
-import { buildTitle } from "./title.js";
+import { buildDrift, buildTitle } from "./title.js";
 
 const W = 720, H = 864;
 const BACKDROP = 0.69; // 잔 뒤 배경의 밝기(선형값). 1보다 낮아야 흰 반사광이 구분된다
@@ -166,11 +166,13 @@ window.renderBulb = async (samples) => {
   return canvas.toDataURL("image/webp", 0.92);
 };
 
-// 겨울 간판
-window.renderTitle = async (samples) => {
-  const w = 1800, h = 640;
-  const scene = await buildTitle();
-  const cam = new THREE.OrthographicCamera(-9, 9, 5, -1.4, 0.1, 60);
+// 겨울 간판과 바닥에 쌓인 눈
+window.renderTitle = async (samples) => renderWinter(await buildTitle(), [-9, 9, 5, -1.4], 1200, samples);
+window.renderDrift = async (samples) => renderWinter(buildDrift(), [-12, 12, 2.3, 0], 2400, samples);
+
+async function renderWinter(scene, view, outWidth, samples) {
+  const w = Math.round((view[1] - view[0]) * 100), h = Math.round((view[2] - view[3]) * 100);
+  const cam = new THREE.OrthographicCamera(...view, 0.1, 60);
   cam.position.set(0, 0, 30);
   cam.updateMatrixWorld();
   const meshes = [];
@@ -207,17 +209,17 @@ window.renderTitle = async (samples) => {
   s.fillStyle = "#53687a"; s.fillRect(0, 0, w, h);
 
   const canvas = document.createElement("canvas");
-  canvas.width = 1200; canvas.height = Math.round((h * 1200) / w);
+  canvas.width = outWidth; canvas.height = Math.round((h * outWidth) / w);
   const c = canvas.getContext("2d");
   c.imageSmoothingQuality = "high";
-  c.scale(1200 / w, 1200 / w);
+  c.scale(outWidth / w, outWidth / w);
   for (const [dx, dy, b, a] of [[-7, 12, 9, 0.28], [-2, 4, 3, 0.3]]) {
     c.filter = `blur(${b}px)`; c.globalAlpha = a; c.drawImage(shadow, dx, dy);
   }
   c.filter = "none"; c.globalAlpha = 1;
   c.drawImage(art, 0, 0);
   return trim(canvas).toDataURL("image/webp", 0.9);
-};
+}
 
 // 위아래 빈 곳을 잘라 카드 가운데에 놓이게 한다. 폭은 그대로 두어 잔끼리의 크기 비율을 지킨다
 function trim(source) {

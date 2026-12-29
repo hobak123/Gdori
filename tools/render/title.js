@@ -227,3 +227,26 @@ export async function buildTitle() {
   green.scale.setScalar(0.92);
   return scene;
 }
+
+// 화면 아래에 얕게 쌓인 눈. 가운데는 낮고 양 끝은 조금 높으며 솔가지가 묻혀 있다
+export function buildDrift() {
+  const scene = new THREE.Scene(), nx = 900, nz = 90, p = [], f = [];
+  const lump = noiseField(nx + 1, nz + 1, 38, 12), small = noiseField(nx + 1, nz + 1, 9, 13);
+  const crest = (x) => 0.62 + 0.38 * (Math.abs(x) / 12) ** 2 + 0.13 * Math.sin(x * 0.75 + 0.6) + 0.08 * Math.sin(x * 1.7 + 2) + 0.03 * Math.sin(x * 4.1);
+  for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
+    const x = (i / nx - 0.5) * 25, s = j / nz, k = j * (nx + 1) + i;
+    p.push(x, -0.3 + (crest(x) + 0.3) * Math.sin((s * Math.PI) / 2) ** 0.75 + ((lump[k] - 0.5) * 0.5 + (small[k] - 0.5) * 0.05) * Math.sin(s * Math.PI), 2.4 * (1 - s) ** 1.2);
+  }
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + nx + 1; f.push(a, a + 1, b, b, a + 1, b + 1); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
+  g.setIndex(f); g.computeVertexNormals();
+  scene.add(new THREE.Mesh(g, mat({ color: "#b3bcc4", roughness: 0.9, side: THREE.DoubleSide })));
+  for (const [x, angle, size] of [[-11.1, 0.5, 0.68], [11.0, -0.35, 0.62]]) {
+    const green = sprig((o) => scene.add(o));
+    green.position.set(x, crest(x) + 0.02, 0.35);
+    green.rotation.z = angle;
+    green.scale.setScalar(size);
+  }
+  return scene;
+}

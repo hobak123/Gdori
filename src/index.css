@@ -11,8 +11,7 @@
 
 @layer base {
   body {
-    background: url("/snow.svg") 0 0 / 900px, url("/paper.webp") 0 0 / 300px, #fff;
-    background-blend-mode: normal, multiply;
+    background: #fff url("/paper.webp") 0 0 / 300px;
     color: var(--color-ink);
     overflow-x: hidden;
     word-break: keep-all;
@@ -86,6 +85,51 @@
     }
   }
 
+  /* 글과 그림 뒤에 깔리는 내리는 눈과 쌓인 눈 */
+  .snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .flake {
+    position: absolute;
+    top: 0;
+    animation: snow-fall linear infinite;
+  }
+  .sway {
+    display: block;
+    animation: snow-sway ease-in-out infinite alternate;
+  }
+  .drift {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: max(100%, 46rem);
+    max-width: none;
+    transform: translateX(-50%);
+  }
+  @keyframes snow-fall {
+    from {
+      transform: translateY(-40px);
+    }
+    to {
+      transform: translateY(100vh);
+    }
+  }
+  @keyframes snow-sway {
+    from {
+      transform: translateX(calc(var(--drift) * -1));
+    }
+    to {
+      transform: translateX(var(--drift)) rotate(var(--turn));
+    }
+  }
+
   /* 누른 자리의 탄산 기포. 떠오르다가 끝에서 커지며 터진다 */
   .fizz-bubble,
   .fizz-ring {
@@ -138,7 +182,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .twinkle {
+  .twinkle,
+  .flake,
+  .sway {
     animation: none;
+  }
+  .flake {
+    transform: translateY(var(--rest));
   }
 }
