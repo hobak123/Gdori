@@ -11,8 +11,7 @@
 
 @layer base {
   body {
-    background: #ead9c2 url("/paper.webp") 0 0 / 300px;
-    background-blend-mode: multiply; /* 종이 결은 그대로 두고 색만 입힌다 */
+    background: #ead9c2 url("/paper.webp?brown") 0 0 / 300px; /* ?brown은 기기에 남은 흰 종이 그림 대신 새로 받게 한다 */
     color: var(--color-ink);
     overflow-x: hidden;
     word-break: keep-all;

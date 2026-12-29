@@ -52,5 +52,9 @@ export function makePaper() {
     c.fillStyle = random() > 0.4 ? "#767676" : "#4e4e4e";
     c.beginPath(); c.ellipse(4 + random() * (n - 8), 4 + random() * (n - 8), 0.6 + random() * 1.3, 0.5 + random() * 0.8, random() * 3, 0, 7); c.fill();
   }
+  // 종이 결은 그대로 두고 색만 입힌다. 흰 종이로 돌아가려면 이 세 줄을 지운다
+  c.globalAlpha = 1;
+  c.globalCompositeOperation = "multiply";
+  c.fillStyle = "#ead9c2"; c.fillRect(0, 0, n, n);
   return canvas.toDataURL("image/webp", 0.85);
 }
