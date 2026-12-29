@@ -1,0 +1,127 @@
+/* 오크·종이 콜라주 디자인 토큰과 질감, 문 열림 연출 */
+@import "tailwindcss";
+
+@theme {
+  --color-oak: #b98a56;
+  --color-oak-dark: #6b4226;
+  --color-paper: #f6e9d2;
+  --color-ink: #3b2417;
+  --color-brass: #a87a2a;
+  --color-order: #8c2f2b;
+  --font-script: "Pinyon Script", cursive;
+  --font-menu: "Gowun Batang", serif;
+  --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-oak) url("/oak.webp");
+    color: var(--color-ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-order);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* 종이만 기울이고 글자는 수평을 유지한다 */
+  .paper {
+    position: relative;
+    isolation: isolate;
+  }
+  .paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-paper) url("/paper.webp");
+    border-radius: 3px;
+    box-shadow: 0 1px 1px rgb(59 36 23 / 0.35), 0 10px 22px -6px rgb(59 36 23 / 0.55);
+    transform: rotate(var(--tilt, 0deg));
+  }
+  .tape {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 92px;
+    height: 25px;
+    background: rgb(233 208 150 / 0.88);
+    box-shadow: 0 1px 2px rgb(59 36 23 / 0.25);
+    clip-path: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 3% 100%, 97% 100%, 100% 80%, 97% 60%, 100% 40%, 97% 20%, 100% 0);
+    transform: translateX(-50%) rotate(-3deg);
+  }
+  .plank {
+    background: linear-gradient(rgb(66 36 18 / 0.66), rgb(66 36 18 / 0.66)), url("/oak.webp");
+    color: var(--color-paper);
+  }
+  .shelf {
+    height: 14px;
+    border-radius: 2px;
+    background: linear-gradient(#8a5a35, #6b4226 35%, #4f2e19);
+    box-shadow: 0 7px 9px -3px rgb(40 22 10 / 0.55);
+  }
+
+  .menu-list > li {
+    --tilt: -0.6deg;
+  }
+  .menu-list > li:nth-child(3n + 2) {
+    --tilt: 0.8deg;
+  }
+  .menu-list > li:nth-child(3n) {
+    --tilt: 0.3deg;
+  }
+  /* 그림 위치를 번갈아 둔다: 1열은 한 장씩, 2열은 줄마다 엇갈리게 */
+  @media (width < 48rem) {
+    .menu-list > li:nth-child(even) .menu-card {
+      flex-direction: row-reverse;
+    }
+  }
+  @media (width >= 48rem) {
+    .menu-list > li:nth-child(4n + 2) .menu-card,
+    .menu-list > li:nth-child(4n + 3) .menu-card {
+      flex-direction: row-reverse;
+    }
+  }
+
+  .door {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background: linear-gradient(rgb(66 36 18 / 0.35), rgb(66 36 18 / 0.5)), url("/oak.webp");
+    box-shadow: inset 0 0 0 10px rgb(66 36 18 / 0.45), inset 0 0 40px rgb(40 22 10 / 0.5);
+    transition: transform 1.3s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  .door-left {
+    left: 0;
+    transform-origin: left;
+  }
+  .door-right {
+    right: 0;
+    transform-origin: right;
+  }
+  .opening .door-left {
+    transform: rotateY(-105deg);
+  }
+  .opening .door-right {
+    transform: rotateY(105deg);
+  }
+  .brass {
+    position: absolute;
+    background: linear-gradient(110deg, #7d5819, #e2bd6b 45%, #a87a2a 60%, #6e4c14);
+    box-shadow: 0 2px 4px rgb(40 22 10 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
