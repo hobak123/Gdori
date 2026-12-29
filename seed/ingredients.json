@@ -1,0 +1,23 @@
+[
+  { "id": "vodka", "nameKo": "보드카", "category": "기주", "aliases": ["vodka"], "defaultAbv": 40, "allergens": [], "isStaple": false },
+  { "id": "white-rum", "nameKo": "화이트 럼", "category": "기주", "aliases": ["white rum", "라이트 럼"], "defaultAbv": 40, "allergens": [], "isStaple": false },
+  { "id": "whiskey", "nameKo": "위스키", "category": "기주", "aliases": ["whiskey", "whisky"], "defaultAbv": 40, "allergens": [], "isStaple": false },
+  { "id": "peach-liqueur", "nameKo": "피치 리큐르", "category": "리큐르", "aliases": ["피치트리", "피치 트리", "peachtree"], "defaultAbv": 20, "allergens": [], "isStaple": false },
+  { "id": "melon-liqueur", "nameKo": "멜론 리큐르", "category": "리큐르", "aliases": ["미도리", "midori"], "defaultAbv": 20, "allergens": [], "isStaple": false },
+  { "id": "banana-liqueur", "nameKo": "바나나 리큐르", "category": "리큐르", "aliases": ["banana liqueur"], "defaultAbv": 20, "allergens": [], "isStaple": false },
+  { "id": "coffee-liqueur", "nameKo": "커피 리큐르", "category": "리큐르", "aliases": ["깔루아", "kahlua"], "defaultAbv": 20, "allergens": [], "isStaple": false },
+  { "id": "blue-curacao", "nameKo": "블루 큐라소", "category": "리큐르", "aliases": ["blue curacao"], "defaultAbv": 21, "allergens": [], "isStaple": false },
+  { "id": "coconut-rum", "nameKo": "코코넛 럼", "category": "리큐르", "aliases": ["말리부", "malibu"], "defaultAbv": 21, "allergens": [], "isStaple": false },
+  { "id": "orange-juice", "nameKo": "오렌지 주스", "category": "주스", "aliases": ["orange juice"], "defaultAbv": 0, "allergens": [], "isStaple": false },
+  { "id": "pineapple-juice", "nameKo": "파인애플 주스", "category": "주스", "aliases": ["pineapple juice"], "defaultAbv": 0, "allergens": [], "isStaple": false },
+  { "id": "lemon-juice", "nameKo": "레몬 주스", "category": "주스", "aliases": ["lemon juice", "레몬즙"], "defaultAbv": 0, "allergens": [], "isStaple": false },
+  { "id": "lime-juice", "nameKo": "라임 주스", "category": "주스", "aliases": ["lime juice", "라임즙"], "defaultAbv": 0, "allergens": [], "isStaple": false },
+  { "id": "soda-water", "nameKo": "탄산수", "category": "탄산", "aliases": ["soda water", "클럽 소다"], "defaultAbv": 0, "allergens": [], "isStaple": false },
+  { "id": "lemon-lime-soda", "nameKo": "사이다", "category": "탄산", "aliases": ["스프라이트", "sprite"], "defaultAbv": 0, "allergens": [], "isStaple": false },
+  { "id": "simple-syrup", "nameKo": "심플 시럽", "category": "시럽·당류", "aliases": ["simple syrup", "설탕 시럽"], "defaultAbv": 0, "allergens": [], "isStaple": false },
+  { "id": "sweet-and-sour", "nameKo": "스위트 앤 사워 믹스", "category": "시럽·당류", "aliases": ["sweet and sour"], "defaultAbv": 0, "allergens": [], "isStaple": false, "derivedFrom": ["lemon-juice", "simple-syrup"] },
+  { "id": "espresso", "nameKo": "에스프레소", "category": "기타", "aliases": ["espresso"], "defaultAbv": 0, "allergens": [], "isStaple": false },
+  { "id": "ice", "nameKo": "얼음", "category": "기타", "aliases": ["ice"], "defaultAbv": 0, "allergens": [], "isStaple": true },
+  { "id": "water", "nameKo": "물", "category": "기타", "aliases": ["water"], "defaultAbv": 0, "allergens": [], "isStaple": true },
+  { "id": "sugar", "nameKo": "설탕", "category": "시럽·당류", "aliases": ["sugar"], "defaultAbv": 0, "allergens": [], "isStaple": true }
+]
