@@ -66,4 +66,54 @@
     min-height: 8.5em; /* 설명 길이가 달라도 같은 줄의 이름 높이를 맞춘다 */
     font-size: clamp(1rem, 1.55vw, 1.1875rem);
   }
+
+  /* 누른 자리의 탄산 기포. 떠오르다가 끝에서 커지며 터진다 */
+  .fizz-bubble,
+  .fizz-ring {
+    position: fixed;
+    z-index: 50;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .fizz-bubble {
+    width: var(--size);
+    height: var(--size);
+    margin: calc(var(--size) / -2);
+    border: 1.5px solid rgb(74 150 178 / 0.75);
+    background: radial-gradient(circle at 32% 30%, #fff 0 16%, rgb(190 230 240 / 0.55) 45%, rgb(120 190 212 / 0.4));
+    animation: fizz-rise var(--time) ease-out var(--wait) both;
+  }
+  .fizz-ring {
+    width: 44px;
+    height: 44px;
+    margin: -22px;
+    border: 2px solid rgb(74 150 178 / 0.6);
+    animation: fizz-ring 0.4s ease-out both;
+  }
+  @keyframes fizz-rise {
+    0% {
+      transform: scale(0.2);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    82% {
+      transform: translate(var(--dx), var(--dy)) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(var(--dx), var(--dy)) scale(1.9);
+      opacity: 0;
+    }
+  }
+  @keyframes fizz-ring {
+    from {
+      transform: scale(0.15);
+    }
+    to {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
 }

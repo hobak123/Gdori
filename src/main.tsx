@@ -3,9 +3,12 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import "./index.css";
+import { startFizz } from "./lib/fizz";
 import CocktailPage from "./pages/CocktailPage";
 import EntrancePage from "./pages/EntrancePage";
 import MenuPage from "./pages/MenuPage";
+
+startFizz();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
