@@ -22,16 +22,16 @@ export default function CocktailPage() {
   const level = drunkLevel(item.abv);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-5">
+    <div className="detail-screen relative mx-auto max-w-5xl px-4">
       {/* 메뉴판에서 왔으면 보던 위치로 돌아간다 */}
-      <button onClick={() => (key === "default" ? navigate("/menu") : navigate(-1))} className="min-h-11 rounded-full border border-cocoa/60 px-4 font-semibold">
+      <button onClick={() => (key === "default" ? navigate("/menu") : navigate(-1))} className="absolute top-5 left-4 z-10 min-h-11 rounded-full border border-cocoa/60 px-4 font-semibold">
         ← 메뉴판으로
       </button>
 
-      <main className="px-1 pt-2 pb-6">
-        <h1 className="border-b border-ink/30 pb-3 text-center font-title text-4xl leading-tight text-balance">{item.nameKo}</h1>
-        <div className="mt-5 flex flex-wrap gap-x-8 gap-y-5">
-          <CocktailArt id={item.id} name={item.nameKo} className="max-h-[34rem] w-0 min-w-0 flex-[1_1_18rem] self-start" />
+      <main className="flex flex-1 flex-col px-1 pb-11 after:flex-1 after:content-['']">
+        <h1 className="detail-name border-b border-ink/30 text-center font-title text-4xl leading-tight text-balance">{item.nameKo}</h1>
+        <div className="flex flex-wrap gap-x-8 gap-y-5 pt-5">
+          <CocktailArt id={item.id} name={item.nameKo} className="max-h-[34rem] w-0 min-w-0 flex-[1_1_18rem] self-center" />
           <div className="min-w-0 flex-[1_1_18rem]">
         <p className="text-center font-title text-xl text-balance">“{item.bartenderNote}”</p>
 

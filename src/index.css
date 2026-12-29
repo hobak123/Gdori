@@ -34,6 +34,22 @@
     height: 100dvh;
     min-height: 32rem;
   }
+  /* 내용이 화면보다 짧으면 위아래 가운데에 놓는다. 길면 그대로 스크롤된다 */
+  .detail-screen {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  /* 이름은 화면 맨 위와 선 사이의 정중앙에 둔다. 폰에서는 돌아가기 버튼과 겹치지 않게 그만큼 내린다 */
+  .detail-name {
+    --button: clamp(0px, 640px - 100vw, 4rem);
+    display: flex;
+    flex: 1 0 calc(5.5rem + var(--button));
+    align-items: center;
+    justify-content: center;
+    padding-top: var(--button);
+  }
   .pages {
     display: flex;
     overflow-x: auto;
