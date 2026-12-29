@@ -2,17 +2,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #f7f1e2;
   --color-ink: #33231a;
   --color-cocoa: #6e5748;
   --color-order: #b24a35;
-  --font-title: "Gowun Dodum", "Pretendard Variable", sans-serif;
-  --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --font-title: "Gowun Dodum", system-ui, sans-serif;
+  --font-sans: "Gowun Dodum", system-ui, sans-serif;
 }
 
 @layer base {
   body {
-    background: url("/petals.svg") 0 0 / 900px, url("/paper.webp") 0 0 / 300px, #fffdf6;
+    background: url("/petals.svg") 0 0 / 900px, url("/paper.webp") 0 0 / 300px, #fff;
     background-blend-mode: normal, multiply;
     color: var(--color-ink);
     overflow-x: hidden;
@@ -64,32 +63,7 @@
     font-size: clamp(1.375rem, 2.7vw, 2rem);
   }
   .entry-text {
-    min-height: 7em; /* 설명 길이가 달라도 같은 줄의 이름 높이를 맞춘다 */
+    min-height: 8.5em; /* 설명 길이가 달라도 같은 줄의 이름 높이를 맞춘다 */
     font-size: clamp(1rem, 1.55vw, 1.1875rem);
-  }
-
-  /* 간판 위로 화면 폭 전체에 걸린 전구 줄 */
-  .string-lights {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 100vw;
-    height: max(230px, 19.17vw);
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
-  .halo {
-    animation: glow 5s ease-in-out infinite;
-  }
-  @keyframes glow {
-    50% {
-      opacity: 0.6;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .halo {
-    animation: none;
   }
 }

@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { chunk, fitPage } from "./pages";
 
 test("아이패드 가로는 2열 2줄, 세로는 2열 3줄, 폰은 1열이다", () => {
-  expect(fitPage(1194, 460)).toEqual({ cols: 2, rows: 2 });
+  expect(fitPage(1194, 590)).toEqual({ cols: 2, rows: 2 });
   expect(fitPage(834, 850)).toEqual({ cols: 2, rows: 3 });
   expect(fitPage(360, 400)).toEqual({ cols: 1, rows: 2 });
 });

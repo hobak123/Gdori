@@ -32,14 +32,14 @@ export function makePaper() {
       const i = y * n + x;
       const slope = height[i] - height[((y + 1) % n) * n + ((x + 1) % n)];
       const v = slope * 42 + (layers[0][0][i] - 0.5) * 7 + (layers[1][0][i] - 0.5) * 5;
-      image.data.set([249 + v, 245 + v, 236 + v * 1.05, 255], i * 4);
+      image.data.set([250 + v, 250 + v, 250 + v, 255], i * 4);
     }
   c.putImageData(image, 0, 0);
   // 재생지의 섬유와 티끌. 가장자리를 넘는 것은 반대편에도 그린다
   c.lineCap = "round";
   for (let k = 0; k < 300; k++) {
     const x = random() * n, y = random() * n, a = random() * 7, len = 6 + random() * 26, bend = (random() - 0.5) * 14;
-    const color = ["#fffaf0", "#c9b296", "#a98f72", "#d8c6ae", "#fffaf0"][Math.floor(random() * 5)];
+    const color = ["#ffffff", "#b8b8b8", "#969696", "#cacaca", "#ffffff"][Math.floor(random() * 5)];
     for (const ox of [-n, 0, n]) for (const oy of [-n, 0, n]) {
       c.globalAlpha = 0.3; c.strokeStyle = color; c.lineWidth = 0.7 + (k % 3) * 0.35;
       c.beginPath(); c.moveTo(x + ox, y + oy);
@@ -49,7 +49,7 @@ export function makePaper() {
   }
   for (let k = 0; k < 60; k++) {
     c.globalAlpha = 0.2 + random() * 0.35;
-    c.fillStyle = random() > 0.4 ? "#8b7055" : "#5f4a38";
+    c.fillStyle = random() > 0.4 ? "#767676" : "#4e4e4e";
     c.beginPath(); c.ellipse(4 + random() * (n - 8), 4 + random() * (n - 8), 0.6 + random() * 1.3, 0.5 + random() * 0.8, random() * 3, 0, 7); c.fill();
   }
   return canvas.toDataURL("image/webp", 0.85);
