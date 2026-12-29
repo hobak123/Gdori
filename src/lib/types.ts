@@ -36,6 +36,5 @@ export type Recipe = {
   bartenderNote: string;
   difficulty: 1 | 2 | 3;
   reviewed: boolean; // 호스트가 맛과 문구를 검수했는지
-  panel: string; // 포스터 그림 칸의 배경색
   visual: Visual;
 };

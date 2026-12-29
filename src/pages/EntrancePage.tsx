@@ -53,7 +53,7 @@ export default function EntrancePage() {
           ))}
         </fieldset>
 
-        <button className="mt-6 h-14 w-full rounded-full bg-order font-cute text-xl text-white">입장하기</button>
+        <button className="mt-6 h-14 w-full rounded-full bg-order font-title text-xl text-white">입장하기</button>
       </form>
     </main>
   );

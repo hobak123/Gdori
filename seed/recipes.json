@@ -12,7 +12,6 @@
     "taste": { "sweet": 3, "sour": 3, "bitter": 0, "tags": ["멜론", "레몬"] },
     "origin": "미도리는 일본어로 '초록'이라는 뜻이에요.", "originVerified": true,
     "bartenderNote": "이건 주스가 아닙니다. 속지 마세요.", "difficulty": 2, "reviewed": false,
-    "panel": "#F3D3C4",
     "visual": { "glass": "rocks", "colors": ["#C6DE6A", "#6FB23A"], "ice": "cubes", "topping": "fizz", "clarity": 0.8 }
   },
   {
@@ -26,7 +25,6 @@
     "taste": { "sweet": 4, "sour": 2, "bitter": 0, "tags": ["복숭아", "오렌지"] },
     "origin": "복숭아 솜털(fuzz)과 네이블 오렌지에서 온 이름으로 알려져 있어요.", "originVerified": false,
     "bartenderNote": "복숭아와 오렌지가 소개팅에 성공했습니다.", "difficulty": 1, "reviewed": false,
-    "panel": "#FBE0C4",
     "visual": { "glass": "highball", "colors": ["#FFC64D", "#F08A3C"], "ice": "cubes", "topping": "none", "clarity": 0.45 }
   },
   {
@@ -43,7 +41,6 @@
     "taste": { "sweet": 4, "sour": 2, "bitter": 0, "tags": ["멜론", "코코넛", "파인애플"] },
     "origin": "'6월의 벌레'라는 뜻이에요.", "originVerified": false,
     "bartenderNote": "이름은 벌레지만 벌레는 안 들어갑니다.", "difficulty": 2, "reviewed": false,
-    "panel": "#F7E6B0",
     "visual": { "glass": "hurricane", "colors": ["#DDE36B", "#7DB843"], "ice": "crushed", "topping": "none", "clarity": 0.5 }
   },
   {
@@ -59,7 +56,6 @@
     "taste": { "sweet": 3, "sour": 2, "bitter": 0, "tags": ["오렌지", "레몬"] },
     "origin": "'푸른 석호'라는 뜻으로, 색에서 온 이름으로 알려져 있어요.", "originVerified": false,
     "bartenderNote": "휴가를 못 갔다면 이 잔으로 대신하세요.", "difficulty": 1, "reviewed": false,
-    "panel": "#C3DEE4",
     "visual": { "glass": "highball", "colors": ["#8FD8E8", "#1F86C1"], "ice": "cubes", "topping": "fizz", "clarity": 0.9 }
   },
   {
@@ -76,7 +72,6 @@
     "taste": { "sweet": 4, "sour": 2, "bitter": 0, "tags": ["파인애플", "오렌지"] },
     "origin": "1957년 하와이의 바텐더 해리 이가 만든 것으로 알려져 있어요.", "originVerified": false,
     "bartenderNote": "비행기 표보다 쌉니다. 훌라춤은 셀프예요.", "difficulty": 2, "reviewed": false,
-    "panel": "#F5CFC0",
     "visual": { "glass": "hurricane", "colors": ["#7FD6CF", "#1C93B8"], "ice": "crushed", "topping": "none", "clarity": 0.6 }
   },
   {
@@ -91,7 +86,6 @@
     "taste": { "sweet": 2, "sour": 4, "bitter": 0, "tags": ["라임", "럼"] },
     "origin": "쿠바의 지명 다이키리에서 온 이름으로 알려져 있어요.", "originVerified": false,
     "bartenderNote": "작다고 얕보면 큰일 납니다.", "difficulty": 2, "reviewed": false,
-    "panel": "#D6E2C3",
     "visual": { "glass": "coupe", "colors": ["#F1F0C4", "#D3DE93"], "ice": "none", "topping": "none", "clarity": 0.55 }
   },
   {
@@ -105,7 +99,6 @@
     "taste": { "sweet": 0, "sour": 0, "bitter": 3, "tags": ["오크", "탄산"] },
     "origin": "이름의 유래에는 여러 설이 있어요.", "originVerified": false,
     "bartenderNote": "안주가 갑자기 두 배로 맛있어집니다.", "difficulty": 1, "reviewed": false,
-    "panel": "#E4DDB4",
     "visual": { "glass": "highball", "colors": ["#F6DC97", "#D9983A"], "ice": "cubes", "topping": "fizz", "clarity": 0.95 }
   },
   {
@@ -121,7 +114,6 @@
     "taste": { "sweet": 2, "sour": 0, "bitter": 4, "tags": ["커피"] },
     "origin": "1980년대 런던의 딕 브래드셀이 만든 것으로 알려져 있어요.", "originVerified": false,
     "bartenderNote": "잠은 깨고 정신은 놓는 신기한 한 잔.", "difficulty": 3, "reviewed": false,
-    "panel": "#E8D0C2",
     "visual": { "glass": "martini", "colors": ["#6B4129", "#2C1710"], "ice": "none", "topping": "foam", "clarity": 0.05 }
   },
   {
@@ -136,7 +128,6 @@
     "taste": { "sweet": 3, "sour": 3, "bitter": 0, "tags": ["오렌지", "파인애플", "레몬"] },
     "origin": "동화 속 신데렐라에서 온 이름으로 알려져 있어요.", "originVerified": false,
     "bartenderNote": "자정이 지나도 멀쩡합니다. 무알코올이니까요.", "difficulty": 1, "reviewed": false,
-    "panel": "#E2D2E6",
     "visual": { "glass": "coupe", "colors": ["#FFD66B", "#F5A742"], "ice": "none", "topping": "none", "clarity": 0.4 }
   }
 ]

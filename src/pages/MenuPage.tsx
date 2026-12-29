@@ -1,8 +1,8 @@
-// 손님이 보는 메뉴판 화면 (맛·도수 필터와 메뉴 카드 목록)
+// 손님이 보는 메뉴판 화면 (맛·도수 필터와 옆으로 넘기는 메뉴)
 import { useState } from "react";
 import { Navigate, useSearchParams } from "react-router";
 import BarTitle from "../components/BarTitle";
-import MenuCard from "../components/MenuCard";
+import MenuPages from "../components/MenuPages";
 import { loadGuest } from "../lib/guest";
 import { filterMenu, menu, STRENGTHS, TASTES } from "../lib/menu";
 
@@ -13,14 +13,14 @@ function FilterRow({ title, options, selected, onSelect }: {
   onSelect: (key: string | null) => void;
 }) {
   return (
-    <div role="group" aria-label={`${title} 필터`} className="flex flex-wrap items-center gap-2">
-      <span className="w-9 font-semibold">{title}</span>
+    <div role="group" aria-label={`${title} 필터`} className="filter-row flex max-w-full items-center">
+      <span className="mr-1 shrink-0 font-bold">{title}</span>
       {options.map(([key, label]) => (
         <button
           key={label}
           aria-pressed={selected === key}
           onClick={() => onSelect(key)}
-          className="min-h-11 rounded-full border border-cocoa/50 bg-white px-3.5 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+          className="min-h-11 shrink-0 px-2.5 text-cocoa underline-offset-8 aria-pressed:font-bold aria-pressed:text-ink aria-pressed:underline aria-pressed:decoration-2"
         >
           {label}
         </button>
@@ -39,45 +39,40 @@ export default function MenuPage() {
   const available = guest.adult ? menu : filterMenu(menu, null, "none");
   const items = filterMenu(available, taste, strength);
 
-  function select(name: string, value: string | null) {
+  function update(changes: Record<string, string | null>) {
     const next = new URLSearchParams(params);
-    if (value) next.set(name, value);
-    else next.delete(name);
+    for (const [name, value] of Object.entries(changes)) {
+      if (value) next.set(name, value);
+      else next.delete(name);
+    }
     setParams(next, { replace: true, preventScrollReset: true });
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-8">
-      <header>
+    <main className="menu-screen mx-auto flex max-w-7xl flex-col">
+      <header className="shrink-0 px-4">
         <BarTitle />
-        <p className="text-center text-lg font-semibold">{guest.nickname}님, 오늘은 뭐로 드릴까요?</p>
+        <p className="text-center text-cocoa">{guest.nickname}님, 오늘은 뭐로 드릴까요?</p>
         {guest.adult ? (
-          <div className="mt-5 flex flex-wrap justify-center gap-x-10 gap-y-3">
-            <FilterRow title="맛" options={[[null, "전체"], ...Object.entries(TASTES)]} selected={taste} onSelect={(v) => select("taste", v)} />
-            <FilterRow title="도수" options={[[null, "전체"], ...Object.entries(STRENGTHS).map(([k, s]): [string, string] => [k, s.label])]} selected={strength} onSelect={(v) => select("strength", v)} />
+          <div className="flex flex-wrap justify-center gap-x-10">
+            <FilterRow title="맛" options={[[null, "전체"], ...Object.entries(TASTES)]} selected={taste} onSelect={(v) => update({ taste: v, page: null })} />
+            <FilterRow title="도수" options={[[null, "전체"], ...Object.entries(STRENGTHS).map(([k, s]): [string, string] => [k, s.label])]} selected={strength} onSelect={(v) => update({ strength: v, page: null })} />
           </div>
         ) : (
-          <p className="mt-3 text-center">무알코올 메뉴만 보여 드려요.</p>
+          <p className="text-center">무알코올 메뉴만 보여 드려요.</p>
         )}
       </header>
 
-      <main>
-        {items.length === 0 && (
-          <div className="paper mt-8 px-6 py-8 text-center">
-            <p>이 조합에 맞는 메뉴가 아직 없어요.</p>
-            <button onClick={() => setParams({}, { replace: true })} className="mt-3 min-h-11 font-bold underline underline-offset-4">
-              필터 지우고 전체 보기
-            </button>
-          </div>
-        )}
-        <ul className="menu-grid mt-6">
-          {items.map((item, i) => (
-            <li key={item.id}>
-              <MenuCard item={item} eager={i < 4} />
-            </li>
-          ))}
-        </ul>
-      </main>
-    </div>
+      {items.length === 0 ? (
+        <div className="px-6 py-12 text-center">
+          <p>이 조합에 맞는 메뉴가 아직 없어요.</p>
+          <button onClick={() => setParams({}, { replace: true })} className="mt-3 min-h-11 font-bold underline underline-offset-4">
+            필터 지우고 전체 보기
+          </button>
+        </div>
+      ) : (
+        <MenuPages key={`${taste}-${strength}`} items={items} page={(Number(params.get("page")) || 1) - 1} onPage={(p) => update({ page: p ? String(p + 1) : null })} />
+      )}
+    </main>
   );
 }

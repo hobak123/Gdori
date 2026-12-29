@@ -1,0 +1,19 @@
+<!-- 종이에 섞인 꽃잎 조각 무늬 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+  <path transform="translate(20 315) rotate(16) scale(0.46)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#E8935A" opacity="0.41"/>
+  <path transform="translate(371 362) rotate(170) scale(0.53)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#DE7F47" opacity="0.30"/>
+  <path transform="translate(208 491) rotate(137) scale(0.37)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#EFB07A" opacity="0.36"/>
+  <path transform="translate(731 273) rotate(78) scale(0.34)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#D9925F" opacity="0.39"/>
+  <path transform="translate(529 386) rotate(85) scale(0.54)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#E8935A" opacity="0.31"/>
+  <path transform="translate(705 28) rotate(207) scale(0.40)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#DE7F47" opacity="0.39"/>
+  <path transform="translate(32 274) rotate(188) scale(0.74)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#EFB07A" opacity="0.26"/>
+  <path transform="translate(545 653) rotate(325) scale(0.46)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#D9925F" opacity="0.25"/>
+  <path transform="translate(637 553) rotate(103) scale(0.77)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#E8935A" opacity="0.28"/>
+  <path transform="translate(708 646) rotate(360) scale(0.67)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#DE7F47" opacity="0.40"/>
+  <path transform="translate(391 188) rotate(9) scale(0.61)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#EFB07A" opacity="0.43"/>
+  <path transform="translate(735 252) rotate(0) scale(0.74)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#D9925F" opacity="0.37"/>
+  <path transform="translate(838 383) rotate(183) scale(0.64)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#E8935A" opacity="0.41"/>
+  <path transform="translate(393 632) rotate(153) scale(0.80)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#DE7F47" opacity="0.40"/>
+  <path transform="translate(457 169) rotate(19) scale(0.32)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#EFB07A" opacity="0.41"/>
+  <path transform="translate(114 252) rotate(136) scale(0.58)" d="M-6 1 C-4 -4 1 -5 6 -2 C5 2 2 3 1 5 C-2 4 -4 4 -6 1Z" fill="#D9925F" opacity="0.34"/>
+</svg>

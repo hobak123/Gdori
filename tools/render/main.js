@@ -3,7 +3,7 @@ import * as THREE from "three/webgpu";
 import { WebGPUPathTracer } from "three-gpu-pathtracer/webgpu";
 import { TRANSMISSIVE_BACKGROUND_ENVIRONMENT } from "three-gpu-pathtracer/src/webgpu/constants.js";
 import recipes from "../../seed/recipes.json";
-import { buildDrink } from "./models.js";
+import { buildBulb, buildDrink } from "./models.js";
 import { makePaper } from "./paper.js";
 import { addInk, paint } from "./painter.js";
 
@@ -98,6 +98,71 @@ window.renderDrink = async (id, samples) => {
   sc.imageSmoothingQuality = "high";
   sc.drawImage(canvas, 0, 0, 600, 720);
   return trim(small).toDataURL("image/webp", 0.8);
+};
+
+// 간판에 거는 전구 한 개
+window.renderBulb = async (samples) => {
+  const w = 560, h = 960;
+  const scene = buildBulb();
+  const cam = new THREE.OrthographicCamera(-3, 3, 0.15, -10.136, 0.1, 60);
+  cam.position.set(0, 0, 30);
+  cam.updateMatrixWorld();
+  renderer.setSize(w, h, false);
+  renderer.setClearColor(0, 0);
+  scene.overrideMaterial = new THREE.MeshNormalMaterial();
+  const masks = [null, "glass", "filament"].map((part) => {
+    scene.children.forEach((m) => (m.visible = !part || m.userData.part === part));
+    renderer.render(scene, cam);
+    return grab(w, h);
+  });
+  const [mask, glass, filament] = masks;
+  scene.children.forEach((m) => (m.visible = true));
+  scene.overrideMaterial = null;
+  scene.background = new THREE.Color(BACKDROP, BACKDROP, BACKDROP);
+  scene.environment = environment;
+  const pt = new WebGPUPathTracer(renderer);
+  Object.assign(pt, { dynamicLowRes: false, fadeDuration: 0, targetFrameTime: 250, maxSamples: samples, maxBounces: 12, clampIndirect: 6, transmissiveBackground: TRANSMISSIVE_BACKGROUND_ENVIRONMENT });
+  await pt.setScene(scene, cam);
+  while (!pt.complete) { pt.renderSample(); await frame(); }
+  pt.renderSample();
+  const image = grab(w, h);
+
+  // 배경을 걷어 내 유리는 투명하게 남긴다
+  const back = new THREE.Color().setRGB(BACKDROP, 0, 0).convertLinearToSRGB().r;
+  for (let i = 0; i < image.data.length; i += 4) {
+    const rgb = [0, 1, 2].map((n) => image.data[i + n] / 255);
+    const a = !mask.data[i + 3] ? 0 : glass.data[i + 3]
+      ? Math.max(0.05, ...rgb.map((v) => (v < back ? 1 - v / back : (v - back) / (1 - back)))) : 1;
+    for (let n = 0; n < 3; n++) image.data[i + n] = a ? ((rgb[n] - (1 - a) * back) / a) * 255 : 0;
+    image.data[i + 3] = a * 255;
+  }
+  const layer = (data) => { const c = new OffscreenCanvas(w, h); c.getContext("2d").putImageData(data, 0, 0); return c; };
+  const canvas = document.createElement("canvas");
+  canvas.width = w / 2; canvas.height = h / 2;
+  const c = canvas.getContext("2d");
+  c.imageSmoothingQuality = "high";
+  c.scale(0.5, 0.5);
+
+  // 유리 안을 채우는 따뜻한 빛
+  const warm = new OffscreenCanvas(w, h), wc = warm.getContext("2d");
+  wc.drawImage(layer(glass), 0, 0);
+  wc.globalCompositeOperation = "source-in";
+  const cy = (h * 6.3) / 10.286;
+  const g = wc.createRadialGradient(w / 2, cy, 0, w / 2, cy, h * 0.36);
+  g.addColorStop(0, "rgba(255,240,190,.98)"); g.addColorStop(0.28, "rgba(255,212,104,.95)"); g.addColorStop(0.62, "rgba(247,166,52,.8)"); g.addColorStop(1, "rgba(205,104,26,.62)");
+  wc.fillStyle = g; wc.fillRect(0, 0, w, h);
+  c.drawImage(warm, 0, 0);
+  c.drawImage(layer(image), 0, 0);
+
+  // 필라멘트 번짐
+  const hot = new OffscreenCanvas(w, h), hc = hot.getContext("2d");
+  hc.drawImage(layer(filament), 0, 0);
+  hc.globalCompositeOperation = "source-in";
+  hc.fillStyle = "#fff6d8"; hc.fillRect(0, 0, w, h);
+  for (const [blur, alpha] of [[26, 0.9], [9, 0.9], [2.5, 0.8]]) {
+    c.filter = `blur(${blur / 2}px)`; c.globalAlpha = alpha; c.drawImage(hot, 0, 0);
+  }
+  return canvas.toDataURL("image/webp", 0.92);
 };
 
 // 위아래 빈 곳을 잘라 카드 가운데에 놓이게 한다. 폭은 그대로 두어 잔끼리의 크기 비율을 지킨다

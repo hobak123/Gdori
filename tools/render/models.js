@@ -325,3 +325,39 @@ export function buildDrink(recipe) {
   }
   return scene;
 }
+
+// 전선에 거꾸로 매달린 에디슨 전구. 소켓 윗면이 y=0이다
+export function buildBulb() {
+  const scene = new THREE.Scene();
+  const put = (geometry, material, part) => {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.userData.part = part;
+    scene.add(mesh);
+    return mesh;
+  };
+  const outer = curve([[0, -9.6], [1.25, -9.32], [2.2, -8.3], [2.5, -6.95], [2.15, -5.3], [1.45, -3.9], [1.12, -3.0], [1.08, -2.3]], 90);
+  const inner = outer.map(([r, y]) => [Math.max(0, r - 0.09), y + 0.1 * (1 - r / 2.5)]);
+  put(new THREE.LatheGeometry([...outer, ...inner.reverse()].map(v2), 120),
+    physical({ transmission: 1, roughness: 0, ior: 1.45, attenuationColor: "#ffd9a0", attenuationDistance: 3 }), "glass");
+
+  // 소켓: 짙은 청동색 몸통, 나사 홈, 황동 테
+  const bronze = physical({ color: "#7a5740", metalness: 0.6, roughness: 0.38 });
+  const brass = physical({ color: "#c8953f", metalness: 1, roughness: 0.25 });
+  put(new THREE.LatheGeometry([[0, 0], [0.42, 0], [0.5, -0.1], [0.52, -0.42], [0.95, -0.62], [1.18, -0.85], [1.2, -2.0], [1.12, -2.1], [0, -2.1]].reverse().map(v2), 80), bronze, "socket");
+  [-1.1, -1.4, -1.7].forEach((y) => put(new THREE.TorusGeometry(1.2, 0.07, 12, 80).rotateX(Math.PI / 2).translate(0, y, 0), bronze, "socket"));
+  put(new THREE.LatheGeometry([[1.0, -2.05], [1.26, -2.08], [1.3, -2.28], [1.26, -2.5], [1.05, -2.54]].reverse().map(v2), 80), brass, "socket");
+
+  // 유리 심지와 빛나는 필라멘트
+  put(new THREE.LatheGeometry(curve([[0, -5.0], [0.16, -4.9], [0.17, -3.6], [0.42, -2.6], [0.6, -2.2]], 30).map(v2), 40),
+    physical({ transmission: 1, roughness: 0.02, ior: 1.45 }), "stem");
+  const glow = new THREE.MeshStandardMaterial({ color: "#000000", emissive: "#ffb347", emissiveIntensity: 5 });
+  const loops = 6;
+  const points = [];
+  for (let i = 0; i <= loops * 2; i++) {
+    const a = (i / (loops * 2)) * Math.PI * 1.9 + 0.25;
+    const low = i % 2 === 0;
+    points.push(new THREE.Vector3(Math.cos(a) * (low ? 0.85 : 0.62), low ? -7.7 : -4.5, Math.sin(a) * (low ? 0.85 : 0.62)));
+  }
+  put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, false, "catmullrom", 0.35), 400, 0.06, 10), glow, "filament");
+  return scene;
+}
