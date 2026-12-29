@@ -1,24 +1,25 @@
 // 손님이 보는 메뉴판 화면 (맛·도수 필터와 메뉴 카드 목록)
 import { useState } from "react";
 import { Navigate, useSearchParams } from "react-router";
+import BarTitle from "../components/BarTitle";
 import MenuCard from "../components/MenuCard";
 import { loadGuest } from "../lib/guest";
 import { filterMenu, menu, STRENGTHS, TASTES } from "../lib/menu";
 
 function FilterRow({ title, options, selected, onSelect }: {
   title: string;
-  options: [string, string][];
+  options: [string | null, string][]; // null은 '전체'
   selected: string | null;
   onSelect: (key: string | null) => void;
 }) {
   return (
-    <div role="group" aria-label={`${title} 필터`} className="mt-3 flex flex-wrap items-center gap-2">
+    <div role="group" aria-label={`${title} 필터`} className="flex flex-wrap items-center gap-2">
       <span className="w-9 font-semibold">{title}</span>
       {options.map(([key, label]) => (
         <button
-          key={key}
+          key={label}
           aria-pressed={selected === key}
-          onClick={() => onSelect(selected === key ? null : key)}
+          onClick={() => onSelect(key)}
           className="min-h-11 rounded-full border border-cocoa/50 bg-white px-3.5 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
         >
           {label}
@@ -46,14 +47,14 @@ export default function MenuPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6">
-      <header className="pt-4">
-        <h1 className="text-center font-cute text-5xl leading-tight">지도리 Bar</h1>
+    <div className="mx-auto max-w-7xl px-4 pb-8">
+      <header>
+        <BarTitle />
         <p className="text-center text-lg font-semibold">{guest.nickname}님, 오늘은 뭐로 드릴까요?</p>
         {guest.adult ? (
-          <div className="mt-5 sm:flex sm:justify-center sm:gap-10">
-            <FilterRow title="맛" options={Object.entries(TASTES)} selected={taste} onSelect={(v) => select("taste", v)} />
-            <FilterRow title="도수" options={Object.entries(STRENGTHS).map(([k, s]) => [k, s.label])} selected={strength} onSelect={(v) => select("strength", v)} />
+          <div className="mt-5 flex flex-wrap justify-center gap-x-10 gap-y-3">
+            <FilterRow title="맛" options={[[null, "전체"], ...Object.entries(TASTES)]} selected={taste} onSelect={(v) => select("taste", v)} />
+            <FilterRow title="도수" options={[[null, "전체"], ...Object.entries(STRENGTHS).map(([k, s]): [string, string] => [k, s.label])]} selected={strength} onSelect={(v) => select("strength", v)} />
           </div>
         ) : (
           <p className="mt-3 text-center">무알코올 메뉴만 보여 드려요.</p>
@@ -69,10 +70,10 @@ export default function MenuPage() {
             </button>
           </div>
         )}
-        <ul className="mt-7 grid gap-4 pb-8 md:grid-cols-2 md:gap-6">
+        <ul className="menu-grid mt-6">
           {items.map((item, i) => (
             <li key={item.id}>
-              <MenuCard item={item} eager={i < 3} />
+              <MenuCard item={item} eager={i < 4} />
             </li>
           ))}
         </ul>

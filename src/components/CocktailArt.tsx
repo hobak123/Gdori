@@ -14,7 +14,7 @@ export default function CocktailArt({ id, name, panel, eager, className }: {
       height={600}
       loading={eager ? "eager" : "lazy"}
       style={{ backgroundColor: panel }}
-      className={`tinted-paper aspect-square object-contain ${className ?? ""}`}
+      className={`tinted-paper aspect-square object-contain p-[4%] ${className ?? ""}`}
     />
   );
 }

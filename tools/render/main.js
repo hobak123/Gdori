@@ -97,7 +97,30 @@ window.renderDrink = async (id, samples) => {
   const sc = small.getContext("2d");
   sc.imageSmoothingQuality = "high";
   sc.drawImage(canvas, 0, 0, 600, 720);
-  return small.toDataURL("image/webp", 0.8);
+  return trim(small).toDataURL("image/webp", 0.8);
+};
+
+// 위아래 빈 곳을 잘라 카드 가운데에 놓이게 한다. 폭은 그대로 두어 잔끼리의 크기 비율을 지킨다
+function trim(source) {
+  const { width: w, height: h } = source;
+  const { data } = source.getContext("2d").getImageData(0, 0, w, h);
+  const filled = (y) => { for (let x = 0; x < w; x++) if (data[(y * w + x) * 4 + 3] > 24) return true; return false; };
+  let top = 0, bottom = h - 1;
+  while (!filled(top)) top++;
+  while (!filled(bottom)) bottom--;
+  const out = document.createElement("canvas");
+  out.width = w; out.height = bottom - top + 1;
+  out.getContext("2d").drawImage(source, 0, -top);
+  return out;
+}
+
+// 이미 만든 그림의 여백만 다시 자른다
+window.trimImage = async (dataUrl) => {
+  const image = await createImageBitmap(await (await fetch(dataUrl)).blob());
+  const c = document.createElement("canvas");
+  c.width = image.width; c.height = image.height;
+  c.getContext("2d").drawImage(image, 0, 0);
+  return trim(c).toDataURL("image/webp", 0.9);
 };
 
 window.makePaper = makePaper;

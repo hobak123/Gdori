@@ -1,6 +1,7 @@
 // 별명과 음주 가능 여부를 입력하고 입장하는 첫 화면
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
+import BarTitle from "../components/BarTitle";
 import { loadGuest, saveGuest } from "../lib/guest";
 
 export default function EntrancePage() {
@@ -18,15 +19,15 @@ export default function EntrancePage() {
   }
 
   return (
-    <main className="mx-auto grid min-h-dvh max-w-sm content-center px-5 py-8">
-      <h1 className="text-center font-cute text-6xl leading-tight">지도리 Bar</h1>
-      <div className="mt-3 flex justify-center" aria-hidden="true">
+    <main className="mx-auto max-w-sm px-5 pb-8">
+      <BarTitle />
+      <div className="mt-3 flex items-end justify-center" aria-hidden="true">
         {["blue-lagoon", "daiquiri", "june-bug"].map((id) => (
-          <img key={id} src={`/drinks/${id}.webp`} alt="" width={600} height={720} className="w-1/3" />
+          <img key={id} src={`/drinks/${id}.webp`} alt="" className="w-1/3" />
         ))}
       </div>
 
-      <form onSubmit={enter} className="mt-6">
+      <form onSubmit={enter} className="mt-5">
         <label htmlFor="nickname" className="block font-semibold">별명</label>
         <input
           id="nickname"

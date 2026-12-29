@@ -22,19 +22,21 @@ export default function CocktailPage() {
   const level = drunkLevel(item.abv);
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-5">
+    <div className="mx-auto max-w-5xl px-4 py-5">
       {/* 메뉴판에서 왔으면 보던 위치로 돌아간다 */}
       <button onClick={() => (key === "default" ? navigate("/menu") : navigate(-1))} className="min-h-11 rounded-full border border-cocoa/50 bg-white px-4 font-semibold">
         ← 메뉴판으로
       </button>
 
-      <main className="paper mt-5 px-5 pt-7 pb-7 sm:px-8">
+      <main className="paper mt-5 px-5 pt-6 pb-6">
         <h1 className="text-center font-cute text-4xl leading-tight text-balance">{item.nameKo}</h1>
         <p className="mt-1 text-center font-cute text-lg text-cocoa">{item.nameEn}</p>
-        <CocktailArt id={item.id} name={item.nameKo} panel={item.panel} eager className="mt-5 w-full p-4" />
-        <p className="mt-5 text-center font-cute text-xl text-balance">“{item.bartenderNote}”</p>
+        <div className="mt-5 flex flex-wrap gap-x-8 gap-y-5">
+          <CocktailArt id={item.id} name={item.nameKo} panel={item.panel} eager className="min-w-0 flex-[1_1_18rem] self-start [position:sticky] top-5" />
+          <div className="min-w-0 flex-[1_1_18rem]">
+        <p className="text-center font-cute text-xl text-balance">“{item.bartenderNote}”</p>
 
-        <dl className="mt-6 divide-y divide-ink/40 border-y border-ink/40 [&>div]:py-4 [&_dt]:font-cute [&_dt]:text-xl [&_dd]:mt-1">
+        <dl className="mt-4 divide-y divide-ink/40 border-y border-ink/40 [&>div]:py-3 [&_dt]:font-cute [&_dt]:text-xl [&_dd]:mt-1">
           <div>
             <dt>재료</dt>
             <dd>
@@ -90,6 +92,8 @@ export default function CocktailPage() {
           이걸로 주문하기
         </button>
         <p role="status" className="mt-2 min-h-6 text-center">{notice && "주문 기능은 아직 준비 중이에요."}</p>
+          </div>
+        </div>
       </main>
     </div>
   );
