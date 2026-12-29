@@ -261,9 +261,10 @@ window.makeGlow = async (dataUrl) => {
   const c = canvas.getContext("2d");
   // 바깥은 주황, 글자에 가까울수록 밝은 노랑이라 브라운 바탕에서도 빛으로 보인다
   lc.globalCompositeOperation = "source-in";
-  for (const [blur, alpha, color] of [[32, 0.9, "#ff9a00"], [17, 0.9, "#ffbe0a"], [9, 1, "#ffe04a"], [4, 1, "#fff6b8"]]) {
+  for (const [blur, alpha, color] of [[30, 1, "#ff9500"], [17, 1, "#ffb700"], [10, 1, "#ffd91f"], [5, 1, "#fff2a0"]]) {
     lc.fillStyle = color; lc.fillRect(0, 0, w, h);
-    c.filter = `blur(${blur}px)`; c.globalAlpha = alpha; c.drawImage(letters, pad, pad);
+    c.filter = `blur(${blur}px)`; c.globalAlpha = alpha;
+    c.drawImage(letters, pad, pad); c.drawImage(letters, pad, pad); // 두 번 겹쳐 빛을 진하게 한다
   }
   return canvas.toDataURL("image/webp", 0.85);
 };
