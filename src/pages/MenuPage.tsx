@@ -1,10 +1,10 @@
-// 손님이 보는 메뉴판 화면 (맛·도수 필터와 옆으로 넘기는 메뉴)
+// 손님이 보는 메뉴판 화면 (칵테일·위스키 선택, 맛·도수 필터와 옆으로 넘기는 메뉴)
 import { useState } from "react";
 import { Navigate, useSearchParams } from "react-router";
 import BarTitle from "../components/BarTitle";
 import MenuPages from "../components/MenuPages";
 import { loadGuest } from "../lib/guest";
-import { filterMenu, menu, STRENGTHS, TASTES } from "../lib/menu";
+import { filterMenu, menu, STRENGTHS, TASTES, whiskies } from "../lib/menu";
 
 function FilterRow({ title, options, selected, onSelect }: {
   title: string;
@@ -36,8 +36,9 @@ export default function MenuPage() {
 
   const taste = params.get("taste");
   const strength = params.get("strength");
+  const whisky = guest.adult && params.get("kind") === "whisky";
   const available = guest.adult ? menu : filterMenu(menu, null, "none");
-  const items = filterMenu(available, taste, strength);
+  const items = whisky ? whiskies : filterMenu(available, taste, strength);
 
   function update(changes: Record<string, string | null>) {
     const next = new URLSearchParams(params);
@@ -55,8 +56,9 @@ export default function MenuPage() {
         <p className="text-center text-cocoa">{guest.nickname}님, 오늘은 뭐로 드릴까요?</p>
         {guest.adult ? (
           <div className="flex flex-wrap justify-center gap-x-10">
-            <FilterRow title="맛" options={[[null, "전체"], ...Object.entries(TASTES)]} selected={taste} onSelect={(v) => update({ taste: v, page: null })} />
-            <FilterRow title="도수" options={[[null, "전체"], ...Object.entries(STRENGTHS).map(([k, s]): [string, string] => [k, s.label])]} selected={strength} onSelect={(v) => update({ strength: v, page: null })} />
+            <FilterRow title="메뉴" options={[[null, "칵테일"], ["whisky", "위스키"]]} selected={whisky ? "whisky" : null} onSelect={(v) => setParams(v ? { kind: v } : {}, { replace: true })} />
+            {!whisky && <FilterRow title="맛" options={[[null, "전체"], ...Object.entries(TASTES)]} selected={taste} onSelect={(v) => update({ taste: v, page: null })} />}
+            {!whisky && <FilterRow title="도수" options={[[null, "전체"], ...Object.entries(STRENGTHS).map(([k, s]): [string, string] => [k, s.label])]} selected={strength} onSelect={(v) => update({ strength: v, page: null })} />}
           </div>
         ) : (
           <p className="text-center">무알코올 메뉴만 보여 드려요.</p>
@@ -71,7 +73,7 @@ export default function MenuPage() {
           </button>
         </div>
       ) : (
-        <MenuPages key={`${taste}-${strength}`} items={items} page={(Number(params.get("page")) || 1) - 1} onPage={(p) => update({ page: p ? String(p + 1) : null })} />
+        <MenuPages key={`${whisky}-${taste}-${strength}`} items={items} page={(Number(params.get("page")) || 1) - 1} onPage={(p) => update({ page: p ? String(p + 1) : null })} />
       )}
     </main>
   );

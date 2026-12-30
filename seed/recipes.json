@@ -3,7 +3,7 @@
     "id": "midori-sour", "nameKo": "미도리 사워", "nameEn": "Midori Sour",
     "ingredients": [
       { "typeId": "melon-liqueur", "ml": 45 },
-      { "typeId": "lemon-juice", "ml": 20 },
+      { "typeId": "lemon-juice", "ml": 20, "substitutes": ["lime-juice"] },
       { "typeId": "simple-syrup", "ml": 10 },
       { "typeId": "soda-water", "ml": 30, "topUp": true }
     ],
@@ -51,7 +51,7 @@
     "ingredients": [
       { "typeId": "vodka", "ml": 30 },
       { "typeId": "blue-curacao", "ml": 20 },
-      { "typeId": "lemon-juice", "ml": 10 },
+      { "typeId": "lemon-juice", "ml": 10, "substitutes": ["lime-juice"] },
       { "typeId": "lemon-lime-soda", "ml": 120, "topUp": true }
     ],
     "garnish": ["lemon", "cherry"], "method": "build",

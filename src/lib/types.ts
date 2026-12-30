@@ -22,11 +22,24 @@ export type Visual = {
   clarity: number; // 술의 투명한 정도. 0 불투명 ~ 1 맑음
 };
 
+// 칵테일이 아니라 병째 고르는 위스키 단품
+export type Whisky = {
+  id: string;
+  nameKo: string;
+  kind: string; // "일본 싱글몰트"
+  abv: number | null; // 병마다 달라 아직 모르면 null
+  pour: "gold" | "amber" | "mahogany"; // 잔 그림의 술 색 (public/drinks/whisky-*.webp)
+  tags: string[];
+  description: string;
+  bartenderNote: string;
+  reviewed: boolean;
+};
+
 export type Recipe = {
   id: string;
   nameKo: string;
   nameEn: string;
-  ingredients: { typeId: string; ml: number; topUp?: boolean }[];
+  ingredients: { typeId: string; ml: number; topUp?: boolean; optional?: boolean; substitutes?: string[] }[];
   garnish: GarnishId[];
   method: "build" | "shake" | "stir";
   steps: string[];

@@ -3,7 +3,7 @@ import * as THREE from "three/webgpu";
 import { WebGPUPathTracer } from "three-gpu-pathtracer/webgpu";
 import { TRANSMISSIVE_BACKGROUND_ENVIRONMENT } from "three-gpu-pathtracer/src/webgpu/constants.js";
 import recipes from "../../seed/recipes.json";
-import { buildBulb, buildDrink } from "./models.js";
+import { buildBulb, buildDrink, WHISKY_POURS } from "./models.js";
 import { makePaper } from "./paper.js";
 import { addInk, brush, noiseField, paint } from "./painter.js";
 import { buildDrift, buildTitle } from "./title.js";
@@ -53,7 +53,7 @@ function grab(w, h) {
 }
 
 window.renderDrink = async (id, samples) => {
-  const recipe = recipes.find((r) => r.id === id);
+  const recipe = [...recipes, ...WHISKY_POURS].find((r) => r.id === id);
   const scene = buildDrink(recipe);
   const meshes = [];
   scene.traverse((o) => o.isMesh && meshes.push(o));

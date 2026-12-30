@@ -2,10 +2,11 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { MenuItem } from "../lib/menu";
 import { chunk, fitPage } from "../lib/pages";
+import type { Whisky } from "../lib/types";
 import MenuEntry from "./MenuEntry";
 
 export default function MenuPages({ items, page, onPage }: {
-  items: MenuItem[];
+  items: (MenuItem | Whisky)[];
   page: number;
   onPage: (page: number) => void;
 }) {
@@ -48,7 +49,7 @@ export default function MenuPages({ items, page, onPage }: {
   const arrow = "grid size-11 place-items-center rounded-full text-2xl disabled:opacity-25";
   return (
     <>
-      <div ref={scroller} onScroll={handleScroll} className="pages min-h-0 flex-1" tabIndex={0} role="region" aria-label="칵테일 메뉴. 옆으로 넘겨 보세요">
+      <div ref={scroller} onScroll={handleScroll} className="pages min-h-0 flex-1" tabIndex={0} role="region" aria-label="메뉴. 옆으로 넘겨 보세요">
         {pages.map((group, i) => (
           <ul
             key={i}

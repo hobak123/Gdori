@@ -1,6 +1,6 @@
 // 도수 계산과 메뉴 필터가 PRD와 맞는지 확인하는 테스트
 import { expect, test } from "vitest";
-import { filterMenu, menu } from "./menu";
+import { artId, filterMenu, menu, whiskies } from "./menu";
 
 // PRD 6.3 표의 약 도수
 const PRD_ABV: Record<string, number> = {
@@ -21,7 +21,7 @@ test("샘플 9종의 도수가 PRD 표와 같다", () => {
 
 test("모든 메뉴에 칵테일 그림이 있다", () => {
   const files = Object.keys(import.meta.glob("/public/drinks/*.webp"));
-  expect(menu.filter((m) => !files.includes(`/public/drinks/${m.id}.webp`)).map((m) => m.id)).toEqual([]);
+  expect([...menu, ...whiskies].filter((m) => !files.includes(`/public/drinks/${artId(m)}.webp`)).map((m) => m.id)).toEqual([]);
 });
 
 test("무알코올 필터는 신데렐라만 남긴다", () => {
@@ -34,6 +34,11 @@ test("맛과 도수 필터를 함께 적용한다", () => {
 
 test("모든 메뉴에 '칵테일'로 끝나는 맛 설명이 있다", () => {
   expect(menu.filter((m) => !m.description?.endsWith(" 칵테일")).map((m) => m.id)).toEqual([]);
+});
+
+test("위스키 13개의 설명이 '위스키'로 끝나고 칵테일과 주소가 겹치지 않는다", () => {
+  expect(whiskies.filter((w) => w.description.endsWith(" 위스키"))).toHaveLength(13);
+  expect(new Set([...menu, ...whiskies].map((m) => m.id)).size).toBe(22);
 });
 
 test("필터가 없으면 전부 보여 준다", () => {

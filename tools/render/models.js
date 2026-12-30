@@ -52,7 +52,16 @@ const GLASSES = {
     inner: curve([[0, 7.35], [0.7, 7.55], [3.0, 10.0], [5.42, 12.7]], 40),
     level: 12.3, rim: [5.5, 12.7],
   },
+  nosing: {
+    outer: [[0, 0], [2.7, 0], [2.85, 0.15], [2.7, 0.5], ...curve([[1.5, 1.2], [1.35, 1.9], [2.6, 2.9], [3.5, 4.7], [3.2, 7.0], [2.55, 9.4], [2.45, 11.2]], 70)],
+    inner: curve([[0, 2.5], [1.4, 2.65], [2.6, 3.3], [3.28, 4.8], [2.98, 7.0], [2.34, 9.4], [2.26, 11.2]], 70),
+    level: 5.0, rim: [2.36, 11.2],
+  },
 };
+
+// 위스키 단품에 쓰는 잔 그림. 술 색만 다르다
+export const WHISKY_POURS = Object.entries({ gold: ["#F3CF72", "#DDA035"], amber: ["#E9A94A", "#BF6A1E"], mahogany: ["#C9702F", "#7E3214"] })
+  .map(([name, colors]) => ({ id: `whisky-${name}`, garnish: [], visual: { glass: "nosing", colors, ice: "none", topping: "none", clarity: 0.95 } }));
 
 function innerRadius(glass, y) {
   const { inner } = glass;
