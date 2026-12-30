@@ -2,7 +2,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // TODO: 호스트가 처음 로그인한 뒤 Authentication에 보이는 사용자 UID로 바꾸기
+    // 콘솔에 게시한 규칙에는 실제 호스트 UID가 들어 있다. 다시 게시할 때 HOST_UID를 그 값으로 바꾼다
     function isHost() {
       return request.auth != null && request.auth.uid == 'HOST_UID';
     }
