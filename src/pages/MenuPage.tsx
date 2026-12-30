@@ -4,8 +4,8 @@ import { Navigate, useSearchParams } from "react-router";
 import BarTitle from "../components/BarTitle";
 import MenuPages from "../components/MenuPages";
 import { loadGuest } from "../lib/guest";
-import { useGuestMenu } from "../lib/guestMenu";
 import { filterMenu, STRENGTHS, TASTES } from "../lib/menu";
+import { useGuestMenu } from "../lib/useGuestMenu";
 
 function FilterRow({ title, options, selected, onSelect }: {
   title: string;
@@ -32,10 +32,11 @@ function FilterRow({ title, options, selected, onSelect }: {
 
 export default function MenuPage() {
   const [guest] = useState(loadGuest);
-  const { cocktails, whiskies } = useGuestMenu();
+  const { menu, failed } = useGuestMenu();
   const [params, setParams] = useSearchParams();
   if (!guest) return <Navigate to="/" replace />;
 
+  const { cocktails, whiskies } = menu ?? { cocktails: [], whiskies: [] };
   const taste = params.get("taste");
   const strength = params.get("strength");
   const whisky = guest.adult && params.get("kind") === "whisky";
@@ -67,7 +68,9 @@ export default function MenuPage() {
         )}
       </header>
 
-      {items.length === 0 ? (
+      {!menu ? (
+        <p role="status" className="px-6 py-12 text-center">{failed ? "메뉴판을 불러오지 못했어요. 새로고침해 주세요." : "메뉴판을 불러오는 중이에요."}</p>
+      ) : items.length === 0 ? (
         <div className="px-6 py-12 text-center">
           <p>{taste || strength ? "이 조합에 맞는 메뉴가 아직 없어요." : "지금은 준비된 메뉴가 없어요."}</p>
           {(taste || strength) && <button onClick={() => setParams({}, { replace: true })} className="mt-3 min-h-11 font-bold underline underline-offset-4">

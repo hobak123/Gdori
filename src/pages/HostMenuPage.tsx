@@ -4,6 +4,7 @@ import CocktailArt from "../components/CocktailArt";
 import HostLayout from "../components/HostLayout";
 import ShowSwitch from "../components/ShowSwitch";
 import { fullMenu, moveTo, setEdit, setShown, shownIds, type GuestItem } from "../lib/guestMenu";
+import { cloud } from "../lib/firebase";
 import { getIngredient } from "../lib/ingredients";
 import { addItems, restock } from "../lib/inventory";
 import { artId, TASTES, type TasteKey } from "../lib/menu";
@@ -147,7 +148,7 @@ export default function HostMenuPage() {
           <ul className={list}>{hidden.map((item, i) => row(item, i, null))}</ul>
         </>
       )}
-      <p className="mt-6">바꾼 내용은 바로 저장돼요. 지금은 이 기기의 메뉴판에만 보여요.</p>
+      <p className="mt-6">바꾼 내용은 바로 저장돼요. {cloud ? "모든 기기의 메뉴판에 나와요." : "지금은 이 기기의 메뉴판에만 보여요."}</p>
     </HostLayout>
   );
 }

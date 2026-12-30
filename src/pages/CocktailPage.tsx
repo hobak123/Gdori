@@ -3,24 +3,25 @@ import { useEffect, useState } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import CocktailArt from "../components/CocktailArt";
 import { loadGuest } from "../lib/guest";
-import { useGuestMenu } from "../lib/guestMenu";
 import { abvText, artId, DRUNK_LEVELS, drunkLevel, TASTES, type TasteKey } from "../lib/menu";
+import { useGuestMenu } from "../lib/useGuestMenu";
 
 export default function CocktailPage() {
   const { id } = useParams();
   const { key } = useLocation();
   const navigate = useNavigate();
   const [guest] = useState(loadGuest);
-  const { cocktails, whiskies } = useGuestMenu();
+  const { menu, failed } = useGuestMenu();
   const [notice, setNotice] = useState(false);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const cocktail = cocktails.find((m) => m.id === id);
-  const whisky = whiskies.find((w) => w.id === id);
+  const cocktail = menu?.cocktails.find((m) => m.id === id);
+  const whisky = menu?.whiskies.find((w) => w.id === id);
   const item = cocktail ?? whisky;
   if (!guest) return <Navigate to="/" replace />;
+  if (!menu) return <p role="status" className="px-6 py-20 text-center">{failed ? "메뉴판을 불러오지 못했어요. 새로고침해 주세요." : "메뉴판을 불러오는 중이에요."}</p>;
   if (!item || (!guest.adult && item.abv !== 0)) return <Navigate to="/menu" replace />;
 
   const level = drunkLevel(item.abv);

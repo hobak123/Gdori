@@ -1,6 +1,7 @@
 // 호스트가 가진 재료를 추가하고 있음·떨어짐과 분류를 관리하는 화면
 import { useState, type FormEvent } from "react";
 import HostLayout from "../components/HostLayout";
+import { cloud } from "../lib/firebase";
 import { CATEGORIES, getIngredient, ingredientTypes, parseIngredients, suggest } from "../lib/ingredients";
 import { addItems, categoryOf, classify, patchItem, removeItem, type InventoryItem } from "../lib/inventory";
 import { useBar } from "../lib/useBar";
@@ -137,7 +138,7 @@ export default function IngredientsPage() {
           </ul>
         </section>
       ))}
-      <p className="mt-6">얼음, 물, 설탕은 항상 있는 것으로 계산해요. 이 목록은 지금 이 기기에만 저장돼요.</p>
+      <p className="mt-6">얼음, 물, 설탕은 항상 있는 것으로 계산해요.{!cloud && " 이 목록은 지금 이 기기에만 저장돼요."}</p>
     </HostLayout>
   );
 }

@@ -1,10 +1,10 @@
 // 메뉴판 한 페이지에 놓이는 칵테일 한 줄 (왼쪽 그림, 오른쪽 설명)
 import { Link } from "react-router";
-import type { GuestItem } from "../lib/guestMenu";
+import type { PublicItem } from "../lib/publicMenu";
 import { abvText, artId } from "../lib/menu";
 import CocktailArt from "./CocktailArt";
 
-export default function MenuEntry({ item }: { item: GuestItem }) {
+export default function MenuEntry({ item }: { item: PublicItem }) {
   return (
     <Link to={`/menu/${item.id}`} className="flex h-full min-h-0 items-center gap-[4%]">
       <CocktailArt id={artId(item)} name={item.nameKo} className={`h-full max-h-72 w-[41%] shrink-0 ${item.available ? "" : "opacity-40"}`} />

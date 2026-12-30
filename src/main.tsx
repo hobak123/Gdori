@@ -3,6 +3,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import "./index.css";
+import HostGate from "./components/HostGate";
 import Snow from "./components/Snow";
 import { startFizz } from "./lib/fizz";
 import CocktailPage from "./pages/CocktailPage";
@@ -22,11 +23,13 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/" element={<EntrancePage />} />
         <Route path="/menu" element={<MenuPage />} />
         <Route path="/menu/:id" element={<CocktailPage />} />
-        {/* TODO: 3단계에서 /host를 주문 화면으로 바꾸고 호스트만 들어오게 막기 */}
+        {/* TODO: 3단계에서 /host를 주문 화면으로 바꾸기 */}
         <Route path="/host" element={<Navigate to="/host/ingredients" replace />} />
-        <Route path="/host/ingredients" element={<IngredientsPage />} />
-        <Route path="/host/recommend" element={<RecommendPage />} />
-        <Route path="/host/menu" element={<HostMenuPage />} />
+        <Route element={<HostGate />}>
+          <Route path="/host/ingredients" element={<IngredientsPage />} />
+          <Route path="/host/recommend" element={<RecommendPage />} />
+          <Route path="/host/menu" element={<HostMenuPage />} />
+        </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

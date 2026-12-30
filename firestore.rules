@@ -1,0 +1,17 @@
+// Firestore 보안 규칙. Firebase 콘솔의 Firestore > 규칙에 붙여 넣는다
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // TODO: 호스트가 처음 로그인한 뒤 Authentication에 보이는 사용자 UID로 바꾸기
+    function isHost() {
+      return request.auth != null && request.auth.uid == 'HOST_UID';
+    }
+    match /host/{id} {
+      allow read, write: if isHost();
+    }
+    match /publicMenu/{id} {
+      allow read: if true;
+      allow write: if isHost();
+    }
+  }
+}

@@ -18,7 +18,7 @@ export const menu: MenuItem[] = (recipesJson as Recipe[]).map((recipe) => {
 });
 
 export const whiskies = whiskiesJson as Whisky[];
-export const artId = (item: MenuItem | Whisky) => ("pour" in item ? `whisky-${item.pour}` : item.id);
+export const artId = (item: { id: string; pour?: Whisky["pour"] }) => (item.pour ? `whisky-${item.pour}` : item.id);
 
 export const TASTES = { sweet: "달콤", sour: "새콤", bitter: "쓴맛" } as const;
 export type TasteKey = keyof typeof TASTES;
@@ -31,7 +31,7 @@ export const STRENGTHS = {
 };
 export type StrengthKey = keyof typeof STRENGTHS;
 
-export function filterMenu<T extends MenuItem>(items: T[], taste: string | null, strength: string | null) {
+export function filterMenu<T extends Pick<MenuItem, "taste" | "abv">>(items: T[], taste: string | null, strength: string | null) {
   return items.filter(
     (item) =>
       (!taste || !(taste in TASTES) || item.taste[taste as TasteKey] >= 3) &&
@@ -40,7 +40,7 @@ export function filterMenu<T extends MenuItem>(items: T[], taste: string | null,
 }
 
 // 위스키는 병에 적힌 도수라 '약'을 붙이지 않는다
-export const abvText = (item: MenuItem | Whisky) =>
+export const abvText = (item: { abv: number }) =>
   item.abv === 0 ? "무알코올" : `${"pour" in item ? "" : "약 "}${item.abv}도`;
 
 export const DRUNK_LEVELS = ["말짱함", "볼 빨개짐", "노래 시작", "내일의 나에게 맡김"];

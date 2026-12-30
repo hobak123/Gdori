@@ -1,8 +1,7 @@
 // 호스트가 올린 메뉴, 순서, 문구, 품절을 합쳐 손님 메뉴판을 만드는 함수 모음
-import { useEffect, useState } from "react";
 import { canMake } from "./engine";
 import { normalize } from "./ingredients";
-import { loadBar, watchBar, type Bar } from "./inventory";
+import type { Bar } from "./inventory";
 import { whiskies as allWhiskies } from "./menu";
 import { recommend, type Row } from "./recommend";
 import type { MenuEdit, Whisky } from "./types";
@@ -64,11 +63,4 @@ export function guestMenu(bar: Bar) {
   const shown = shownIds(bar);
   const { cocktails, whiskies } = fullMenu(bar);
   return { cocktails: cocktails.filter((m) => shown.has(m.id)), whiskies: whiskies.filter((m) => shown.has(m.id)) };
-}
-
-// 같은 기기의 다른 탭에서 호스트가 저장하면 새로고침 없이 바뀐다 (다른 기기는 3단계의 Firestore부터)
-export function useGuestMenu() {
-  const [menu, setMenu] = useState(() => guestMenu(loadBar()));
-  useEffect(() => watchBar(() => setMenu(guestMenu(loadBar()))), []);
-  return menu;
 }
