@@ -3,13 +3,13 @@
   {"id":"hakushu-12","nameKo":"하쿠슈 12년","kind":"일본 싱글몰트","abv":43,"pour":"gold","tags":["배","풀잎","옅은 훈연"],"description":"배, 풀잎, 옅은 훈연 향이 어우러진 산뜻한 위스키","bartenderNote":"숲속 산책을 잔에 담았습니다. 모기는 없어요.","reviewed":false},
   {"id":"hibiki-masters-select","nameKo":"히비키 마스터스 셀렉트","kind":"일본 블렌디드","abv":43,"pour":"amber","tags":["꿀","오렌지 껍질","화이트 초콜릿"],"description":"꿀, 오렌지 껍질, 화이트 초콜릿이 어우러진 달콤한 위스키","bartenderNote":"병이 예뻐서 한 번, 맛있어서 또 한 번 봅니다.","reviewed":false},
   {"id":"suntory-special-reserve","nameKo":"산토리 스페셜 리저브","kind":"일본 블렌디드","abv":40,"pour":"gold","tags":["사과","바닐라","오크"],"description":"사과, 바닐라, 오크 향이 어우러진 편안한 위스키","bartenderNote":"첫 잔으로 고르면 실패가 없습니다.","reviewed":false},
-  {"id":"springbank","nameKo":"스프링뱅크","kind":"스코틀랜드 싱글몰트","abv":null,"pour":"gold","tags":["몰트","바다 내음","옅은 훈연"],"description":"몰트, 바다 내음, 옅은 훈연 향이 어우러진 개성 있는 위스키","bartenderNote":"구하기 힘든 분입니다. 천천히 인사 나누세요.","reviewed":false},
+  {"id":"springbank","nameKo":"스프링뱅크","kind":"스코틀랜드 싱글몰트","abv":55.5,"pour":"gold","tags":["몰트","바다 내음","옅은 훈연"],"description":"몰트, 바다 내음, 옅은 훈연 향이 어우러진 개성 있는 위스키","bartenderNote":"구하기 힘든 분입니다. 천천히 인사 나누세요.","reviewed":false},
   {"id":"glendronach-15","nameKo":"글렌드로낙 15년","kind":"스코틀랜드 싱글몰트","abv":46,"pour":"mahogany","tags":["검은 과일","초콜릿","꿀"],"description":"검은 과일, 초콜릿, 꿀이 어우러진 진한 위스키","bartenderNote":"디저트를 마시는 방법을 찾았습니다.","reviewed":false},
   {"id":"macallan-classic-cut-2023","nameKo":"맥캘란 클래식 컷 2023","kind":"스코틀랜드 싱글몰트","abv":50.3,"pour":"amber","tags":["배","바닐라","레몬 껍질"],"description":"배, 바닐라, 레몬 껍질 향이 어우러진 힘 있는 위스키","bartenderNote":"물 몇 방울이면 표정이 달라집니다. 이 술도, 당신도.","reviewed":false},
   {"id":"glenfiddich-15","nameKo":"글렌피딕 15년","kind":"스코틀랜드 싱글몰트","abv":40,"pour":"amber","tags":["꿀","바닐라","검은 과일"],"description":"꿀, 바닐라, 검은 과일이 어우러진 달콤한 위스키","bartenderNote":"사슴이 그려진 병은 믿어도 됩니다.","reviewed":false},
   {"id":"balvenie-12","nameKo":"발베니 12년","kind":"스코틀랜드 싱글몰트","abv":40,"pour":"amber","tags":["꿀","바닐라","견과"],"description":"꿀, 바닐라, 견과 향이 어우러진 부드러운 위스키","bartenderNote":"위스키가 처음이라면 여기서 시작하세요.","reviewed":false},
   {"id":"royal-salute-21","nameKo":"로얄 살루트 21년","kind":"스코틀랜드 블렌디드","abv":40,"pour":"amber","tags":["배","감귤","꽃"],"description":"배, 감귤, 꽃 향이 어우러진 우아한 위스키","bartenderNote":"21년을 기다린 술이니 21초는 향을 맡아 주세요.","reviewed":false},
-  {"id":"kavalan-madeira","nameKo":"카발란 마데이라 캐스크","kind":"대만 싱글몰트","abv":null,"pour":"mahogany","tags":["체리","사과","토피"],"description":"체리, 사과, 토피가 어우러진 진한 위스키","bartenderNote":"대만의 더위를 견딘 술입니다. 만만치 않아요.","reviewed":false},
+  {"id":"kavalan-madeira","nameKo":"카발란 마데이라 캐스크","kind":"대만 싱글몰트","abv":54.8,"pour":"mahogany","tags":["체리","사과","토피"],"description":"체리, 사과, 토피가 어우러진 진한 위스키","bartenderNote":"대만의 더위를 견딘 술입니다. 만만치 않아요.","reviewed":false},
   {"id":"jameson","nameKo":"제임슨","kind":"아일랜드 블렌디드","abv":40,"pour":"gold","tags":["꽃","바닐라","견과"],"description":"꽃, 바닐라, 견과 향이 어우러진 순한 위스키","bartenderNote":"친구처럼 편한 잔. 그렇다고 막 대하진 마세요.","reviewed":false},
   {"id":"jim-beam","nameKo":"짐빔","kind":"미국 버번","abv":40,"pour":"amber","tags":["바닐라","캐러멜","오크"],"description":"바닐라, 캐러멜, 오크 향이 어우러진 달큰한 위스키","bartenderNote":"탄산수를 만나면 말이 많아지는 타입입니다.","reviewed":false}
 ]

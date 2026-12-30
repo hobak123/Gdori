@@ -41,7 +41,7 @@ export function filterMenu<T extends MenuItem>(items: T[], taste: string | null,
 
 // 위스키는 병에 적힌 도수라 '약'을 붙이지 않는다
 export const abvText = (item: MenuItem | Whisky) =>
-  item.abv === null ? "병마다 달라요. 바텐더에게 물어보세요" : item.abv === 0 ? "무알코올" : `${"pour" in item ? "" : "약 "}${item.abv}도`;
+  item.abv === 0 ? "무알코올" : `${"pour" in item ? "" : "약 "}${item.abv}도`;
 
 export const DRUNK_LEVELS = ["말짱함", "볼 빨개짐", "노래 시작", "내일의 나에게 맡김"];
-export const drunkLevel = (abv: number | null) => (abv === null ? 3 : abv === 0 ? 0 : abv <= 7 ? 1 : abv < 15 ? 2 : 3);
+export const drunkLevel = (abv: number) => (abv === 0 ? 0 : abv <= 7 ? 1 : abv < 15 ? 2 : 3);

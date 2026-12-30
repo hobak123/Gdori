@@ -11,7 +11,7 @@
   { "id": "coffee-liqueur", "nameKo": "커피 리큐르", "category": "리큐르", "aliases": ["깔루아", "kahlua"], "defaultAbv": 20, "allergens": [], "isStaple": false },
   { "id": "blue-curacao", "nameKo": "블루 큐라소", "category": "리큐르", "aliases": ["blue curacao"], "defaultAbv": 21, "allergens": [], "isStaple": false },
   { "id": "coconut-rum", "nameKo": "코코넛 럼", "category": "리큐르", "aliases": ["말리부", "malibu"], "defaultAbv": 21, "allergens": [], "isStaple": false },
-  { "id": "triple-sec", "nameKo": "트리플 섹", "category": "리큐르", "aliases": ["triple sec", "오렌지 리큐르", "코앵트로", "cointreau"], "defaultAbv": 30, "allergens": [], "isStaple": false },
+  { "id": "triple-sec", "nameKo": "트리플 섹", "category": "리큐르", "aliases": ["triple sec", "오렌지 리큐르", "쿠앵트로", "코앵트로", "cointreau"], "defaultAbv": 30, "allergens": [], "isStaple": false },
   { "id": "amaretto", "nameKo": "아마레토", "category": "리큐르", "aliases": ["amaretto", "디사론노", "disaronno"], "defaultAbv": 28, "allergens": ["견과류"], "isStaple": false },
   { "id": "apple-whiskey", "nameKo": "애플 위스키 리큐르", "category": "리큐르", "aliases": ["잭 다니엘 애플", "jack daniel's apple"], "defaultAbv": 35, "allergens": [], "isStaple": false },
   { "id": "mojito-liqueur", "nameKo": "모히토 리큐르", "category": "리큐르", "aliases": ["바카디 모히토", "bacardi mojito"], "defaultAbv": 15, "allergens": [], "isStaple": false },

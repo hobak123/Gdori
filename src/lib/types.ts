@@ -27,7 +27,7 @@ export type Whisky = {
   id: string;
   nameKo: string;
   kind: string; // "일본 싱글몰트"
-  abv: number | null; // 병마다 달라 아직 모르면 null
+  abv: number; // 병에 적힌 도수
   pour: "gold" | "amber" | "mahogany"; // 잔 그림의 술 색 (public/drinks/whisky-*.webp)
   tags: string[];
   description: string;
