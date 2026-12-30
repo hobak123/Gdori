@@ -7,6 +7,7 @@ import Snow from "./components/Snow";
 import { startFizz } from "./lib/fizz";
 import CocktailPage from "./pages/CocktailPage";
 import EntrancePage from "./pages/EntrancePage";
+import HostMenuPage from "./pages/HostMenuPage";
 import IngredientsPage from "./pages/IngredientsPage";
 import MenuPage from "./pages/MenuPage";
 import RecommendPage from "./pages/RecommendPage";
@@ -25,6 +26,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/host" element={<Navigate to="/host/ingredients" replace />} />
         <Route path="/host/ingredients" element={<IngredientsPage />} />
         <Route path="/host/recommend" element={<RecommendPage />} />
+        <Route path="/host/menu" element={<HostMenuPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

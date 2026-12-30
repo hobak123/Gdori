@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import { NavLink } from "react-router";
 
-const LINKS = [["/host/ingredients", "내 재료"], ["/host/recommend", "추천표"], ["/menu", "손님 메뉴판"]];
+const LINKS = [["/host/ingredients", "내 재료"], ["/host/recommend", "추천표"], ["/host/menu", "메뉴판 편집"], ["/menu", "손님 메뉴판"]];
 
 export default function HostLayout({ title, children }: { title: string; children: ReactNode }) {
   return (

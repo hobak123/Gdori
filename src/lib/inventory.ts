@@ -1,6 +1,7 @@
 // 호스트의 재료 목록을 이 기기에 저장하고 바꾸는 함수 모음 (3단계에서 Firestore로 옮긴다)
 import startingNames from "../../seed/inventory.json";
 import { findType, getIngredient, normalize } from "./ingredients";
+import type { MenuEdit } from "./types";
 
 export type InventoryItem = {
   id: string; // 이름을 정리한 값. 같은 이름은 한 번만 담는다
@@ -15,6 +16,9 @@ export type Bar = {
   items: InventoryItem[];
   learned: Record<string, Kind>; // 호스트가 직접 고른 분류. 다음에 같은 이름을 넣으면 그대로 쓴다
   seen: string[]; // 추천표에서 이미 본 '만들 수 있는' 칵테일
+  shown?: string[]; // 메뉴판에 올린 메뉴. 한 번도 고르지 않았으면 비어 있다(undefined)
+  order?: string[]; // 호스트가 바꾼 순서
+  edits?: Record<string, MenuEdit>; // 호스트가 고친 문구. 원본 레시피는 그대로 둔다
 };
 
 export function addItems(bar: Bar, entries: { name: string; abv?: number }[]): Bar {

@@ -2,9 +2,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import CocktailArt from "../components/CocktailArt";
 import HostLayout from "../components/HostLayout";
+import ShowSwitch from "../components/ShowSwitch";
 import { STATUS_TEXT, type Status } from "../lib/engine";
 import { getIngredient } from "../lib/ingredients";
 import { loadBar, saveBar } from "../lib/inventory";
+import { setShown, shownIds } from "../lib/guestMenu";
 import { abvText, filterMenu, STRENGTHS, TASTES } from "../lib/menu";
 import { markSeen, recommend, SORTS, type Row, type SortKey } from "../lib/recommend";
 
@@ -20,7 +22,7 @@ function Pick({ label, value, onChange, children }: { label: string; value: stri
   );
 }
 
-function RecipeRow({ row }: { row: Row }) {
+function RecipeRow({ row, shown, onShow }: { row: Row; shown: boolean; onShow: (on: boolean) => void }) {
   const { status, missing, substituted } = row.verdict;
   const have = row.ingredients.map((i) => i.typeId).filter((id) => !missing.includes(id) && !substituted.some((s) => s.from === id));
   const tastes = Object.entries(TASTES).filter(([k]) => row.taste[k as keyof typeof TASTES] >= 3).map(([, label]) => label);
@@ -36,13 +38,15 @@ function RecipeRow({ row }: { row: Row }) {
         {substituted.map((s) => <p key={s.from}>대체: {nameOf(s.from)} 대신 <strong>{nameOf(s.to)}</strong></p>)}
         {have.length > 0 && <p>있음: {have.map(nameOf).join(", ")}</p>}
         <p className="mt-1 text-cocoa">{[tastes.join("·") || "담백", abvText(row), `기주 ${row.bases.join("·")}`, `난이도 ${DIFFICULTY[row.difficulty]}`].join(" / ")}</p>
+        <div className="mt-2"><ShowSwitch name={row.nameKo} on={shown} onChange={onShow} /></div>
       </div>
     </li>
   );
 }
 
 export default function RecommendPage() {
-  const [rows] = useState(() => recommend(loadBar()));
+  const [bar, setBar] = useState(loadBar);
+  const [rows] = useState(() => recommend(bar));
   const [status, setStatus] = useState("");
   const [base, setBase] = useState("");
   const [taste, setTaste] = useState("");
@@ -51,6 +55,13 @@ export default function RecommendPage() {
   useEffect(() => {
     saveBar(markSeen(loadBar(), rows));
   }, [rows]);
+
+  const onMenu = shownIds(bar);
+  function show(id: string, on: boolean) {
+    const next = setShown(loadBar(), [id], on);
+    saveBar(next);
+    setBar(next);
+  }
 
   const count = (s: Status) => rows.filter((r) => r.verdict.status === s).length;
   const shown = filterMenu(rows, taste, strength)
@@ -84,7 +95,7 @@ export default function RecommendPage() {
         </Pick>
       </div>
       {shown.length ? (
-        <ul className="mt-4 divide-y divide-ink/25 border-y border-ink/25">{shown.map((r) => <RecipeRow key={r.id} row={r} />)}</ul>
+        <ul className="mt-4 divide-y divide-ink/25 border-y border-ink/25">{shown.map((r) => <RecipeRow key={r.id} row={r} shown={onMenu.has(r.id)} onShow={(on) => show(r.id, on)} />)}</ul>
       ) : (
         <p className="mt-10 text-center">조건에 맞는 칵테일이 없어요.</p>
       )}

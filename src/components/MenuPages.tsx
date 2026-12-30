@@ -1,12 +1,11 @@
 // 칵테일을 화면 크기에 맞게 여러 페이지로 나누고 옆으로 넘기게 하는 메뉴판
 import { useLayoutEffect, useRef, useState } from "react";
-import type { MenuItem } from "../lib/menu";
+import type { GuestItem } from "../lib/guestMenu";
 import { chunk, fitPage } from "../lib/pages";
-import type { Whisky } from "../lib/types";
 import MenuEntry from "./MenuEntry";
 
 export default function MenuPages({ items, page, onPage }: {
-  items: (MenuItem | Whisky)[];
+  items: GuestItem[];
   page: number;
   onPage: (page: number) => void;
 }) {

@@ -35,6 +35,9 @@ export type Whisky = {
   reviewed: boolean;
 };
 
+// 호스트가 메뉴판에서 고칠 수 있는 값
+export type MenuEdit = Partial<Pick<Recipe, "description" | "bartenderNote" | "origin" | "taste">>;
+
 export type Recipe = {
   id: string;
   nameKo: string;

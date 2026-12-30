@@ -1,6 +1,7 @@
 // 호스트가 가진 재료를 추가하고 있음·떨어짐과 분류를 관리하는 화면
 import { useState, type FormEvent } from "react";
 import HostLayout from "../components/HostLayout";
+import { pinShown } from "../lib/guestMenu";
 import { CATEGORIES, getIngredient, ingredientTypes, parseIngredients, suggest } from "../lib/ingredients";
 import { addItems, categoryOf, classify, loadBar, patchItem, removeItem, saveBar, type Bar, type InventoryItem } from "../lib/inventory";
 
@@ -29,7 +30,7 @@ function KindSelect({ item, onPick }: { item: InventoryItem; onPick: (value: str
 }
 
 export default function IngredientsPage() {
-  const [bar, setBar] = useState(loadBar);
+  const [bar, setBar] = useState(() => pinShown(loadBar()));
   const [text, setText] = useState("");
   const [notice, setNotice] = useState("");
   const [editing, setEditing] = useState<string | null>(null);

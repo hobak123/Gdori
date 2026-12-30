@@ -4,7 +4,8 @@ import { Navigate, useSearchParams } from "react-router";
 import BarTitle from "../components/BarTitle";
 import MenuPages from "../components/MenuPages";
 import { loadGuest } from "../lib/guest";
-import { filterMenu, menu, STRENGTHS, TASTES, whiskies } from "../lib/menu";
+import { useGuestMenu } from "../lib/guestMenu";
+import { filterMenu, STRENGTHS, TASTES } from "../lib/menu";
 
 function FilterRow({ title, options, selected, onSelect }: {
   title: string;
@@ -31,13 +32,14 @@ function FilterRow({ title, options, selected, onSelect }: {
 
 export default function MenuPage() {
   const [guest] = useState(loadGuest);
+  const { cocktails, whiskies } = useGuestMenu();
   const [params, setParams] = useSearchParams();
   if (!guest) return <Navigate to="/" replace />;
 
   const taste = params.get("taste");
   const strength = params.get("strength");
   const whisky = guest.adult && params.get("kind") === "whisky";
-  const available = guest.adult ? menu : filterMenu(menu, null, "none");
+  const available = guest.adult ? cocktails : filterMenu(cocktails, null, "none");
   const items = whisky ? whiskies : filterMenu(available, taste, strength);
 
   function update(changes: Record<string, string | null>) {
@@ -67,10 +69,10 @@ export default function MenuPage() {
 
       {items.length === 0 ? (
         <div className="px-6 py-12 text-center">
-          <p>이 조합에 맞는 메뉴가 아직 없어요.</p>
-          <button onClick={() => setParams({}, { replace: true })} className="mt-3 min-h-11 font-bold underline underline-offset-4">
+          <p>{taste || strength ? "이 조합에 맞는 메뉴가 아직 없어요." : "지금은 준비된 메뉴가 없어요."}</p>
+          {(taste || strength) && <button onClick={() => setParams({}, { replace: true })} className="mt-3 min-h-11 font-bold underline underline-offset-4">
             필터 지우고 전체 보기
-          </button>
+          </button>}
         </div>
       ) : (
         <MenuPages key={`${whisky}-${taste}-${strength}`} items={items} page={(Number(params.get("page")) || 1) - 1} onPage={(p) => update({ page: p ? String(p + 1) : null })} />

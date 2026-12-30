@@ -17,6 +17,9 @@ export function recommend(bar: Bar): Row[] {
     return {
       ...recipe,
       verdict,
+      // 대체 재료를 넣으면 손님에게 보이는 재료와 알레르기도 그 재료로 바뀐다
+      ingredientNames: poured.map((i) => getIngredient(i.typeId).nameKo),
+      allergens: [...new Set(poured.flatMap((i) => getIngredient(i.typeId).allergens))],
       abv: Math.round(calcAbv({ ...recipe, ingredients: poured }, abvIn(bar))),
       bases: bases.length ? bases : ["없음"],
       isNew: canMake(verdict) && !bar.seen.includes(recipe.id),

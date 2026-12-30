@@ -3,19 +3,21 @@ import { useEffect, useState } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import CocktailArt from "../components/CocktailArt";
 import { loadGuest } from "../lib/guest";
-import { abvText, artId, DRUNK_LEVELS, drunkLevel, menu, TASTES, whiskies, type TasteKey } from "../lib/menu";
+import { useGuestMenu } from "../lib/guestMenu";
+import { abvText, artId, DRUNK_LEVELS, drunkLevel, TASTES, type TasteKey } from "../lib/menu";
 
 export default function CocktailPage() {
   const { id } = useParams();
   const { key } = useLocation();
   const navigate = useNavigate();
   const [guest] = useState(loadGuest);
+  const { cocktails, whiskies } = useGuestMenu();
   const [notice, setNotice] = useState(false);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const cocktail = menu.find((m) => m.id === id);
+  const cocktail = cocktails.find((m) => m.id === id);
   const whisky = whiskies.find((w) => w.id === id);
   const item = cocktail ?? whisky;
   if (!guest) return <Navigate to="/" replace />;
@@ -101,8 +103,8 @@ export default function CocktailPage() {
         </dl>
 
         {/* TODO: 3단계에서 실제 주문으로 연결 */}
-        <button onClick={() => setNotice(true)} className="mt-6 h-14 w-full rounded-full bg-order font-title text-xl text-white">
-          이걸로 주문하기
+        <button disabled={!item.available} onClick={() => setNotice(true)} className="mt-6 h-14 w-full rounded-full bg-order font-title text-xl text-white disabled:cursor-not-allowed disabled:bg-cocoa">
+          {item.available ? "이걸로 주문하기" : "오늘은 품절이에요"}
         </button>
         <p role="status" className="mt-2 min-h-6 text-center">{notice && "주문 기능은 아직 준비 중이에요."}</p>
           </div>
