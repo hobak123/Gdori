@@ -15,7 +15,7 @@ test("별칭과 제품 이름으로 재료를 알아본다", () => {
 });
 
 test("모르는 재료를 다른 재료로 잘못 알아보지 않는다", () => {
-  expect(["ginger ale", "tonic water", "진저에일", "토닉워터", "캄파리"].map(findType)).toEqual([null, null, null, null, null]);
+  expect(["ginger ale", "tonic water", "진저에일", "토닉워터", "캄파리"].map((n) => findType(n)?.id)).toEqual(["ginger-ale", "tonic-water", "ginger-ale", "tonic-water", undefined]);
 });
 
 test("같은 이름이 두 재료에 겹쳐 있지 않다", () => {

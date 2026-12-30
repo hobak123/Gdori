@@ -11,7 +11,7 @@ export type IngredientType = {
 };
 
 export type GlassId = "highball" | "rocks" | "hurricane" | "coupe" | "martini";
-export type GarnishId = "lemon" | "lime" | "orange" | "cherry" | "pineapple" | "coffee-beans";
+export type GarnishId = "lemon" | "lime" | "orange" | "cherry" | "pineapple" | "mint" | "coffee-beans";
 
 // tools/render가 칵테일 그림을 만들 때 쓰는 값
 export type Visual = {
@@ -39,7 +39,7 @@ export type Recipe = {
   id: string;
   nameKo: string;
   nameEn: string;
-  ingredients: { typeId: string; ml: number; topUp?: boolean; optional?: boolean; substitutes?: string[] }[];
+  ingredients: { typeId: string; ml: number; amountText?: string; topUp?: boolean; optional?: boolean; substitutes?: string[] }[];
   garnish: GarnishId[];
   method: "build" | "shake" | "stir";
   steps: string[];

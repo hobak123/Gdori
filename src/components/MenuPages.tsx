@@ -69,7 +69,8 @@ export default function MenuPages({ items, page, onPage }: {
         <nav aria-label="페이지 이동" className="flex items-center justify-center gap-5 pb-2">
           <button onClick={() => goTo(current - 1)} disabled={current === 0} aria-label="이전 페이지" className={arrow}>‹</button>
           <span className="flex items-center gap-2.5" aria-hidden="true">
-            {pages.map((_, i) => (
+            {/* 점이 많으면 폰 화면을 넘치므로 숫자로 보여 준다 */}
+            {pages.length > 10 ? `${current + 1} / ${pages.length}` : pages.map((_, i) => (
               <span key={i} className={`size-2.5 rounded-full border border-ink ${i === current ? "bg-ink" : ""}`} />
             ))}
           </span>

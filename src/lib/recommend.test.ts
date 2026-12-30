@@ -9,15 +9,15 @@ test("재료를 더하면 새로 가능해진 칵테일만 NEW이고, 추천표�
   let bar = startingBar();
   bar = markSeen(bar, recommend(bar));
   bar = addItems(bar, [{ name: "오렌지 주스" }]);
-  expect(newIds(bar)).toEqual(["fuzzy-navel"]);
+  expect(newIds(bar)).toEqual(["fuzzy-navel", "screwdriver", "tequila-sunrise"]);
   bar = markSeen(bar, recommend(bar));
   expect(newIds(bar)).toEqual([]);
-  expect(newIds(addItems(bar, [{ name: "탄산수" }]))).toEqual(["whisky-highball"]);
+  expect(newIds(addItems(bar, [{ name: "탄산수" }]))).toEqual(["whisky-highball", "apple-highball"]);
 });
 
 test("입력한 도수로 다시 계산하고, NEW를 맨 앞에 둔다", () => {
   const bar = patchItem(addItems(startingBar(), [{ name: "라임 주스" }]), "바카디", { abv: 60 });
   const rows = recommend(bar).sort(SORTS.new.compare);
-  expect(rows[0].id).toBe("daiquiri");
-  expect(rows[0].abv).toBe(30);
+  expect(rows[0].isNew).toBe(true);
+  expect(rows.find((r) => r.id === "daiquiri")?.abv).toBe(30);
 });

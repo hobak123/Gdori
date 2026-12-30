@@ -217,6 +217,34 @@ function coffeeBeans() {
   return group;
 }
 
+function mint() {
+  const group = new THREE.Group();
+  // [기울기, 옆 방향, 높이, 길이]
+  [[-1.0, 0, 0.5, 2.1], [1.0, 0.1, 0.6, 2.1], [-0.55, 0.25, 1.2, 2.0], [0.6, 0.3, 1.3, 1.9], [0.05, 0.5, 1.7, 1.7]].forEach(([lean, z, y, len], i) => {
+    // 가장자리가 톱니 모양이고 가운데 잎맥이 접힌 잎
+    const rows = 24, cols = 10, points = [], faces = [];
+    for (let r = 0; r <= rows; r++)
+      for (let c = 0; c <= cols; c++) {
+        const t = r / rows, u = (c / cols) * 2 - 1;
+        const half = len * 0.36 * Math.sin(Math.PI * t ** 0.8) * (1 + 0.09 * Math.abs(u) * (r % 3 - 1));
+        points.push(u * half, t * len, Math.abs(u) * 0.22 + 0.05 * Math.sin(t * 34 - Math.abs(u) * 5) - 0.35 * t * t);
+        if (r < rows && c < cols) { const a = r * (cols + 1) + c; faces.push(a, a + 1, a + cols + 1, a + 1, a + cols + 2, a + cols + 1); }
+      }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+    geometry.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((points.length / 3) * 2), 2));
+    geometry.setIndex(faces);
+    geometry.computeVertexNormals();
+    const leaf = new THREE.Mesh(geometry, physical({ color: ["#3f8a2f", "#4c9a38", "#5aa842", "#489336", "#74bd55"][i], roughness: 0.5, side: THREE.DoubleSide }));
+    leaf.position.set(lean * 0.15, y, z);
+    leaf.rotation.set(0.15, 0, -lean * 1.05);
+    group.add(leaf);
+  });
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 3.4, 12), physical({ color: "#5c8f3a", roughness: 0.6 }));
+  group.add(stem);
+  return group;
+}
+
 // recipe.visual과 garnish만 보고 한 잔을 조립한다. userData.ink는 펜선 농도다.
 export function buildDrink(recipe) {
   const { visual, garnish } = recipe;
@@ -272,7 +300,7 @@ export function buildDrink(recipe) {
   }
 
   if (visual.ice !== "none" && glass.ice) {
-    const { size, spots } = glass.ice;
+    const { size, spots } = visual.ice === "crushed" ? { size: 1.35, spots: "crushed" } : glass.ice;
     const places = spots === "crushed"
       ? Array.from({ length: 46 }, () => {
           const y = bottom + 1.2 + random() * (level - bottom - 0.6);
@@ -325,6 +353,12 @@ export function buildDrink(recipe) {
       w.position.set(rimR - 0.5, rimY - 1.5, 0.1);
       w.rotation.set(0, -0.35, -0.38);
       add(w, 0.9);
+    } else if (id === "mint") {
+      const sprig = mint();
+      sprig.position.set(-innerRadius(glass, level) * 0.45, level + 0.9, 0.6);
+      sprig.rotation.z = 0.12;
+      sprig.scale.setScalar(1.15);
+      add(sprig, 0.85);
     } else if (id === "coffee-beans") {
       const beans = coffeeBeans();
       beans.position.y = level;

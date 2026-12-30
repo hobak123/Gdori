@@ -138,5 +138,484 @@
     "origin": "동화 속 신데렐라에서 온 이름으로 알려져 있어요.", "originVerified": false,
     "bartenderNote": "자정이 지나도 멀쩡합니다. 무알코올이니까요.", "difficulty": 1, "reviewed": false,
     "visual": { "glass": "coupe", "colors": ["#FFD66B", "#F5A742"], "ice": "none", "topping": "none", "clarity": 0.4 }
+  },
+  {
+    "id": "gin-tonic", "nameKo": "진 토닉", "nameEn": "Gin & Tonic",
+    "ingredients": [
+      { "typeId": "gin", "ml": 45 },
+      { "typeId": "tonic-water", "ml": 135, "topUp": true }
+    ],
+    "garnish": ["lime"], "method": "build",
+    "steps": ["얼음을 채운 잔에 진을 따른다.", "토닉워터를 붓고 가볍게 젓는다."],
+    "taste": { "sweet": 1, "sour": 1, "bitter": 3, "tags": ["허브", "토닉"] },
+    "description": "허브, 토닉이 어우러진 쌉쌀한 칵테일",
+    "origin": "재료인 진과 토닉워터를 그대로 이은 이름이에요.", "originVerified": true,
+    "bartenderNote": "심플한데 자꾸 생각나는 스타일입니다.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#F3F7EF", "#DDE8DC"], "ice": "cubes", "topping": "fizz", "clarity": 0.97 }
+  },
+  {
+    "id": "tom-collins", "nameKo": "톰 콜린스", "nameEn": "Tom Collins",
+    "ingredients": [
+      { "typeId": "gin", "ml": 45 },
+      { "typeId": "lemon-juice", "ml": 30 },
+      { "typeId": "simple-syrup", "ml": 15 },
+      { "typeId": "soda-water", "ml": 60, "topUp": true }
+    ],
+    "garnish": ["lemon", "cherry"], "method": "build",
+    "steps": ["얼음을 채운 잔에 진, 레몬 주스, 심플 시럽을 넣고 젓는다.", "탄산수를 붓고 가볍게 젓는다."],
+    "taste": { "sweet": 2, "sour": 3, "bitter": 1, "tags": ["레몬", "허브"] },
+    "description": "레몬, 허브, 탄산이 어우러진 상큼한 칵테일",
+    "originVerified": false,
+    "bartenderNote": "톰이 누군지는 몰라도 맛은 압니다.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#F8F3CF", "#EBDF9C"], "ice": "cubes", "topping": "fizz", "clarity": 0.85 }
+  },
+  {
+    "id": "white-lady", "nameKo": "화이트 레이디", "nameEn": "White Lady",
+    "ingredients": [
+      { "typeId": "gin", "ml": 40 },
+      { "typeId": "triple-sec", "ml": 30 },
+      { "typeId": "lemon-juice", "ml": 20 }
+    ],
+    "garnish": ["lemon"], "method": "shake",
+    "steps": ["모든 재료를 얼음과 함께 셰이크한다.", "얼음을 걸러 차갑게 식힌 잔에 따른다."],
+    "taste": { "sweet": 2, "sour": 3, "bitter": 1, "tags": ["오렌지", "레몬"] },
+    "description": "오렌지, 레몬이 어우러진 새콤한 칵테일",
+    "originVerified": false,
+    "bartenderNote": "우아하게 들어와서 묵직하게 나갑니다.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "coupe", "colors": ["#FAF6DF", "#E9DFA9"], "ice": "none", "topping": "none", "clarity": 0.5 }
+  },
+  {
+    "id": "gimlet", "nameKo": "김렛", "nameEn": "Gimlet",
+    "ingredients": [
+      { "typeId": "gin", "ml": 60 },
+      { "typeId": "lime-juice", "ml": 20 },
+      { "typeId": "simple-syrup", "ml": 15 }
+    ],
+    "garnish": ["lime"], "method": "shake",
+    "steps": ["모든 재료를 얼음과 함께 셰이크한다.", "얼음을 걸러 차갑게 식힌 잔에 따른다."],
+    "taste": { "sweet": 2, "sour": 4, "bitter": 1, "tags": ["라임", "허브"] },
+    "description": "라임, 허브가 조화된 새콤한 칵테일",
+    "originVerified": false,
+    "bartenderNote": "김렛을 마시기에 너무 이른 시간은 없습니다.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "martini", "colors": ["#EEF4CB", "#C9DC8C"], "ice": "none", "topping": "none", "clarity": 0.6 }
+  },
+  {
+    "id": "long-island-iced-tea", "nameKo": "롱 아일랜드 아이스티", "nameEn": "Long Island Iced Tea",
+    "ingredients": [
+      { "typeId": "vodka", "ml": 15 },
+      { "typeId": "gin", "ml": 15 },
+      { "typeId": "white-rum", "ml": 15 },
+      { "typeId": "tequila", "ml": 15 },
+      { "typeId": "triple-sec", "ml": 15 },
+      { "typeId": "lemon-juice", "ml": 30 },
+      { "typeId": "simple-syrup", "ml": 20 },
+      { "typeId": "cola", "ml": 60, "topUp": true }
+    ],
+    "garnish": ["lemon"], "method": "build",
+    "steps": ["얼음을 채운 잔에 콜라를 뺀 재료를 모두 넣고 젓는다.", "콜라를 붓고 가볍게 젓는다."],
+    "taste": { "sweet": 3, "sour": 3, "bitter": 2, "tags": ["레몬", "콜라"] },
+    "description": "레몬, 콜라가 어우러진 달콤쌉쌀한 칵테일",
+    "origin": "아이스티와 색이 비슷하지만 홍차는 들어가지 않아요.", "originVerified": true,
+    "bartenderNote": "아이스티 아닙니다. 다섯 명이 숨어 있어요.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#D9924A", "#7A3A18"], "ice": "cubes", "topping": "fizz", "clarity": 0.85 }
+  },
+  {
+    "id": "screwdriver", "nameKo": "스크루드라이버", "nameEn": "Screwdriver",
+    "ingredients": [
+      { "typeId": "vodka", "ml": 50 },
+      { "typeId": "orange-juice", "ml": 100 }
+    ],
+    "garnish": ["orange"], "method": "build",
+    "steps": ["얼음을 채운 잔에 보드카를 따른다.", "오렌지 주스를 붓고 가볍게 젓는다."],
+    "taste": { "sweet": 3, "sour": 2, "bitter": 0, "tags": ["오렌지"] },
+    "description": "오렌지가 가득한 달콤한 칵테일",
+    "origin": "공구 드라이버로 저어 마신 데서 온 이름으로 알려져 있어요.", "originVerified": false,
+    "bartenderNote": "나사는 조이고 마음은 풀어 드립니다.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#FFD25A", "#F7A62E"], "ice": "cubes", "topping": "none", "clarity": 0.35 }
+  },
+  {
+    "id": "cosmopolitan", "nameKo": "코스모폴리탄", "nameEn": "Cosmopolitan",
+    "ingredients": [
+      { "typeId": "vodka", "ml": 40 },
+      { "typeId": "triple-sec", "ml": 15 },
+      { "typeId": "lime-juice", "ml": 15, "substitutes": ["lemon-juice"] },
+      { "typeId": "cranberry-juice", "ml": 30 }
+    ],
+    "garnish": ["lime"], "method": "shake",
+    "steps": ["모든 재료를 얼음과 함께 셰이크한다.", "얼음을 걸러 차갑게 식힌 잔에 따른다."],
+    "taste": { "sweet": 2, "sour": 3, "bitter": 1, "tags": ["크랜베리", "오렌지"] },
+    "description": "크랜베리, 오렌지가 어우러진 새콤한 칵테일",
+    "origin": "'세계인'이라는 뜻이에요.", "originVerified": true,
+    "bartenderNote": "한 모금이면 여기가 뉴욕입니다.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "martini", "colors": ["#F07F92", "#D2405F"], "ice": "none", "topping": "none", "clarity": 0.75 }
+  },
+  {
+    "id": "kamikaze", "nameKo": "카미카제", "nameEn": "Kamikaze",
+    "ingredients": [
+      { "typeId": "vodka", "ml": 30 },
+      { "typeId": "triple-sec", "ml": 30 },
+      { "typeId": "lime-juice", "ml": 30 }
+    ],
+    "garnish": ["lime"], "method": "shake",
+    "steps": ["모든 재료를 얼음과 함께 셰이크한다.", "얼음을 걸러 차갑게 식힌 잔에 따른다."],
+    "taste": { "sweet": 2, "sour": 4, "bitter": 1, "tags": ["라임", "오렌지"] },
+    "description": "라임, 오렌지가 어우러진 새콤한 칵테일",
+    "originVerified": false,
+    "bartenderNote": "상큼함이 정면으로 들어옵니다.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "martini", "colors": ["#F1F5DA", "#D6E3A6"], "ice": "none", "topping": "none", "clarity": 0.7 }
+  },
+  {
+    "id": "lemon-drop", "nameKo": "레몬 드롭", "nameEn": "Lemon Drop",
+    "ingredients": [
+      { "typeId": "vodka", "ml": 45 },
+      { "typeId": "triple-sec", "ml": 15 },
+      { "typeId": "lemon-juice", "ml": 20 },
+      { "typeId": "simple-syrup", "ml": 15 }
+    ],
+    "garnish": ["lemon"], "method": "shake",
+    "steps": ["모든 재료를 얼음과 함께 셰이크한다.", "얼음을 걸러 차갑게 식힌 잔에 따른다."],
+    "taste": { "sweet": 3, "sour": 4, "bitter": 0, "tags": ["레몬", "오렌지"] },
+    "description": "레몬, 오렌지가 어우러진 새콤달콤한 칵테일",
+    "originVerified": false,
+    "bartenderNote": "레몬 사탕이 어른이 되었습니다.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "martini", "colors": ["#FBF0A3", "#EFD452"], "ice": "none", "topping": "none", "clarity": 0.6 }
+  },
+  {
+    "id": "sea-breeze", "nameKo": "시 브리즈", "nameEn": "Sea Breeze",
+    "ingredients": [
+      { "typeId": "vodka", "ml": 40 },
+      { "typeId": "cranberry-juice", "ml": 120 },
+      { "typeId": "grapefruit-juice", "ml": 30 }
+    ],
+    "garnish": ["lime"], "method": "build",
+    "steps": ["얼음을 채운 잔에 보드카와 크랜베리 주스를 따른다.", "자몽 주스를 붓고 가볍게 젓는다."],
+    "taste": { "sweet": 2, "sour": 3, "bitter": 1, "tags": ["크랜베리", "자몽"] },
+    "description": "크랜베리, 자몽이 어우러진 상큼한 칵테일",
+    "origin": "'바닷바람'이라는 뜻이에요.", "originVerified": true,
+    "bartenderNote": "창문을 안 열어도 바람이 붑니다.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#F4917F", "#D13E4C"], "ice": "cubes", "topping": "none", "clarity": 0.7 }
+  },
+  {
+    "id": "woo-woo", "nameKo": "우 우", "nameEn": "Woo Woo",
+    "ingredients": [
+      { "typeId": "vodka", "ml": 30 },
+      { "typeId": "peach-liqueur", "ml": 30 },
+      { "typeId": "cranberry-juice", "ml": 90 }
+    ],
+    "garnish": ["lime"], "method": "build",
+    "steps": ["얼음을 채운 잔에 보드카와 피치 리큐르를 따른다.", "크랜베리 주스를 붓고 가볍게 젓는다."],
+    "taste": { "sweet": 4, "sour": 2, "bitter": 0, "tags": ["복숭아", "크랜베리"] },
+    "description": "복숭아, 크랜베리가 어우러진 달콤한 칵테일",
+    "originVerified": false,
+    "bartenderNote": "이름을 두 번 불러야 나옵니다. 우, 우!", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "rocks", "colors": ["#F0687C", "#C22B49"], "ice": "cubes", "topping": "none", "clarity": 0.75 }
+  },
+  {
+    "id": "peach-crush", "nameKo": "피치 크러쉬", "nameEn": "Peach Crush",
+    "ingredients": [
+      { "typeId": "peach-liqueur", "ml": 45 },
+      { "typeId": "sweet-and-sour", "ml": 30 },
+      { "typeId": "cranberry-juice", "ml": 90 }
+    ],
+    "garnish": ["lemon", "cherry"], "method": "shake",
+    "steps": ["피치 리큐르와 스위트 앤 사워 믹스를 얼음과 함께 셰이크한다.", "얼음을 채운 잔에 따르고 크랜베리 주스를 채운다."],
+    "taste": { "sweet": 4, "sour": 3, "bitter": 0, "tags": ["복숭아", "크랜베리"] },
+    "description": "복숭아, 크랜베리가 어우러진 새콤달콤한 칵테일",
+    "originVerified": false,
+    "bartenderNote": "복숭아에게 반하는 데 3초면 충분합니다.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#FF9E8A", "#E4405A"], "ice": "crushed", "topping": "none", "clarity": 0.7 }
+  },
+  {
+    "id": "greyhound", "nameKo": "그레이하운드", "nameEn": "Greyhound",
+    "ingredients": [
+      { "typeId": "vodka", "ml": 45 },
+      { "typeId": "grapefruit-juice", "ml": 120 }
+    ],
+    "garnish": ["lime"], "method": "build",
+    "steps": ["얼음을 채운 잔에 보드카를 따른다.", "자몽 주스를 붓고 가볍게 젓는다."],
+    "taste": { "sweet": 1, "sour": 3, "bitter": 3, "tags": ["자몽"] },
+    "description": "자몽이 가득한 쌉쌀한 칵테일",
+    "origin": "날렵한 사냥개의 이름과 같아요.", "originVerified": true,
+    "bartenderNote": "달리기는 술 깬 다음에 하세요.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#FBC4A4", "#EE8A72"], "ice": "cubes", "topping": "none", "clarity": 0.4 }
+  },
+  {
+    "id": "moscow-mule", "nameKo": "모스코 뮬", "nameEn": "Moscow Mule",
+    "ingredients": [
+      { "typeId": "vodka", "ml": 45 },
+      { "typeId": "lime-juice", "ml": 10, "substitutes": ["lemon-juice"] },
+      { "typeId": "ginger-beer", "ml": 120, "topUp": true, "substitutes": ["ginger-ale"] }
+    ],
+    "garnish": ["lime"], "method": "build",
+    "steps": ["얼음을 채운 잔에 보드카와 라임 주스를 따른다.", "진저비어를 붓고 가볍게 젓는다."],
+    "taste": { "sweet": 2, "sour": 2, "bitter": 2, "tags": ["생강", "라임"] },
+    "description": "생강, 라임이 어우러진 알싸한 칵테일",
+    "origin": "'모스크바의 노새'라는 뜻이에요.", "originVerified": true,
+    "bartenderNote": "노새처럼 뒷발차기가 있습니다.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#F7EDC6", "#E3CD8B"], "ice": "cubes", "topping": "fizz", "clarity": 0.8 }
+  },
+  {
+    "id": "black-russian", "nameKo": "블랙 러시안", "nameEn": "Black Russian",
+    "ingredients": [
+      { "typeId": "vodka", "ml": 50 },
+      { "typeId": "coffee-liqueur", "ml": 20 }
+    ],
+    "garnish": [], "method": "build",
+    "steps": ["얼음을 채운 잔에 보드카와 커피 리큐르를 따른다.", "차가워질 때까지 젓는다."],
+    "taste": { "sweet": 2, "sour": 0, "bitter": 3, "tags": ["커피"] },
+    "description": "커피, 보드카가 어우러진 묵직한 칵테일",
+    "origin": "보드카에서 러시아를, 커피 색에서 검정을 따온 이름으로 알려져 있어요.", "originVerified": false,
+    "bartenderNote": "말수는 적은데 존재감은 큽니다.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "rocks", "colors": ["#7A4426", "#2B130B"], "ice": "cubes", "topping": "none", "clarity": 0.75 }
+  },
+  {
+    "id": "white-russian", "nameKo": "화이트 러시안", "nameEn": "White Russian",
+    "ingredients": [
+      { "typeId": "vodka", "ml": 50 },
+      { "typeId": "coffee-liqueur", "ml": 20 },
+      { "typeId": "cream", "ml": 30, "substitutes": ["milk"] }
+    ],
+    "garnish": [], "method": "build",
+    "steps": ["얼음을 채운 잔에 보드카와 커피 리큐르를 넣고 젓는다.", "생크림을 위에 천천히 띄운다."],
+    "taste": { "sweet": 3, "sour": 0, "bitter": 2, "tags": ["커피", "크림"] },
+    "description": "커피, 크림이 어우러진 부드러운 칵테일",
+    "origin": "블랙 러시안에 흰 크림을 더해 붙은 이름으로 알려져 있어요.", "originVerified": false,
+    "bartenderNote": "저어도 되고 안 저어도 됩니다. 인생처럼요.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "rocks", "colors": ["#FBF1DF", "#EBCFA6", "#7B4626", "#3A1B0E"], "ice": "cubes", "topping": "none", "clarity": 0.15 }
+  },
+  {
+    "id": "godmother", "nameKo": "갓마더", "nameEn": "Godmother",
+    "ingredients": [
+      { "typeId": "vodka", "ml": 35 },
+      { "typeId": "amaretto", "ml": 35 }
+    ],
+    "garnish": [], "method": "build",
+    "steps": ["얼음을 채운 잔에 보드카와 아마레토를 따른다.", "차가워질 때까지 젓는다."],
+    "taste": { "sweet": 3, "sour": 0, "bitter": 1, "tags": ["아몬드"] },
+    "description": "아몬드 향이 은은한 달콤한 칵테일",
+    "originVerified": false,
+    "bartenderNote": "거절할 수 없는 단맛을 제안합니다.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "rocks", "colors": ["#F0C072", "#C97F2E"], "ice": "cubes", "topping": "none", "clarity": 0.95 }
+  },
+  {
+    "id": "mojito", "nameKo": "모히토", "nameEn": "Mojito",
+    "ingredients": [
+      { "typeId": "white-rum", "ml": 45 },
+      { "typeId": "lime-juice", "ml": 20 },
+      { "typeId": "simple-syrup", "ml": 15 },
+      { "typeId": "mint", "ml": 0, "amountText": "잎 8장" },
+      { "typeId": "soda-water", "ml": 90, "topUp": true }
+    ],
+    "garnish": ["lime", "mint"], "method": "build",
+    "steps": ["잔에 민트 잎, 라임 주스, 심플 시럽을 넣고 가볍게 누른다.", "얼음과 럼을 넣고 탄산수를 부어 젓는다."],
+    "taste": { "sweet": 2, "sour": 3, "bitter": 0, "tags": ["민트", "라임"] },
+    "description": "민트, 라임이 어우러진 청량한 칵테일",
+    "originVerified": false,
+    "bartenderNote": "몰디브는 못 가도 모히토는 됩니다.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#DDF0A6", "#9CC955"], "ice": "crushed", "topping": "fizz", "clarity": 0.85 }
+  },
+  {
+    "id": "cuba-libre", "nameKo": "쿠바 리브레", "nameEn": "Cuba Libre",
+    "ingredients": [
+      { "typeId": "white-rum", "ml": 50 },
+      { "typeId": "lime-juice", "ml": 10, "substitutes": ["lemon-juice"] },
+      { "typeId": "cola", "ml": 120, "topUp": true }
+    ],
+    "garnish": ["lime"], "method": "build",
+    "steps": ["얼음을 채운 잔에 럼과 라임 주스를 따른다.", "콜라를 붓고 가볍게 젓는다."],
+    "taste": { "sweet": 3, "sour": 1, "bitter": 1, "tags": ["콜라", "라임"] },
+    "description": "콜라, 라임이 어우러진 달콤한 칵테일",
+    "origin": "'자유로운 쿠바'라는 뜻이에요.", "originVerified": true,
+    "bartenderNote": "콜라가 자유를 찾은 맛입니다.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#8A4A22", "#35150A"], "ice": "cubes", "topping": "fizz", "clarity": 0.7 }
+  },
+  {
+    "id": "malibu-pineapple", "nameKo": "말리부 파인애플", "nameEn": "Malibu Pineapple",
+    "ingredients": [
+      { "typeId": "coconut-rum", "ml": 45 },
+      { "typeId": "pineapple-juice", "ml": 120 }
+    ],
+    "garnish": ["pineapple", "cherry"], "method": "build",
+    "steps": ["얼음을 채운 잔에 코코넛 럼을 따른다.", "파인애플 주스를 붓고 가볍게 젓는다."],
+    "taste": { "sweet": 4, "sour": 2, "bitter": 0, "tags": ["코코넛", "파인애플"] },
+    "description": "코코넛, 파인애플이 어우러진 달콤한 칵테일",
+    "origin": "코코넛 럼 말리부와 파인애플 주스를 그대로 이은 이름이에요.", "originVerified": true,
+    "bartenderNote": "선크림 바르고 드셔도 됩니다.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "hurricane", "colors": ["#FFF0A6", "#F6CC4B"], "ice": "crushed", "topping": "none", "clarity": 0.35 }
+  },
+  {
+    "id": "margarita", "nameKo": "마가리타", "nameEn": "Margarita",
+    "ingredients": [
+      { "typeId": "tequila", "ml": 50 },
+      { "typeId": "triple-sec", "ml": 20 },
+      { "typeId": "lime-juice", "ml": 15 }
+    ],
+    "garnish": ["lime"], "method": "shake",
+    "steps": ["모든 재료를 얼음과 함께 셰이크한다.", "얼음을 걸러 차갑게 식힌 잔에 따른다. 잔 테두리에 소금을 묻히면 더 좋다."],
+    "taste": { "sweet": 1, "sour": 4, "bitter": 1, "tags": ["라임", "오렌지"] },
+    "description": "라임, 오렌지가 어우러진 새콤한 칵테일",
+    "origin": "스페인어권의 여자 이름이에요. 누구의 이름인지는 여러 설이 있어요.", "originVerified": false,
+    "bartenderNote": "소금, 라임, 그리고 약간의 용기.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "coupe", "colors": ["#F1F4CB", "#CFDC8E"], "ice": "none", "topping": "none", "clarity": 0.55 }
+  },
+  {
+    "id": "blue-margarita", "nameKo": "블루 마가리타", "nameEn": "Blue Margarita",
+    "ingredients": [
+      { "typeId": "tequila", "ml": 45 },
+      { "typeId": "blue-curacao", "ml": 20 },
+      { "typeId": "sweet-and-sour", "ml": 45 }
+    ],
+    "garnish": ["lime"], "method": "shake",
+    "steps": ["모든 재료를 얼음과 함께 셰이크한다.", "얼음을 걸러 차갑게 식힌 잔에 따른다."],
+    "taste": { "sweet": 3, "sour": 3, "bitter": 0, "tags": ["오렌지", "라임"] },
+    "description": "오렌지, 감귤이 어우러진 새콤달콤한 칵테일",
+    "origin": "마가리타에 블루 큐라소를 넣어 푸른색을 낸 데서 온 이름이에요.", "originVerified": true,
+    "bartenderNote": "바다색에 속아 파도를 만납니다.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "coupe", "colors": ["#8ADCE6", "#2596C4"], "ice": "none", "topping": "none", "clarity": 0.7 }
+  },
+  {
+    "id": "tequila-sunrise", "nameKo": "테킬라 선라이즈", "nameEn": "Tequila Sunrise",
+    "ingredients": [
+      { "typeId": "tequila", "ml": 45 },
+      { "typeId": "orange-juice", "ml": 90 },
+      { "typeId": "grenadine", "ml": 15 }
+    ],
+    "garnish": ["orange", "cherry"], "method": "build",
+    "steps": ["얼음을 채운 잔에 테킬라와 오렌지 주스를 넣고 젓는다.", "그레나딘 시럽을 천천히 부어 바닥에 가라앉힌다."],
+    "taste": { "sweet": 4, "sour": 2, "bitter": 0, "tags": ["오렌지", "석류"] },
+    "description": "오렌지, 석류가 어우러진 달콤한 칵테일",
+    "origin": "해돋이처럼 물드는 색에서 온 이름으로 알려져 있어요.", "originVerified": false,
+    "bartenderNote": "해 뜰 때까지 마시라는 뜻은 아닙니다.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#FFC83F", "#FFA93A", "#F2622F", "#C41E2F"], "ice": "cubes", "topping": "none", "clarity": 0.45 }
+  },
+  {
+    "id": "whiskey-sour", "nameKo": "위스키 사워", "nameEn": "Whiskey Sour",
+    "ingredients": [
+      { "typeId": "whiskey", "ml": 45 },
+      { "typeId": "sweet-and-sour", "ml": 45 }
+    ],
+    "garnish": ["lemon", "cherry"], "method": "shake",
+    "steps": ["모든 재료를 얼음과 함께 셰이크한다.", "얼음을 채운 잔에 따른다."],
+    "taste": { "sweet": 2, "sour": 3, "bitter": 1, "tags": ["레몬", "오크"] },
+    "description": "레몬, 오크 향이 어우러진 새콤한 칵테일",
+    "origin": "위스키에 새콤한(sour) 재료를 더한 데서 온 이름이에요.", "originVerified": true,
+    "bartenderNote": "위스키가 웃는 얼굴로 찾아왔습니다.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "rocks", "colors": ["#F9D98A", "#E3A33C"], "ice": "cubes", "topping": "none", "clarity": 0.65 }
+  },
+  {
+    "id": "ginger-highball", "nameKo": "진저 하이볼", "nameEn": "Ginger Highball",
+    "ingredients": [
+      { "typeId": "whiskey", "ml": 45 },
+      { "typeId": "ginger-ale", "ml": 120, "topUp": true }
+    ],
+    "garnish": ["lemon"], "method": "build",
+    "steps": ["얼음을 채운 잔에 위스키를 따른다.", "진저에일을 붓고 한 번만 젓는다."],
+    "taste": { "sweet": 3, "sour": 0, "bitter": 1, "tags": ["생강", "오크"] },
+    "description": "생강, 오크 향이 어우러진 달콤한 칵테일",
+    "origin": "하이볼의 탄산수를 진저에일로 바꿔 붙은 이름이에요.", "originVerified": true,
+    "bartenderNote": "하이볼이 처음이라면 이쪽입니다.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#F9DE9A", "#DE9C3E"], "ice": "cubes", "topping": "fizz", "clarity": 0.92 }
+  },
+  {
+    "id": "godfather", "nameKo": "갓파더", "nameEn": "Godfather",
+    "ingredients": [
+      { "typeId": "whiskey", "ml": 35 },
+      { "typeId": "amaretto", "ml": 35 }
+    ],
+    "garnish": [], "method": "build",
+    "steps": ["얼음을 채운 잔에 위스키와 아마레토를 따른다.", "차가워질 때까지 젓는다."],
+    "taste": { "sweet": 3, "sour": 0, "bitter": 2, "tags": ["아몬드", "오크"] },
+    "description": "아몬드, 오크 향이 어우러진 묵직한 칵테일",
+    "origin": "영화 '대부'에서 온 이름으로 알려져 있어요.", "originVerified": false,
+    "bartenderNote": "거절할 수 없는 제안을 하나 하죠.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "rocks", "colors": ["#E39B45", "#A9541B"], "ice": "cubes", "topping": "none", "clarity": 0.95 }
+  },
+  {
+    "id": "apple-highball", "nameKo": "애플 하이볼", "nameEn": "Apple Highball",
+    "ingredients": [
+      { "typeId": "apple-whiskey", "ml": 45 },
+      { "typeId": "soda-water", "ml": 120, "topUp": true, "substitutes": ["lemon-lime-soda"] }
+    ],
+    "garnish": ["lemon"], "method": "build",
+    "steps": ["얼음을 채운 잔에 애플 위스키 리큐르를 따른다.", "탄산수를 붓고 한 번만 젓는다."],
+    "taste": { "sweet": 3, "sour": 1, "bitter": 1, "tags": ["사과"] },
+    "description": "사과, 탄산이 어우러진 달콤한 칵테일",
+    "originVerified": false,
+    "bartenderNote": "하루 사과 한 잔이면 의사가 말립니다.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#FBE7A0", "#E8B24A"], "ice": "cubes", "topping": "fizz", "clarity": 0.95 }
+  },
+  {
+    "id": "amaretto-sour", "nameKo": "아마레토 사워", "nameEn": "Amaretto Sour",
+    "ingredients": [
+      { "typeId": "amaretto", "ml": 45 },
+      { "typeId": "sweet-and-sour", "ml": 45 }
+    ],
+    "garnish": ["lemon", "cherry"], "method": "shake",
+    "steps": ["모든 재료를 얼음과 함께 셰이크한다.", "얼음을 채운 잔에 따른다."],
+    "taste": { "sweet": 4, "sour": 3, "bitter": 0, "tags": ["아몬드", "레몬"] },
+    "description": "아몬드, 레몬이 어우러진 새콤달콤한 칵테일",
+    "origin": "아마레토에 새콤한(sour) 재료를 더한 데서 온 이름이에요.", "originVerified": true,
+    "bartenderNote": "디저트와 술 사이에서 고민할 필요 없습니다.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "rocks", "colors": ["#F8CC7A", "#DD8E38"], "ice": "cubes", "topping": "none", "clarity": 0.55 }
+  },
+  {
+    "id": "kahlua-milk", "nameKo": "깔루아 밀크", "nameEn": "Kahlua Milk",
+    "ingredients": [
+      { "typeId": "coffee-liqueur", "ml": 45 },
+      { "typeId": "milk", "ml": 120 }
+    ],
+    "garnish": [], "method": "build",
+    "steps": ["얼음을 채운 잔에 커피 리큐르를 따른다.", "우유를 천천히 붓고 마시기 전에 젓는다."],
+    "taste": { "sweet": 4, "sour": 0, "bitter": 1, "tags": ["커피", "우유"] },
+    "description": "커피, 우유가 어우러진 달콤한 칵테일",
+    "origin": "커피 리큐르 깔루아와 우유를 그대로 이은 이름이에요.", "originVerified": true,
+    "bartenderNote": "커피우유인 척합니다. 넘어가지 마세요.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "rocks", "colors": ["#F7E9D2", "#DDB98C", "#7E4A2A"], "ice": "cubes", "topping": "none", "clarity": 0.05 }
+  },
+  {
+    "id": "baijiu-highball", "nameKo": "고량주 하이볼", "nameEn": "Baijiu Highball",
+    "ingredients": [
+      { "typeId": "baijiu", "ml": 30 },
+      { "typeId": "lemon-juice", "ml": 10, "substitutes": ["lime-juice"] },
+      { "typeId": "tonic-water", "ml": 135, "topUp": true }
+    ],
+    "garnish": ["lemon"], "method": "build",
+    "steps": ["얼음을 채운 잔에 백주와 레몬 주스를 따른다.", "토닉워터를 붓고 가볍게 젓는다."],
+    "taste": { "sweet": 2, "sour": 2, "bitter": 2, "tags": ["배", "토닉"] },
+    "description": "고량주 향, 레몬, 토닉이 어우러진 산뜻한 칵테일",
+    "originVerified": false,
+    "bartenderNote": "탕수육을 부르는 잔입니다. 책임은 못 져요.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#FAF8E6", "#ECE6BE"], "ice": "cubes", "topping": "fizz", "clarity": 0.95 }
+  },
+  {
+    "id": "shirley-temple", "nameKo": "셜리 템플", "nameEn": "Shirley Temple",
+    "ingredients": [
+      { "typeId": "grenadine", "ml": 15 },
+      { "typeId": "lime-juice", "ml": 10, "substitutes": ["lemon-juice"] },
+      { "typeId": "ginger-ale", "ml": 150, "topUp": true, "substitutes": ["lemon-lime-soda"] }
+    ],
+    "garnish": ["cherry", "lemon"], "method": "build",
+    "steps": ["얼음을 채운 잔에 그레나딘 시럽과 라임 주스를 넣는다.", "진저에일을 붓고 가볍게 젓는다."],
+    "taste": { "sweet": 4, "sour": 1, "bitter": 0, "tags": ["석류", "생강"] },
+    "description": "석류, 생강이 어우러진 달콤한 칵테일",
+    "origin": "미국의 아역 배우 셜리 템플에서 온 이름으로 알려져 있어요.", "originVerified": false,
+    "bartenderNote": "운전하는 분이 오늘의 주인공입니다.", "difficulty": 1, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#FBB08E", "#E2394A"], "ice": "cubes", "topping": "fizz", "clarity": 0.85 }
+  },
+  {
+    "id": "virgin-mojito", "nameKo": "버진 모히토", "nameEn": "Virgin Mojito",
+    "ingredients": [
+      { "typeId": "lime-juice", "ml": 30 },
+      { "typeId": "simple-syrup", "ml": 20 },
+      { "typeId": "mint", "ml": 0, "amountText": "잎 8장" },
+      { "typeId": "soda-water", "ml": 120, "topUp": true, "substitutes": ["lemon-lime-soda"] }
+    ],
+    "garnish": ["lime", "mint"], "method": "build",
+    "steps": ["잔에 민트 잎, 라임 주스, 심플 시럽을 넣고 가볍게 누른다.", "얼음을 넣고 탄산수를 부어 젓는다."],
+    "taste": { "sweet": 2, "sour": 3, "bitter": 0, "tags": ["민트", "라임"] },
+    "description": "민트, 라임이 어우러진 청량한 칵테일",
+    "origin": "술을 뺀 모히토라는 뜻이에요.", "originVerified": true,
+    "bartenderNote": "럼만 빼고 다 진심입니다.", "difficulty": 2, "reviewed": false,
+    "visual": { "glass": "highball", "colors": ["#E4F4B4", "#ACD468"], "ice": "crushed", "topping": "fizz", "clarity": 0.88 }
   }
 ]

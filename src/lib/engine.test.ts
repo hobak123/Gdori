@@ -12,7 +12,7 @@ const judge = (names: string[]) => {
 
 test("PRD 10.1 표의 판정 9개와 부족한 재료가 같다", () => {
   const result = judge(PRD_OWNED);
-  expect(Object.fromEntries(Object.entries(result).map(([id, v]) => [id, [v.status, ...[...v.missing].sort()]]))).toEqual({
+  expect(Object.fromEntries(Object.entries(result).slice(0, 9).map(([id, v]) => [id, [v.status, ...[...v.missing].sort()]]))).toEqual({
     "fuzzy-navel": ["READY"],
     "midori-sour": ["READY"],
     "blue-lagoon": ["ONE_AWAY", "vodka"],
