@@ -5,10 +5,10 @@ import HostLayout from "../components/HostLayout";
 import ShowSwitch from "../components/ShowSwitch";
 import { STATUS_TEXT, type Status } from "../lib/engine";
 import { getIngredient } from "../lib/ingredients";
-import { loadBar, saveBar } from "../lib/inventory";
 import { setShown, shownIds } from "../lib/guestMenu";
 import { abvText, filterMenu, STRENGTHS, TASTES } from "../lib/menu";
 import { markSeen, recommend, SORTS, type Row, type SortKey } from "../lib/recommend";
+import { useBar } from "../lib/useBar";
 
 const nameOf = (id: string) => getIngredient(id).nameKo;
 const DIFFICULTY = ["", "쉬움", "보통", "어려움"];
@@ -45,23 +45,20 @@ function RecipeRow({ row, shown, onShow }: { row: Row; shown: boolean; onShow: (
 }
 
 export default function RecommendPage() {
-  const [bar, setBar] = useState(loadBar);
-  const [rows] = useState(() => recommend(bar));
+  const [bar, update] = useBar();
+  // NEW는 이 화면을 연 순간을 기준으로 남겨 둔다
+  const [seen] = useState(bar.seen);
+  const rows = recommend({ ...bar, seen });
   const [status, setStatus] = useState("");
   const [base, setBase] = useState("");
   const [taste, setTaste] = useState("");
   const [strength, setStrength] = useState("");
   const [sort, setSort] = useState<SortKey>("new");
   useEffect(() => {
-    saveBar(markSeen(loadBar(), rows));
-  }, [rows]);
+    update((b) => markSeen(b, recommend(b)));
+  }, []);
 
   const onMenu = shownIds(bar);
-  function show(id: string, on: boolean) {
-    const next = setShown(loadBar(), [id], on);
-    saveBar(next);
-    setBar(next);
-  }
 
   const count = (s: Status) => rows.filter((r) => r.verdict.status === s).length;
   const shown = filterMenu(rows, taste, strength)
@@ -95,7 +92,7 @@ export default function RecommendPage() {
         </Pick>
       </div>
       {shown.length ? (
-        <ul className="mt-4 divide-y divide-ink/25 border-y border-ink/25">{shown.map((r) => <RecipeRow key={r.id} row={r} shown={onMenu.has(r.id)} onShow={(on) => show(r.id, on)} />)}</ul>
+        <ul className="mt-4 divide-y divide-ink/25 border-y border-ink/25">{shown.map((r) => <RecipeRow key={r.id} row={r} shown={onMenu.has(r.id)} onShow={(on) => update((b) => setShown(b, [r.id], on))} />)}</ul>
       ) : (
         <p className="mt-10 text-center">조건에 맞는 칵테일이 없어요.</p>
       )}

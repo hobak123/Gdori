@@ -1,9 +1,9 @@
 // 호스트가 가진 재료를 추가하고 있음·떨어짐과 분류를 관리하는 화면
 import { useState, type FormEvent } from "react";
 import HostLayout from "../components/HostLayout";
-import { pinShown } from "../lib/guestMenu";
 import { CATEGORIES, getIngredient, ingredientTypes, parseIngredients, suggest } from "../lib/ingredients";
-import { addItems, categoryOf, classify, loadBar, patchItem, removeItem, saveBar, type Bar, type InventoryItem } from "../lib/inventory";
+import { addItems, categoryOf, classify, patchItem, removeItem, type InventoryItem } from "../lib/inventory";
+import { useBar } from "../lib/useBar";
 
 const field = "min-h-11 rounded-xl border border-cocoa bg-white px-3";
 
@@ -30,22 +30,17 @@ function KindSelect({ item, onPick }: { item: InventoryItem; onPick: (value: str
 }
 
 export default function IngredientsPage() {
-  const [bar, setBar] = useState(() => pinShown(loadBar()));
+  const [bar, update] = useBar();
   const [text, setText] = useState("");
   const [notice, setNotice] = useState("");
   const [editing, setEditing] = useState<string | null>(null);
 
-  function update(next: Bar) {
-    saveBar(next);
-    setBar(next);
-  }
-
   function add(entries: { name: string; abv?: number }[]) {
     if (!entries.length) return;
-    const next = addItems(bar, entries);
-    const added = next.items.length - bar.items.length;
-    const unknown = next.items.slice(bar.items.length).filter((i) => !categoryOf(i)).length;
-    update(next);
+    let before = 0;
+    const next = update((b) => { before = b.items.length; return addItems(b, entries); });
+    const added = next.items.length - before;
+    const unknown = next.items.slice(before).filter((i) => !categoryOf(i)).length;
     setText("");
     setNotice(
       (added ? `${added}가지를 추가했어요.` : "이미 있는 재료예요. ‘있음’으로 표시했어요.") +
@@ -55,7 +50,7 @@ export default function IngredientsPage() {
 
   function pickKind(id: string, value: string) {
     const [kind, name] = [value.slice(0, value.indexOf(":")), value.slice(value.indexOf(":") + 1)];
-    update(classify(bar, id, kind === "type" ? { typeId: name } : { typeId: null, category: name }));
+    update((b) => classify(b, id, kind === "type" ? { typeId: name } : { typeId: null, category: name }));
   }
 
   const suggestions = /[,\n]/.test(text) ? [] : suggest(text);
@@ -110,7 +105,7 @@ export default function IngredientsPage() {
                   </button>
                   <button
                     aria-label={`${item.inputName} ${item.inStock ? "있음" : "떨어짐"}. 눌러서 바꾸기`}
-                    onClick={() => update(patchItem(bar, item.id, { inStock: !item.inStock }))}
+                    onClick={() => update((b) => patchItem(b, item.id, { inStock: !item.inStock }))}
                     className={`min-h-11 w-24 shrink-0 rounded-full border border-ink ${item.inStock ? "bg-ink text-white" : ""}`}
                   >
                     {item.inStock ? "있음" : "떨어짐"}
@@ -127,12 +122,12 @@ export default function IngredientsPage() {
                         value={item.abv ?? ""}
                         onChange={(e) => {
                           const abv = e.target.value === "" ? undefined : Number(e.target.value);
-                          if (abv === undefined || (abv >= 0 && abv <= 96)) update(patchItem(bar, item.id, { abv }));
+                          if (abv === undefined || (abv >= 0 && abv <= 96)) update((b) => patchItem(b, item.id, { abv }));
                         }}
                         className={`${field} w-24`}
                       />
                     </label>
-                    <button onClick={() => confirm(`${item.inputName}을(를) 목록에서 지울까요?`) && update(removeItem(bar, item.id))} className="min-h-11 rounded-full border border-order px-4 text-order">
+                    <button onClick={() => confirm(`${item.inputName}을(를) 목록에서 지울까요?`) && update((b) => removeItem(b, item.id))} className="min-h-11 rounded-full border border-order px-4 text-order">
                       목록에서 지우기
                     </button>
                   </div>

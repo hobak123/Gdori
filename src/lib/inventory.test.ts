@@ -1,7 +1,7 @@
 // 재료 이름 알아보기, 붙여넣기, 재료 목록 변경 테스트
 import { expect, test } from "vitest";
 import { findType, ingredientTypes, normalize, parseIngredients } from "./ingredients";
-import { abvIn, addItems, classify, ownedTypes, patchItem, startingBar, type Bar } from "./inventory";
+import { abvIn, addItems, classify, ownedTypes, patchItem, restock, startingBar, type Bar } from "./inventory";
 import { whiskies } from "./menu";
 
 const empty: Bar = { items: [], learned: {}, seen: [] };
@@ -16,6 +16,17 @@ test("별칭과 제품 이름으로 재료를 알아본다", () => {
 
 test("모르는 재료를 다른 재료로 잘못 알아보지 않는다", () => {
   expect(["ginger ale", "tonic water", "진저에일", "토닉워터", "캄파리"].map((n) => findType(n)?.id)).toEqual(["ginger-ale", "tonic-water", "ginger-ale", "tonic-water", undefined]);
+});
+
+test("과일과 탄산수 상표도 알아보되, 과일 이름이 든 다른 재료와 헷갈리지 않는다", () => {
+  expect(["레몬", "라임", "트레비", "레몬 시럽"].map((n) => findType(n)?.id)).toEqual(["lemon-juice", "lime-juice", "soda-water", undefined]);
+});
+
+test("'있어요'를 누르면 떨어진 병을 되살리고, 없던 재료는 새로 넣는다", () => {
+  const out = patchItem(startingBar(), "미도리", { inStock: false });
+  const back = restock(restock(out, "melon-liqueur"), "lemon-juice");
+  expect(back.items).toHaveLength(31);
+  expect(ownedTypes(back)).toEqual(expect.arrayContaining(["melon-liqueur", "lemon-juice"]));
 });
 
 test("같은 이름이 두 재료에 겹쳐 있지 않다", () => {

@@ -4,9 +4,11 @@ import CocktailArt from "../components/CocktailArt";
 import HostLayout from "../components/HostLayout";
 import ShowSwitch from "../components/ShowSwitch";
 import { fullMenu, moveTo, setEdit, setShown, shownIds, type GuestItem } from "../lib/guestMenu";
-import { loadBar, saveBar, type Bar } from "../lib/inventory";
+import { getIngredient } from "../lib/ingredients";
+import { addItems, restock } from "../lib/inventory";
 import { artId, TASTES, type TasteKey } from "../lib/menu";
 import type { MenuEdit } from "../lib/types";
+import { useBar } from "../lib/useBar";
 
 const field = "mt-1 block min-h-11 w-full rounded-xl border border-cocoa bg-white px-3 py-2";
 const small = "min-h-11 rounded-full border border-cocoa px-4 disabled:opacity-30";
@@ -52,14 +54,31 @@ function EditForm({ item, edited, onSave, onReset }: { item: GuestItem; edited: 
   );
 }
 
+// 못 내는 메뉴에 무엇이 부족한지 보여 주고, 누르면 내 재료에 바로 넣는다
+function Missing({ item, onHave }: { item: GuestItem; onHave: (typeId: string | null) => void }) {
+  if (item.available) return null;
+  const lacking = "verdict" in item ? item.verdict.missing.map((id) => ({ id, name: getIngredient(id).nameKo })) : [{ id: null, name: item.nameKo }];
+  return (
+    <div className="mt-1 flex flex-wrap items-center gap-2">
+      <span className="font-bold text-order">부족</span>
+      {lacking.map(({ id, name }) => (
+        <button key={name} aria-label={`${name} 있어요. 내 재료에 추가`} onClick={() => onHave(id)} className="min-h-11 rounded-full border border-order px-4">
+          {name} <span className="font-bold text-order">+ 있어요</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function HostMenuPage() {
-  const [bar, setBar] = useState(loadBar);
+  const [bar, update] = useBar();
+  const [notice, setNotice] = useState("");
   const [kind, setKind] = useState<"cocktails" | "whiskies">("cocktails");
   const [editing, setEditing] = useState<string | null>(null);
 
-  function update(next: Bar) {
-    saveBar(next);
-    setBar(next);
+  function have(item: GuestItem, typeId: string | null) {
+    update((b) => (typeId ? restock(b, typeId) : addItems(b, [{ name: item.nameKo }])));
+    setNotice(`${typeId ? getIngredient(typeId).nameKo : item.nameKo}: ‘있음’으로 바꿨어요. 잘못 눌렀으면 내 재료에서 되돌려 주세요.`);
   }
 
   const items: GuestItem[] = fullMenu(bar)[kind];
@@ -75,15 +94,16 @@ export default function HostMenuPage() {
         <CocktailArt id={artId(item)} name={item.nameKo} className="h-20 w-16 shrink-0" />
         <div className="min-w-0 flex-1">
           <h3 className="text-lg font-bold">
-            {item.nameKo} {!item.available && <span className="inline-block text-base text-order">{list ? "오늘은 품절" : "재료 부족"}</span>}
+            {item.nameKo} {list && !item.available && <span className="inline-block text-base text-order">오늘은 품절</span>}
           </h3>
+          <Missing item={item} onHave={(typeId) => have(item, typeId)} />
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <ShowSwitch name={item.nameKo} on={!!list} onChange={(on) => update(setShown(bar, [item.id], on))} />
+            <ShowSwitch name={item.nameKo} on={!!list} onChange={(on) => update((b) => setShown(b, [item.id], on))} />
             {list && (
               <span className="flex gap-2">
-                <button aria-label={`${item.nameKo} 맨 위로`} disabled={at === 0} onClick={() => update(moveTo(bar, ids, item.id, list[0].id))} className={small}>맨 위로</button>
-                <button aria-label={`${item.nameKo} 위로`} disabled={at === 0} onClick={() => update(moveTo(bar, ids, item.id, list[at - 1].id))} className={small}>▲</button>
-                <button aria-label={`${item.nameKo} 아래로`} disabled={at === list.length - 1} onClick={() => update(moveTo(bar, ids, item.id, list[at + 1].id))} className={small}>▼</button>
+                <button aria-label={`${item.nameKo} 맨 위로`} disabled={at === 0} onClick={() => update((b) => moveTo(b, ids, item.id, list[0].id))} className={small}>맨 위로</button>
+                <button aria-label={`${item.nameKo} 위로`} disabled={at === 0} onClick={() => update((b) => moveTo(b, ids, item.id, list[at - 1].id))} className={small}>▲</button>
+                <button aria-label={`${item.nameKo} 아래로`} disabled={at === list.length - 1} onClick={() => update((b) => moveTo(b, ids, item.id, list[at + 1].id))} className={small}>▼</button>
               </span>
             )}
             <button aria-label={`${item.nameKo} 문구 수정`} aria-expanded={editing === item.id} onClick={() => setEditing(editing === item.id ? null : item.id)} className="min-h-11 text-cocoa underline underline-offset-4">
@@ -96,8 +116,8 @@ export default function HostMenuPage() {
         <EditForm
           item={item}
           edited={!!bar.edits?.[item.id]}
-          onSave={(edit) => { update(setEdit(bar, item.id, edit)); setEditing(null); }}
-          onReset={() => { update(setEdit(bar, item.id, null)); setEditing(null); }}
+          onSave={(edit) => { update((b) => setEdit(b, item.id, edit)); setEditing(null); }}
+          onReset={() => { update((b) => setEdit(b, item.id, null)); setEditing(null); }}
         />
       )}
     </li>
@@ -112,14 +132,15 @@ export default function HostMenuPage() {
         ))}
       </div>
 
-      <h2 className="mt-6 text-xl font-bold">메뉴판에 있는 것 <span className="text-base font-normal text-cocoa">{shown.length}</span></h2>
+      <p role="status" className="mt-3 min-h-6">{notice}</p>
+      <h2 className="mt-3 text-xl font-bold">메뉴판에 있는 것 <span className="text-base font-normal text-cocoa">{shown.length}</span></h2>
       {shown.length ? <ul className={list}>{shown.map((item, i) => row(item, i, shown))}</ul> : <p className="mt-2">아직 올린 메뉴가 없어요.</p>}
 
       {hidden.length > 0 && (
         <>
           <h2 className="mt-8 text-xl font-bold">숨긴 것 <span className="text-base font-normal text-cocoa">{hidden.length}</span></h2>
           {ready.length > 0 && (
-            <button onClick={() => update(setShown(bar, ready.map((i) => i.id), true))} className="mt-2 min-h-11 rounded-full bg-order px-6 text-white">
+            <button onClick={() => update((b) => setShown(b, ready.map((i) => i.id), true))} className="mt-2 min-h-11 rounded-full bg-order px-6 text-white">
               지금 낼 수 있는 {ready.length}가지 모두 올리기
             </button>
           )}

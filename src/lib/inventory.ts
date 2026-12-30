@@ -33,6 +33,12 @@ export function addItems(bar: Bar, entries: { name: string; abv?: number }[]): B
   return { ...bar, items };
 }
 
+// '있어요'를 눌렀을 때. 같은 재료가 한 병만 등록돼 있으면 그 병을 되살리고, 아니면 재료 이름으로 더한다
+export function restock(bar: Bar, typeId: string): Bar {
+  const same = bar.items.filter((i) => i.typeId === typeId);
+  return same.length === 1 ? patchItem(bar, same[0].id, { inStock: true }) : addItems(bar, [{ name: getIngredient(typeId).nameKo }]);
+}
+
 export const patchItem = (bar: Bar, id: string, patch: Partial<InventoryItem>): Bar => ({
   ...bar,
   items: bar.items.map((i) => (i.id === id ? { ...i, ...patch } : i)),
@@ -64,6 +70,13 @@ export function loadBar(): Bar {
   } catch {
     return startingBar();
   }
+}
+
+// 다른 탭에서 저장했거나 이 화면으로 돌아왔을 때 알린다. 아이패드는 뒤에 있던 탭에 저장 소식을 전하지 않을 수 있다
+export function watchBar(onChange: () => void) {
+  const events = [[window, "storage"], [window, "pageshow"], [document, "visibilitychange"]] as const;
+  for (const [target, name] of events) target.addEventListener(name, onChange);
+  return () => events.forEach(([target, name]) => target.removeEventListener(name, onChange));
 }
 
 export function saveBar(bar: Bar) {

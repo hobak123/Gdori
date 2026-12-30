@@ -2,13 +2,13 @@
 import { useEffect, useState } from "react";
 import { canMake } from "./engine";
 import { normalize } from "./ingredients";
-import { loadBar, type Bar } from "./inventory";
-import { whiskies as allWhiskies, type MenuItem } from "./menu";
-import { recommend } from "./recommend";
+import { loadBar, watchBar, type Bar } from "./inventory";
+import { whiskies as allWhiskies } from "./menu";
+import { recommend, type Row } from "./recommend";
 import type { MenuEdit, Whisky } from "./types";
 
 type Available = { available: boolean };
-export type GuestCocktail = MenuItem & Available;
+export type GuestCocktail = Row & Available;
 export type GuestWhisky = Whisky & Available;
 export type GuestItem = GuestCocktail | GuestWhisky;
 
@@ -66,13 +66,9 @@ export function guestMenu(bar: Bar) {
   return { cocktails: cocktails.filter((m) => shown.has(m.id)), whiskies: whiskies.filter((m) => shown.has(m.id)) };
 }
 
-// 같은 기기의 다른 창에서 호스트가 저장하면 새로고침 없이 바뀐다 (다른 기기는 3단계의 Firestore부터)
+// 같은 기기의 다른 탭에서 호스트가 저장하면 새로고침 없이 바뀐다 (다른 기기는 3단계의 Firestore부터)
 export function useGuestMenu() {
   const [menu, setMenu] = useState(() => guestMenu(loadBar()));
-  useEffect(() => {
-    const refresh = () => setMenu(guestMenu(loadBar()));
-    addEventListener("storage", refresh);
-    return () => removeEventListener("storage", refresh);
-  }, []);
+  useEffect(() => watchBar(() => setMenu(guestMenu(loadBar()))), []);
   return menu;
 }

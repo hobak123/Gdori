@@ -21,7 +21,7 @@
   { "id": "lime-juice", "nameKo": "라임 주스", "category": "주스", "aliases": ["lime juice", "라임즙"], "defaultAbv": 0, "allergens": [], "isStaple": false },
   { "id": "cranberry-juice", "nameKo": "크랜베리 주스", "category": "주스", "aliases": ["cranberry juice", "크랜베리"], "defaultAbv": 0, "allergens": [], "isStaple": false },
   { "id": "grapefruit-juice", "nameKo": "자몽 주스", "category": "주스", "aliases": ["grapefruit juice", "자몽즙"], "defaultAbv": 0, "allergens": [], "isStaple": false },
-  { "id": "soda-water", "nameKo": "탄산수", "category": "탄산", "aliases": ["soda water", "클럽 소다"], "defaultAbv": 0, "allergens": [], "isStaple": false },
+  { "id": "soda-water", "nameKo": "탄산수", "category": "탄산", "aliases": ["soda water", "클럽 소다", "소다수", "트레비", "씨그램", "페리에"], "defaultAbv": 0, "allergens": [], "isStaple": false },
   { "id": "lemon-lime-soda", "nameKo": "사이다", "category": "탄산", "aliases": ["스프라이트", "sprite"], "defaultAbv": 0, "allergens": [], "isStaple": false },
   { "id": "tonic-water", "nameKo": "토닉워터", "category": "탄산", "aliases": ["tonic water", "토닉"], "defaultAbv": 0, "allergens": [], "isStaple": false },
   { "id": "cola", "nameKo": "콜라", "category": "탄산", "aliases": ["cola", "코카콜라", "펩시"], "defaultAbv": 0, "allergens": [], "isStaple": false },

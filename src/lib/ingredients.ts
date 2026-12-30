@@ -18,11 +18,15 @@ export const normalize = (name: string) => name.toLowerCase().replace(/[^\p{L}\p
 
 const names = ingredientTypes.flatMap((type) => [type.nameKo, ...type.aliases].map((name) => ({ type, key: normalize(name) })));
 
+// 과일은 짜서 주스로 쓴다. '레몬 시럽'이 주스가 되지 않게 이름이 똑같을 때만 알아본다
+const FRUITS: Record<string, string> = { 레몬: "lemon-juice", 라임: "lime-juice", 오렌지: "orange-juice", 자몽: "grapefruit-juice", 파인애플: "pineapple-juice" };
+
 // '앱솔루트 오리지널'처럼 아는 이름이 들어 있어도 알아본다. 가장 긴 이름을 골라 '바카디 모히토'가 럼이 되지 않게 한다
 export function findType(input: string): IngredientType | null {
   const key = normalize(input);
   const exact = names.find((n) => n.key === key);
   if (exact) return exact.type;
+  if (Object.hasOwn(FRUITS, key)) return getIngredient(FRUITS[key]);
   const inside = names
     .filter((n) => !n.type.isStaple && n.key.length >= (/^[a-z]+$/.test(n.key) ? 5 : 2) && key.includes(n.key))
     .sort((a, b) => b.key.length - a.key.length);
