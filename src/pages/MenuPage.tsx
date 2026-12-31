@@ -4,6 +4,7 @@ import { Link, Navigate, useSearchParams } from "react-router";
 import BarTitle from "../components/BarTitle";
 import MenuPages from "../components/MenuPages";
 import Roulette from "../components/Roulette";
+import RouletteWheel from "../components/RouletteWheel";
 import { loadGuest } from "../lib/guest";
 import { filterMenu, STRENGTHS, TASTES } from "../lib/menu";
 import { isActive } from "../lib/orders";
@@ -64,13 +65,19 @@ export default function MenuPage() {
   return (
     <main className="menu-screen mx-auto flex max-w-7xl flex-col">
       <header className="shrink-0 px-4">
-        <BarTitle />
+        <BarTitle
+          left={
+            <button aria-label="룰렛" disabled={!canSpin.length} onClick={() => setSpinning(true)} className="block w-full text-center text-sm leading-tight font-bold disabled:opacity-40">
+              <RouletteWheel className="mx-auto w-[82%]" />
+              <span className="mt-1 block">룰렛</span>
+            </button>
+          }
+        />
         <p className="text-center text-cocoa">
           {guest.nickname}님, 오늘은 뭐로 드릴까요?{" "}
           <Link to="/my" className={`inline-flex min-h-11 items-center px-2 font-bold underline underline-offset-4 ${ready ? "text-order" : "text-ink"}`}>
             {ready ? `완성된 주문 ${ready}` : `주문 현황${going ? ` ${going}` : ""}`}
           </Link>
-          <button disabled={!canSpin.length} onClick={() => setSpinning(true)} className="min-h-11 px-2 font-bold text-ink underline underline-offset-4 disabled:opacity-40">룰렛</button>
         </p>
         {guest.adult ? (
           <div className="flex flex-wrap justify-center gap-x-10">

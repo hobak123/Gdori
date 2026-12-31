@@ -82,7 +82,7 @@
     font-size: clamp(0.875rem, 1.55vw - 2px, 1.0625rem);
   }
 
-  /* 제목은 화면 한가운데, 조명 트리는 바로 오른쪽에 둔다. 왼쪽을 트리 폭만큼 비워 가운데를 맞춘다 */
+  /* 제목은 화면 한가운데, 조명 트리는 바로 오른쪽에 둔다. 왼쪽에도 트리 폭만큼 자리를 두어 가운데를 맞춘다 */
   .bar-title {
     --tree: clamp(50px, 25vw - 40px, 142px);
     position: relative;
@@ -91,8 +91,12 @@
     align-items: flex-end;
     justify-content: center;
     width: calc(100vw - 2rem);
-    padding: 0.75rem 0 0 var(--tree);
+    padding-top: 0.75rem;
     transform: translateX(-50%);
+  }
+  .title-left {
+    flex: none;
+    width: var(--tree);
   }
   /* 넓은 화면에서는 인사말 옆까지 내려와 제목 높이를 늘리지 않는다 */
   .light-tree {
@@ -127,6 +131,35 @@
     }
     96.6% {
       opacity: 0.45;
+    }
+  }
+
+  /* 룰렛. 멈출 자리는 RouletteWheel이 정하고 여기서는 출발 자리만 적는다. 창의 이름이 멈추기 조금 전에 끝난다 */
+  .wheel-rotor {
+    animation: wheel-turn 2.5s cubic-bezier(0.15, 0.55, 0.3, 1);
+  }
+  .wheel-ball {
+    animation: wheel-turn 2.4s cubic-bezier(0.2, 0.5, 0.35, 1);
+  }
+  .wheel-drop {
+    transform: scale(0.8);
+    animation: wheel-drop 2.4s ease-in;
+  }
+  @keyframes wheel-turn {
+    from {
+      transform: rotate(0deg);
+    }
+  }
+  /* 구슬은 바깥 길을 돌다가 칸으로 떨어진다 */
+  @keyframes wheel-drop {
+    0%, 60% {
+      transform: scale(1);
+    }
+    82% {
+      transform: scale(0.76);
+    }
+    90% {
+      transform: scale(0.84);
     }
   }
 
@@ -201,7 +234,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .neon {
+  .neon,
+  .wheel-rotor,
+  .wheel-ball,
+  .wheel-drop {
     animation: none;
   }
 }
