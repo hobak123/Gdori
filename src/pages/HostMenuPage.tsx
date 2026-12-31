@@ -9,6 +9,7 @@ import { getIngredient } from "../lib/ingredients";
 import { addItems, restock } from "../lib/inventory";
 import { artId, TASTES, type TasteKey } from "../lib/menu";
 import type { MenuEdit } from "../lib/types";
+import { removePick, room } from "../lib/room";
 import { useBar } from "../lib/useBar";
 
 const field = "mt-1 block min-h-11 w-full rounded-xl border border-cocoa bg-white px-3 py-2";
@@ -71,6 +72,35 @@ function Missing({ item, onHave }: { item: GuestItem; onHave: (typeId: string | 
   );
 }
 
+// 손님이 한 추천을 새것부터 모아 보여 주고 지우게 한다
+function GuestPicks({ nameOf }: { nameOf: (menuId: string) => string }) {
+  const { picks } = room.use();
+  const [notice, setNotice] = useState("");
+  if (!picks.length) return null;
+  function remove(id: string, label: string) {
+    if (!confirm(`${label} 추천을 지울까요?`)) return;
+    setNotice("");
+    removePick(id).catch(() => setNotice("지우지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요."));
+  }
+  return (
+    <details className="mt-4">
+      <summary className="min-h-11 cursor-pointer text-lg font-bold">손님 추천 {picks.length}</summary>
+      <p role="status" className="text-order">{notice}</p>
+      <ul className="divide-y divide-ink/25 border-y border-ink/25">
+        {[...picks].reverse().map((p) => {
+          const label = `${p.name}님의 ${nameOf(p.menuId)}`;
+          return (
+            <li key={p.id} className="flex items-center justify-between gap-3 py-2">
+              <span className="min-w-0"><strong>{p.name}</strong> · {nameOf(p.menuId)}</span>
+              <button aria-label={`${label} 추천 지우기`} onClick={() => remove(p.id, label)} className={`${small} shrink-0`}>지우기</button>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
+}
+
 export default function HostMenuPage() {
   const [bar, update] = useBar();
   const [notice, setNotice] = useState("");
@@ -82,7 +112,8 @@ export default function HostMenuPage() {
     setNotice(`${typeId ? getIngredient(typeId).nameKo : item.nameKo}: ‘있음’으로 바꿨어요. 잘못 눌렀으면 내 재료에서 되돌려 주세요.`);
   }
 
-  const items: GuestItem[] = fullMenu(bar)[kind];
+  const all = fullMenu(bar);
+  const items: GuestItem[] = all[kind];
   const ids = items.map((i) => i.id);
   const onMenu = shownIds(bar);
   const shown = items.filter((i) => onMenu.has(i.id));
@@ -137,6 +168,7 @@ export default function HostMenuPage() {
   const list = "mt-2 divide-y divide-ink/25 border-y border-ink/25";
   return (
     <HostLayout title="메뉴판 편집">
+      <GuestPicks nameOf={(id) => [...all.cocktails, ...all.whiskies].find((m) => m.id === id)?.nameKo ?? "없어진 메뉴"} />
       <div role="group" aria-label="종류" className="mt-3 flex gap-2">
         {([["cocktails", "칵테일"], ["whiskies", "위스키"]] as const).map(([key, label]) => (
           <button key={key} aria-pressed={kind === key} onClick={() => { setKind(key); setEditing(null); }} className={`${small} aria-pressed:bg-ink aria-pressed:text-white`}>{label}</button>
