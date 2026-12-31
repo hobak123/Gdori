@@ -1,0 +1,23 @@
+{
+  "id": "/host",
+  "name": "지도리 호스트",
+  "short_name": "지도리 호스트",
+  "lang": "ko",
+  "start_url": "/host",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ead9c2",
+  "theme_color": "#ead9c2",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

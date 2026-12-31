@@ -7,7 +7,18 @@
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#EAD9C2" />
     <title>지도리 Bar</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/guest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="지도리 Bar" />
+    <script>
+      // 호스트 화면에서 홈 화면에 추가하면 호스트용 앱으로 설치되게 한다
+      if (location.pathname.startsWith("/host")) {
+        document.querySelector('link[rel="manifest"]').href = "/host.webmanifest";
+        document.querySelector('meta[name="apple-mobile-web-app-title"]').content = "지도리 호스트";
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" />
