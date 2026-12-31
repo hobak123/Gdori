@@ -1,4 +1,4 @@
-// 영업 상태, 주문, 입장 요청을 실시간으로 읽고 바꾸는 파일. 손님은 자기 기기의 주문만, 호스트는 전부 본다
+// 영업 상태, 주문, 입장 요청을 실시간으로 읽고 바꾸는 파일. 주문 현황에서 손님은 자기 기기의 주문만, 호스트는 전부 본다
 import { collection, deleteDoc, doc, getDocs, limit, onSnapshot, orderBy, query, runTransaction, serverTimestamp, setDoc, updateDoc, where, type DocumentData, type QuerySnapshot } from "firebase/firestore";
 import { ring } from "./alarm";
 import { entry, type EntryStatus } from "./entry";

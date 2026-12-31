@@ -39,3 +39,6 @@ export const byParty = (orders: Order[]): PartyHistory[] =>
       guests: groupBy(list, (o) => o.nickname).map(([name, own]) => ({ name, drinks: drinksOf(own) })),
     }))
     .sort((a, b) => b.date - a.date);
+
+// 술 종류와 상관없이 가장 많이 시킨 세 명. 잔 수가 같으면 그 잔 수에 먼저 닿은 사람이 앞선다
+export const topGuests = (guests: GuestHistory[]) => [...guests].sort((a, b) => b.glasses - a.glasses || a.last - b.last).slice(0, 3);

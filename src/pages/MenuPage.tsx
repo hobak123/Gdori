@@ -3,8 +3,8 @@ import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
 import BarTitle from "../components/BarTitle";
 import MenuPages from "../components/MenuPages";
-import Roulette from "../components/Roulette";
-import RouletteWheel from "../components/RouletteWheel";
+import RandomBox from "../components/RandomBox";
+import { cloud } from "../lib/firebase";
 import { loadGuest } from "../lib/guest";
 import { filterMenu, STRENGTHS, TASTES } from "../lib/menu";
 import { isActive } from "../lib/orders";
@@ -18,7 +18,7 @@ function FilterRow({ title, options, selected, onSelect }: {
   onSelect: (key: string | null) => void;
 }) {
   return (
-    <div role="group" aria-label={`${title} 필터`} className="filter-row flex max-w-full items-center">
+    <div role="group" aria-label={`${title} 필터`} className="filter-row mr-6 inline-flex max-w-full items-center align-top">
       <span className="mr-1 shrink-0 font-bold">{title}</span>
       {options.map(([key, label]) => (
         <button
@@ -38,7 +38,7 @@ export default function MenuPage() {
   const [guest] = useState(loadGuest);
   const { menu, failed } = useGuestMenu();
   const { orders } = room.use();
-  const [spinning, setSpinning] = useState(false);
+  const [drawing, setDrawing] = useState(false);
   const [params, setParams] = useSearchParams();
   if (!guest) return <Navigate to="/" replace />;
 
@@ -49,7 +49,7 @@ export default function MenuPage() {
   const available = guest.adult ? cocktails : filterMenu(cocktails, null, "none");
   const items = whisky ? whiskies : filterMenu(available, taste, strength);
 
-  const canSpin = items.filter((i) => i.available);
+  const canDraw = items.filter((i) => i.available);
   const going = orders.filter(isActive).length;
   const ready = orders.filter((o) => o.status === "ready").length;
 
@@ -67,9 +67,8 @@ export default function MenuPage() {
       <header className="shrink-0 px-4">
         <BarTitle
           left={
-            <button aria-label="룰렛" disabled={!canSpin.length} onClick={() => setSpinning(true)} className="block w-full text-center text-sm leading-tight font-bold disabled:opacity-40">
-              <RouletteWheel className="mx-auto w-[82%]" />
-              <span className="mt-1 block">룰렛</span>
+            <button aria-label="랜덤박스" disabled={!canDraw.length} onClick={() => setDrawing(true)} className="block w-full disabled:opacity-40">
+              <img src="/box.webp" alt="" className="h-auto w-full" />
             </button>
           }
         />
@@ -79,14 +78,15 @@ export default function MenuPage() {
             {ready ? `완성된 주문 ${ready}` : `주문 현황${going ? ` ${going}` : ""}`}
           </Link>
         </p>
+        {cloud && <Link to="/fame" className="float-right inline-flex min-h-11 items-center rounded-full border border-cocoa px-4 font-bold">명예의 전당</Link>}
         {guest.adult ? (
-          <div className="flex flex-wrap justify-center gap-x-10">
+          <div>
             <FilterRow title="메뉴" options={[[null, "칵테일"], ["whisky", "위스키"]]} selected={whisky ? "whisky" : null} onSelect={(v) => setParams(v ? { kind: v } : {}, { replace: true })} />
             {!whisky && <FilterRow title="맛" options={[[null, "전체"], ...Object.entries(TASTES)]} selected={taste} onSelect={(v) => update({ taste: v, page: null })} />}
             {!whisky && <FilterRow title="도수" options={[[null, "전체"], ...Object.entries(STRENGTHS).map(([k, s]): [string, string] => [k, s.label])]} selected={strength} onSelect={(v) => update({ strength: v, page: null })} />}
           </div>
         ) : (
-          <p className="text-center">무알코올 메뉴만 보여 드려요.</p>
+          <p className="flex min-h-11 items-center">무알코올 메뉴만 보여 드려요.</p>
         )}
       </header>
 
@@ -102,7 +102,7 @@ export default function MenuPage() {
       ) : (
         <MenuPages key={`${whisky}-${taste}-${strength}`} items={items} page={(Number(params.get("page")) || 1) - 1} onPage={(p) => update({ page: p ? String(p + 1) : null })} />
       )}
-      {spinning && canSpin.length > 0 && <Roulette items={canSpin} onClose={() => setSpinning(false)} />}
+      {drawing && canDraw.length > 0 && <RandomBox items={canDraw} onClose={() => setDrawing(false)} />}
     </main>
   );
 }

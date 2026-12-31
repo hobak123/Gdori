@@ -94,9 +94,11 @@
     padding-top: 0.75rem;
     transform: translateX(-50%);
   }
+  /* 화면 왼쪽 끝과 간판 사이의 한가운데에 놓는다. 26rem은 간판의 가장 넓은 폭이다 */
   .title-left {
     flex: none;
     width: var(--tree);
+    transform: translateX(min(0px, (26rem - 100vw) / 4 + var(--tree) / 2));
   }
   /* 넓은 화면에서는 인사말 옆까지 내려와 제목 높이를 늘리지 않는다 */
   .light-tree {
@@ -134,32 +136,14 @@
     }
   }
 
-  /* 룰렛. 멈출 자리는 RouletteWheel이 정하고 여기서는 출발 자리만 적는다. 창의 이름이 멈추기 조금 전에 끝난다 */
-  .wheel-rotor {
-    animation: wheel-turn 2.5s cubic-bezier(0.15, 0.55, 0.3, 1);
+  /* 시상대에 한 명씩 올라온다. 순서는 Podium이 정한다 */
+  .podium {
+    animation: podium 0.7s ease-out backwards;
   }
-  .wheel-ball {
-    animation: wheel-turn 2.4s cubic-bezier(0.2, 0.5, 0.35, 1);
-  }
-  .wheel-drop {
-    transform: scale(0.8);
-    animation: wheel-drop 2.4s ease-in;
-  }
-  @keyframes wheel-turn {
+  @keyframes podium {
     from {
-      transform: rotate(0deg);
-    }
-  }
-  /* 구슬은 바깥 길을 돌다가 칸으로 떨어진다 */
-  @keyframes wheel-drop {
-    0%, 60% {
-      transform: scale(1);
-    }
-    82% {
-      transform: scale(0.76);
-    }
-    90% {
-      transform: scale(0.84);
+      opacity: 0;
+      transform: translateY(2.5rem);
     }
   }
 
@@ -235,9 +219,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .neon,
-  .wheel-rotor,
-  .wheel-ball,
-  .wheel-drop {
+  .podium {
     animation: none;
   }
 }

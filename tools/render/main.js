@@ -6,6 +6,7 @@ import recipes from "../../seed/recipes.json";
 import { buildBulb, buildDrink, WHISKY_POURS } from "./models.js";
 import { makePaper } from "./paper.js";
 import { addInk, brush, noiseField, paint } from "./painter.js";
+import { buildBox } from "./box.js";
 import { buildDrift, buildTitle } from "./title.js";
 
 const W = 720, H = 864;
@@ -166,9 +167,10 @@ window.renderBulb = async (samples) => {
   return canvas.toDataURL("image/webp", 0.92);
 };
 
-// 겨울 간판과 바닥에 쌓인 눈
+// 겨울 간판과 바닥에 쌓인 눈, 랜덤박스
 window.renderTitle = async (samples) => renderWinter(await buildTitle(), [-9, 9, 5, -1.4], 1200, samples);
 window.renderDrift = async (samples) => renderWinter(buildDrift(), [-12, 12, 2.3, 0], 2400, samples);
+window.renderBox = async (samples) => renderWinter(buildBox(), [-4.95, 4.95, 5.4, -4.2], 640, samples);
 
 async function renderWinter(scene, view, outWidth, samples) {
   const w = Math.round((view[1] - view[0]) * 100), h = Math.round((view[2] - view[3]) * 100);

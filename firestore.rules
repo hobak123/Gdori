@@ -63,7 +63,8 @@ service cloud.firestore {
       allow read, write: if isHost();
     }
     match /orders/{id} {
-      allow read: if isHost() || (entered() && resource.data.uid == request.auth.uid);
+      // 명예의 전당에서 모두의 기록을 함께 본다
+      allow read: if entered();
       allow create: if entered()
         && request.resource.data.keys().hasOnly(['uid', 'session', 'nickname', 'menuId', 'menuName', 'quantity', 'note', 'status', 'createdAt', 'updatedAt'])
         && request.resource.data.uid == request.auth.uid

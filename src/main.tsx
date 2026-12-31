@@ -10,6 +10,7 @@ import { cloud } from "./lib/firebase";
 import { startFizz } from "./lib/fizz";
 import CocktailPage from "./pages/CocktailPage";
 import EntrancePage from "./pages/EntrancePage";
+import FamePage from "./pages/FamePage";
 import HistoryPage from "./pages/HistoryPage";
 import HostMenuPage from "./pages/HostMenuPage";
 import HostOrdersPage from "./pages/HostOrdersPage";
@@ -30,6 +31,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/menu" element={<MenuPage />} />
           <Route path="/menu/:id" element={<CocktailPage />} />
           <Route path="/my" element={<MyOrdersPage />} />
+          {cloud && <Route path="/fame" element={<FamePage />} />}
         </Route>
         <Route element={<HostGate />}>
           <Route path="/host" element={cloud ? <HostOrdersPage /> : <Navigate to="/host/ingredients" replace />} />
