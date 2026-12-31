@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
 import BarTitle from "../components/BarTitle";
 import MenuPages from "../components/MenuPages";
+import Roulette from "../components/Roulette";
 import { loadGuest } from "../lib/guest";
 import { filterMenu, STRENGTHS, TASTES } from "../lib/menu";
 import { isActive } from "../lib/orders";
@@ -36,6 +37,7 @@ export default function MenuPage() {
   const [guest] = useState(loadGuest);
   const { menu, failed } = useGuestMenu();
   const { orders } = room.use();
+  const [spinning, setSpinning] = useState(false);
   const [params, setParams] = useSearchParams();
   if (!guest) return <Navigate to="/" replace />;
 
@@ -46,6 +48,7 @@ export default function MenuPage() {
   const available = guest.adult ? cocktails : filterMenu(cocktails, null, "none");
   const items = whisky ? whiskies : filterMenu(available, taste, strength);
 
+  const canSpin = items.filter((i) => i.available);
   const going = orders.filter(isActive).length;
   const ready = orders.filter((o) => o.status === "ready").length;
 
@@ -67,6 +70,7 @@ export default function MenuPage() {
           <Link to="/my" className={`inline-flex min-h-11 items-center px-2 font-bold underline underline-offset-4 ${ready ? "text-order" : "text-ink"}`}>
             {ready ? `완성된 주문 ${ready}` : `주문 현황${going ? ` ${going}` : ""}`}
           </Link>
+          <button disabled={!canSpin.length} onClick={() => setSpinning(true)} className="min-h-11 px-2 font-bold text-ink underline underline-offset-4 disabled:opacity-40">룰렛</button>
         </p>
         {guest.adult ? (
           <div className="flex flex-wrap justify-center gap-x-10">
@@ -91,6 +95,7 @@ export default function MenuPage() {
       ) : (
         <MenuPages key={`${whisky}-${taste}-${strength}`} items={items} page={(Number(params.get("page")) || 1) - 1} onPage={(p) => update({ page: p ? String(p + 1) : null })} />
       )}
+      {spinning && canSpin.length > 0 && <Roulette items={canSpin} onClose={() => setSpinning(false)} />}
     </main>
   );
 }
