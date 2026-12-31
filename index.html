@@ -9,15 +9,19 @@
     <title>지도리 Bar</title>
     <link rel="icon" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/guest.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="지도리 Bar" />
     <script>
-      // 호스트 화면에서 홈 화면에 추가하면 호스트용 앱으로 설치되게 한다
-      if (location.pathname.startsWith("/host")) {
-        document.querySelector('link[rel="manifest"]').href = "/host.webmanifest";
-        document.querySelector('meta[name="apple-mobile-web-app-title"]').content = "지도리 호스트";
-      }
+      // 손님용과 호스트용 앱 설정 중 주소에 맞는 것 하나만 넣는다. 넣은 뒤에 바꾸면 아이폰이 바꾸기 전 것을 쓸 수 있다
+      (function () {
+        var host = location.pathname.indexOf("/host") === 0;
+        var manifest = document.createElement("link");
+        manifest.rel = "manifest";
+        manifest.href = host ? "/host.webmanifest" : "/guest.webmanifest";
+        var title = document.createElement("meta");
+        title.name = "apple-mobile-web-app-title";
+        title.content = host ? "지도리 호스트" : "지도리 Bar";
+        document.head.append(manifest, title);
+      })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
