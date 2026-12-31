@@ -71,6 +71,7 @@ export default function MenuPage() {
               <img src="/box.webp" alt="" className="mx-auto mb-2 h-auto w-3/4 min-w-11" />
             </button>
           }
+          right={cloud && <Link to="/fame" aria-label="명예의 전당" className="fame-link"><img src="/trophy.webp" alt="" className="h-auto w-full" /></Link>}
         />
         <p className="text-center text-cocoa">
           {guest.nickname}님, 오늘은 뭐로 드릴까요?{" "}
@@ -78,12 +79,6 @@ export default function MenuPage() {
             {ready ? `완성된 주문 ${ready}` : `주문 현황${going ? ` ${going}` : ""}`}
           </Link>
         </p>
-        {cloud && (
-          <Link to="/fame" className="fame-link float-right text-center text-sm leading-tight font-bold">
-            <img src="/trophy.webp" alt="" className="mx-auto h-14 w-auto" />
-            명예의 전당
-          </Link>
-        )}
         {guest.adult ? (
           <div className="pt-3">
             <FilterRow title="메뉴" options={[[null, "칵테일"], ["whisky", "위스키"]]} selected={whisky ? "whisky" : null} onSelect={(v) => setParams(v ? { kind: v } : {}, { replace: true })} />
