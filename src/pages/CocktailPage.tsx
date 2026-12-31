@@ -2,9 +2,11 @@
 import { useEffect, useState } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import CocktailArt from "../components/CocktailArt";
+import OrderSheet from "../components/OrderSheet";
 import PickBadge from "../components/PickBadge";
 import { loadGuest } from "../lib/guest";
 import { abvText, artId, DRUNK_LEVELS, drunkLevel, TASTES, type TasteKey } from "../lib/menu";
+import { room } from "../lib/room";
 import { useGuestMenu } from "../lib/useGuestMenu";
 
 export default function CocktailPage() {
@@ -13,7 +15,8 @@ export default function CocktailPage() {
   const navigate = useNavigate();
   const [guest] = useState(loadGuest);
   const { menu, failed } = useGuestMenu();
-  const [notice, setNotice] = useState(false);
+  const { open } = room.use();
+  const [ordering, setOrdering] = useState(false);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -105,14 +108,13 @@ export default function CocktailPage() {
           )}
         </dl>
 
-        {/* TODO: 3단계에서 실제 주문으로 연결 */}
-        <button disabled={!item.available} onClick={() => setNotice(true)} className="mt-6 h-14 w-full rounded-full bg-order font-title text-xl text-white disabled:cursor-not-allowed disabled:bg-cocoa">
-          {item.available ? "이걸로 주문하기" : "오늘은 품절이에요"}
+        <button disabled={!item.available || !open} onClick={() => setOrdering(true)} className="mt-6 h-14 w-full rounded-full bg-order font-title text-xl text-white disabled:cursor-not-allowed disabled:bg-cocoa">
+          {!item.available ? "오늘은 품절이에요" : open === false ? "지금은 주문을 받지 않아요" : "이걸로 주문하기"}
         </button>
-        <p role="status" className="mt-2 min-h-6 text-center">{notice && "주문 기능은 아직 준비 중이에요."}</p>
           </div>
         </div>
       </main>
+      {ordering && <OrderSheet item={item} onClose={() => setOrdering(false)} />}
     </div>
   );
 }

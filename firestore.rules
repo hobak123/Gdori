@@ -6,12 +6,67 @@ service cloud.firestore {
     function isHost() {
       return request.auth != null && request.auth.uid == 'HOST_UID';
     }
+    // 호스트가 입장을 승인한 기기
+    function entered() {
+      return isHost() || (request.auth != null
+        && get(/databases/$(database)/documents/guests/$(request.auth.uid)).data.status == 'approved');
+    }
+    function shop() {
+      return get(/databases/$(database)/documents/shop/state).data;
+    }
+    function menuItem(id) {
+      return get(/databases/$(database)/documents/publicMenu/$(id)).data;
+    }
+    // 물이거나, 메뉴판에 있고 품절이 아닌 메뉴
+    function canOrder(order) {
+      return (order.menuId == 'water' && order.menuName == '물')
+        || (menuItem(order.menuId).available == true && menuItem(order.menuId).nameKo == order.menuName);
+    }
+
     match /host/{id} {
       allow read, write: if isHost();
     }
     match /publicMenu/{id} {
-      allow read: if true;
+      allow read: if entered();
       allow write: if isHost();
+    }
+    match /shop/{id} {
+      allow read: if entered();
+      allow write: if isHost();
+    }
+    match /guests/{uid} {
+      allow read, write: if isHost();
+      allow get: if request.auth != null && request.auth.uid == uid;
+      // 기기마다 한 번만 요청할 수 있고, 스스로 승인할 수 없다
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'status', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 10
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.createdAt == request.time;
+    }
+    match /orders/{id} {
+      allow read: if isHost() || (entered() && resource.data.uid == request.auth.uid);
+      allow create: if entered()
+        && request.resource.data.keys().hasOnly(['uid', 'session', 'nickname', 'menuId', 'menuName', 'quantity', 'note', 'status', 'createdAt', 'updatedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && shop().open == true && request.resource.data.session == shop().session
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 1 && request.resource.data.nickname.size() <= 10
+        && request.resource.data.quantity is int
+        && request.resource.data.quantity >= 1 && request.resource.data.quantity <= 5
+        && request.resource.data.note is string && request.resource.data.note.size() <= 50
+        && request.resource.data.status == 'received'
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time
+        && canOrder(request.resource.data);
+      // 손님은 만들기 전의 자기 주문을 취소만 할 수 있다
+      allow update: if isHost() || (entered()
+        && resource.data.uid == request.auth.uid
+        && resource.data.status == 'received'
+        && request.resource.data.status == 'canceled'
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']));
+      allow delete: if isHost();
     }
   }
 }

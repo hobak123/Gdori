@@ -1,10 +1,12 @@
 // 손님이 보는 메뉴판 화면 (칵테일·위스키 선택, 맛·도수 필터와 옆으로 넘기는 메뉴)
 import { useState } from "react";
-import { Navigate, useSearchParams } from "react-router";
+import { Link, Navigate, useSearchParams } from "react-router";
 import BarTitle from "../components/BarTitle";
 import MenuPages from "../components/MenuPages";
 import { loadGuest } from "../lib/guest";
 import { filterMenu, STRENGTHS, TASTES } from "../lib/menu";
+import { isActive } from "../lib/orders";
+import { room } from "../lib/room";
 import { useGuestMenu } from "../lib/useGuestMenu";
 
 function FilterRow({ title, options, selected, onSelect }: {
@@ -33,6 +35,7 @@ function FilterRow({ title, options, selected, onSelect }: {
 export default function MenuPage() {
   const [guest] = useState(loadGuest);
   const { menu, failed } = useGuestMenu();
+  const { orders } = room.use();
   const [params, setParams] = useSearchParams();
   if (!guest) return <Navigate to="/" replace />;
 
@@ -42,6 +45,9 @@ export default function MenuPage() {
   const whisky = guest.adult && params.get("kind") === "whisky";
   const available = guest.adult ? cocktails : filterMenu(cocktails, null, "none");
   const items = whisky ? whiskies : filterMenu(available, taste, strength);
+
+  const going = orders.filter(isActive).length;
+  const ready = orders.filter((o) => o.status === "ready").length;
 
   function update(changes: Record<string, string | null>) {
     const next = new URLSearchParams(params);
@@ -56,7 +62,12 @@ export default function MenuPage() {
     <main className="menu-screen mx-auto flex max-w-7xl flex-col">
       <header className="shrink-0 px-4">
         <BarTitle />
-        <p className="text-center text-cocoa">{guest.nickname}님, 오늘은 뭐로 드릴까요?</p>
+        <p className="text-center text-cocoa">
+          {guest.nickname}님, 오늘은 뭐로 드릴까요?{" "}
+          <Link to="/my" className={`inline-flex min-h-11 items-center px-2 font-bold underline underline-offset-4 ${ready ? "text-order" : "text-ink"}`}>
+            {ready ? `완성된 주문 ${ready}` : `주문 현황${going ? ` ${going}` : ""}`}
+          </Link>
+        </p>
         {guest.adult ? (
           <div className="flex flex-wrap justify-center gap-x-10">
             <FilterRow title="메뉴" options={[[null, "칵테일"], ["whisky", "위스키"]]} selected={whisky ? "whisky" : null} onSelect={(v) => setParams(v ? { kind: v } : {}, { replace: true })} />

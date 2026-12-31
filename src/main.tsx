@@ -3,14 +3,18 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import "./index.css";
+import GuestGate from "./components/GuestGate";
 import HostGate from "./components/HostGate";
 import Snow from "./components/Snow";
+import { cloud } from "./lib/firebase";
 import { startFizz } from "./lib/fizz";
 import CocktailPage from "./pages/CocktailPage";
 import EntrancePage from "./pages/EntrancePage";
 import HostMenuPage from "./pages/HostMenuPage";
+import HostOrdersPage from "./pages/HostOrdersPage";
 import IngredientsPage from "./pages/IngredientsPage";
 import MenuPage from "./pages/MenuPage";
+import MyOrdersPage from "./pages/MyOrdersPage";
 import RecommendPage from "./pages/RecommendPage";
 
 startFizz();
@@ -21,11 +25,13 @@ createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<EntrancePage />} />
-        <Route path="/menu" element={<MenuPage />} />
-        <Route path="/menu/:id" element={<CocktailPage />} />
-        {/* TODO: 3단계에서 /host를 주문 화면으로 바꾸기 */}
-        <Route path="/host" element={<Navigate to="/host/ingredients" replace />} />
+        <Route element={<GuestGate />}>
+          <Route path="/menu" element={<MenuPage />} />
+          <Route path="/menu/:id" element={<CocktailPage />} />
+          <Route path="/my" element={<MyOrdersPage />} />
+        </Route>
         <Route element={<HostGate />}>
+          <Route path="/host" element={cloud ? <HostOrdersPage /> : <Navigate to="/host/ingredients" replace />} />
           <Route path="/host/ingredients" element={<IngredientsPage />} />
           <Route path="/host/recommend" element={<RecommendPage />} />
           <Route path="/host/menu" element={<HostMenuPage />} />
