@@ -3,17 +3,17 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { MAX_QUANTITY } from "../lib/orders";
 import { newOrderId, room, sendOrder } from "../lib/room";
+import NameField from "./NameField";
 
 const round = "grid size-12 place-items-center rounded-full border border-cocoa text-2xl disabled:opacity-30";
 
 export default function OrderSheet({ item, onClose }: { item: { id: string; nameKo: string }; onClose: () => void }) {
-  const { open, orders } = room.use();
+  const { open } = room.use();
   const [id] = useState(newOrderId); // 창을 열 때 정해 두어 여러 번 눌러도 한 건만 생긴다
   const [nickname, setNickname] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [note, setNote] = useState("");
   const [state, setState] = useState<"edit" | "sending" | "slow" | "sent" | "failed">("edit");
-  const names = [...new Set(orders.map((o) => o.nickname))].slice(-6);
 
   useEffect(() => {
     const close = (event: KeyboardEvent) => event.key === "Escape" && onClose();
@@ -49,17 +49,7 @@ export default function OrderSheet({ item, onClose }: { item: { id: string; name
           </div>
         ) : (
           <form onSubmit={submit} className="mt-4 space-y-4">
-            <div>
-              <label htmlFor="order-name" className="font-bold">누가 마시나요?</label>
-              <input id="order-name" autoFocus value={nickname} onChange={(e) => setNickname(e.target.value)} maxLength={10} required autoComplete="off" placeholder="별명" className="mt-1 h-12 w-full rounded-xl border border-cocoa bg-white px-4 placeholder:text-cocoa" />
-              {names.length > 0 && (
-                <div role="group" aria-label="주문했던 별명" className="mt-2 flex flex-wrap gap-2">
-                  {names.map((name) => (
-                    <button key={name} type="button" aria-pressed={nickname === name} onClick={() => setNickname(name)} className="min-h-11 rounded-full border border-cocoa px-4 aria-pressed:bg-ink aria-pressed:text-white">{name}</button>
-                  ))}
-                </div>
-              )}
-            </div>
+            <NameField label="누가 마시나요?" value={nickname} onChange={setNickname} />
             <div role="group" aria-label="잔 수" className="flex items-center justify-between">
               <span className="font-bold">몇 잔 드릴까요?</span>
               <span className="flex items-center gap-3">

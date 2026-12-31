@@ -12,8 +12,9 @@ function connect() {
     authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
     projectId: env.VITE_FIREBASE_PROJECT_ID,
     appId: env.VITE_FIREBASE_APP_ID,
+    messagingSenderId: env.VITE_FIREBASE_APP_ID?.split(":")[1], // 앱 번호의 두 번째 토막이 알림 발신 번호다
   });
-  return { auth: getAuth(app), db: initializeFirestore(app, { ignoreUndefinedProperties: true }) };
+  return { app, auth: getAuth(app), db: initializeFirestore(app, { ignoreUndefinedProperties: true }) };
 }
 
 export const cloud = connect();

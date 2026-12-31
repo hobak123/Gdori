@@ -1,6 +1,7 @@
 // 호스트가 영업을 열고 닫고, 입장을 승인하고, 주문을 레시피와 함께 보며 처리하는 화면
 import { useEffect, useState } from "react";
 import HostLayout from "../components/HostLayout";
+import PushSwitch from "../components/PushSwitch";
 import { soundOn, useKeepAwake } from "../lib/alarm";
 import { fullMenu, type GuestItem } from "../lib/guestMenu";
 import { ago, GARNISHES, GLASSES, isActive, METHODS, NEXT, pours, STATUS_TEXT, WATER, type Order } from "../lib/orders";
@@ -105,6 +106,7 @@ export default function HostOrdersPage() {
         {open !== null && <button onClick={() => (!open || confirm("영업을 끝내고 새 주문을 막을까요?")) && save(setOpen(!open))} className={open ? plain : red}>{open ? "영업 종료" : "영업 시작"}</button>}
       </div>
       <p className="mt-2">{sound ? "알림음이 켜져 있어요. 이 화면을 켜 두세요." : <button className="min-h-11 font-bold text-order underline underline-offset-4">알림음 켜기</button>}</p>
+      <PushSwitch />
 
       {waiting.length > 0 && (
         <section className="mt-6">

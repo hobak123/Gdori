@@ -45,6 +45,23 @@ service cloud.firestore {
         && request.resource.data.status == 'waiting'
         && request.resource.data.createdAt == request.time;
     }
+    // 손님 추천. 주인장과 김도리는 호스트만 메뉴판 편집에서 쓴다
+    match /guestPicks/{id} {
+      allow read: if entered();
+      allow create: if entered()
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'menuId', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 10
+        && !(request.resource.data.name.trim() in ['', '주인장', '김도리'])
+        && request.resource.data.createdAt == request.time
+        && exists(/databases/$(database)/documents/publicMenu/$(request.resource.data.menuId));
+      allow delete: if isHost() || (entered() && resource.data.uid == request.auth.uid);
+    }
+    // 꺼진 화면 알림을 받을 호스트 기기. 알림을 보내는 버셀 함수는 규칙을 거치지 않는다
+    match /hostDevices/{id} {
+      allow read, write: if isHost();
+    }
     match /orders/{id} {
       allow read: if isHost() || (entered() && resource.data.uid == request.auth.uid);
       allow create: if entered()

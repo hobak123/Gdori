@@ -3,6 +3,7 @@ import { onAuthStateChanged, signInAnonymously } from "firebase/auth";
 import { doc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
 import { cloud } from "./firebase";
 import { liveStore } from "./liveStore";
+import { askNotify } from "./push";
 
 export type EntryStatus = "waiting" | "approved" | "denied";
 export type Entry = {
@@ -39,4 +40,5 @@ export async function requestEntry(name: string) {
   if (!cloud || entry.get().status === "approved") return;
   const user = cloud.auth.currentUser ?? (await signInAnonymously(cloud.auth)).user;
   await setDoc(doc(cloud.db, "guests", user.uid), { name, status: "waiting", createdAt: serverTimestamp() });
+  askNotify("guest", user.uid);
 }

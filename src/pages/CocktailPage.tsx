@@ -4,8 +4,11 @@ import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import CocktailArt from "../components/CocktailArt";
 import OrderSheet from "../components/OrderSheet";
 import PickBadge from "../components/PickBadge";
+import PickSheet from "../components/PickSheet";
+import { cloud } from "../lib/firebase";
 import { loadGuest } from "../lib/guest";
 import { abvText, artId, DRUNK_LEVELS, drunkLevel, TASTES, type TasteKey } from "../lib/menu";
+import { picksFor } from "../lib/picks";
 import { room } from "../lib/room";
 import { useGuestMenu } from "../lib/useGuestMenu";
 
@@ -15,8 +18,8 @@ export default function CocktailPage() {
   const navigate = useNavigate();
   const [guest] = useState(loadGuest);
   const { menu, failed } = useGuestMenu();
-  const { open } = room.use();
-  const [ordering, setOrdering] = useState(false);
+  const { open, picks: guestPicks } = room.use();
+  const [sheet, setSheet] = useState<"order" | "pick" | null>(null);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -29,6 +32,7 @@ export default function CocktailPage() {
   if (!item || (!guest.adult && item.abv !== 0)) return <Navigate to="/menu" replace />;
 
   const level = drunkLevel(item.abv);
+  const picks = picksFor(item, guestPicks);
 
   return (
     <div className="detail-screen relative mx-auto max-w-5xl px-4">
@@ -42,7 +46,7 @@ export default function CocktailPage() {
         <div className="flex flex-wrap gap-x-8 gap-y-5 pt-5">
           <CocktailArt id={artId(item)} name={item.nameKo} className="max-h-[34rem] w-0 min-w-0 flex-[1_1_18rem] self-center" />
           <div className="min-w-0 flex-[1_1_18rem]">
-        {item.picks && <p className="mb-2 text-center"><PickBadge names={item.picks} /></p>}
+        {picks.length > 0 && <p className="mb-2 text-center"><PickBadge picks={picks} /></p>}
         <p className="text-center font-title text-xl text-balance">“{item.bartenderNote}”</p>
 
         <dl className="mt-4 divide-y divide-ink/40 border-y border-ink/40 [&>div]:py-3 [&_dt]:font-title [&_dt]:text-xl [&_dd]:mt-1">
@@ -108,13 +112,15 @@ export default function CocktailPage() {
           )}
         </dl>
 
-        <button disabled={!item.available || !open} onClick={() => setOrdering(true)} className="mt-6 h-14 w-full rounded-full bg-order font-title text-xl text-white disabled:cursor-not-allowed disabled:bg-cocoa">
+        <button disabled={!item.available || !open} onClick={() => setSheet("order")} className="mt-6 h-14 w-full rounded-full bg-order font-title text-xl text-white disabled:cursor-not-allowed disabled:bg-cocoa">
           {!item.available ? "오늘은 품절이에요" : open === false ? "지금은 주문을 받지 않아요" : "이걸로 주문하기"}
         </button>
+        {cloud && <button onClick={() => setSheet("pick")} className="mt-3 min-h-12 w-full rounded-full border border-cocoa text-lg">♡ 나도 추천</button>}
           </div>
         </div>
       </main>
-      {ordering && <OrderSheet item={item} onClose={() => setOrdering(false)} />}
+      {sheet === "order" && <OrderSheet item={item} onClose={() => setSheet(null)} />}
+      {sheet === "pick" && <PickSheet item={item} onClose={() => setSheet(null)} />}
     </div>
   );
 }

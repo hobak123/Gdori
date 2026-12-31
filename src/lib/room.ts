@@ -5,6 +5,8 @@ import { entry, type EntryStatus } from "./entry";
 import { cloud } from "./firebase";
 import { liveStore } from "./liveStore";
 import { nextSession, type Order, type OrderStatus } from "./orders";
+import type { GuestPick } from "./picks";
+import { askNotify } from "./push";
 
 export type Visitor = { id: string; name: string; status: EntryStatus; createdAt: number };
 export type Room = {
@@ -12,10 +14,11 @@ export type Room = {
   session: string | null;
   orders: Order[]; // 오래된 것부터
   visitors: Visitor[]; // 호스트만 읽을 수 있다
+  picks: GuestPick[]; // 손님 추천. 먼저 한 것부터
   failed: boolean;
 };
 
-const EMPTY: Room = { open: null, session: null, orders: [], visitors: [], failed: false };
+const EMPTY: Room = { open: null, session: null, orders: [], visitors: [], picks: [], failed: false };
 
 // 방금 보낸 것은 서버 시각이 아직 없으므로 이 기기의 시각으로 먼저 보여 준다
 function read<T extends { createdAt: number }>(snap: QuerySnapshot<DocumentData>): T[] {
@@ -63,6 +66,7 @@ export const room = liveStore<Room>(EMPTY, (set) => {
         fail,
       );
     }, fail);
+    const stopPicks = onSnapshot(collection(db, "guestPicks"), (list) => patch({ picks: read<GuestPick>(list) }), fail);
     const alarm = announce("waiting");
     const stopVisitors = host
       ? onSnapshot(collection(db, "guests"), (list) => {
@@ -73,6 +77,7 @@ export const room = liveStore<Room>(EMPTY, (set) => {
     return () => {
       stopShop();
       stopOrders();
+      stopPicks();
       stopVisitors();
     };
   }
@@ -98,8 +103,8 @@ const db = () => cloud!.db;
 export const newOrderId = () => doc(collection(db(), "orders")).id;
 
 // 같은 id로는 한 건만 생긴다. 인터넷이 끊겨 있으면 이어질 때 자동으로 보내진다
-export function sendOrder(id: string, order: Pick<Order, "nickname" | "menuId" | "menuName" | "quantity" | "note">) {
-  return setDoc(doc(db(), "orders", id), {
+export async function sendOrder(id: string, order: Pick<Order, "nickname" | "menuId" | "menuName" | "quantity" | "note">) {
+  await setDoc(doc(db(), "orders", id), {
     ...order,
     uid: entry.get().uid,
     session: room.get().session,
@@ -107,6 +112,7 @@ export function sendOrder(id: string, order: Pick<Order, "nickname" | "menuId" |
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
+  askNotify("order", id);
 }
 
 export const cancelMine = (id: string) => updateDoc(doc(db(), "orders", id), { status: "canceled", updatedAt: serverTimestamp() });
@@ -122,6 +128,10 @@ export const setOpen = (open: boolean) => {
   const { session } = room.get();
   return setDoc(doc(db(), "shop", "state"), { open, session: open ? nextSession(session, Date.now()) : session });
 };
+
+export const addPick = (name: string, menuId: string) =>
+  setDoc(doc(collection(db(), "guestPicks")), { uid: entry.get().uid, name, menuId, createdAt: serverTimestamp() });
+export const removePick = (id: string) => deleteDoc(doc(db(), "guestPicks", id));
 
 export const answerVisitor = (id: string, status: "approved" | "denied") => updateDoc(doc(db(), "guests", id), { status });
 // 지우면 그 기기는 다시 입장을 요청해야 한다

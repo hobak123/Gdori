@@ -1,3 +1,3 @@
 {
-  "rewrites": [{ "source": "/((?!.*\\.png$).*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/((?!api/|.*\\.png$).*)", "destination": "/index.html" }]
 }
