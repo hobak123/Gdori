@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import CocktailArt from "../components/CocktailArt";
 import HostLayout from "../components/HostLayout";
 import ShowSwitch from "../components/ShowSwitch";
-import { fullMenu, moveTo, PICKERS, setEdit, setPick, setShown, shownIds, type GuestItem } from "../lib/guestMenu";
+import { fullMenu, moveTo, PICK_COLORS, PICKERS, setEdit, setPick, setShown, shownIds, type GuestItem } from "../lib/guestMenu";
 import { cloud } from "../lib/firebase";
 import { getIngredient } from "../lib/ingredients";
 import { addItems, restock } from "../lib/inventory";
@@ -114,7 +114,7 @@ export default function HostMenuPage() {
               {PICKERS.map((name) => {
                 const on = !!item.picks?.includes(name);
                 return (
-                  <button key={name} aria-pressed={on} onClick={() => update((b) => setPick(b, item.id, name, !on))} className="min-h-11 rounded-full border border-cocoa px-4 aria-pressed:border-order aria-pressed:bg-order aria-pressed:text-white">
+                  <button key={name} aria-pressed={on} onClick={() => update((b) => setPick(b, item.id, name, !on))} style={on ? { background: PICK_COLORS[name], borderColor: PICK_COLORS[name] } : undefined} className="min-h-11 rounded-full border border-cocoa px-4 aria-pressed:text-white">
                     {on ? "♥" : "♡"} {name} 추천
                   </button>
                 );

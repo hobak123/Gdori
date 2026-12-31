@@ -8,6 +8,7 @@ import type { MenuEdit, Whisky } from "./types";
 
 // 메뉴를 추천할 수 있는 사람. 여기 적은 순서대로 보인다
 export const PICKERS = ["주인장", "김도리"];
+export const PICK_COLORS: Record<string, string> = { 주인장: "#b24a35", 김도리: "#1f6b4a" };
 
 type Available = { available: boolean; picks?: string[] };
 export type GuestCocktail = Row & Available;
