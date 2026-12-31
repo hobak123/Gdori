@@ -5,6 +5,7 @@
 - 룰렛을 랜덤박스로 바꿨다(사용자 요청). 간판 왼쪽의 상자 그림(`public/box.webp`)을 누르면 술 카드가 옆으로 지나가다 하나가 뽑힌다(`components/RandomBox.tsx`, `lib/draw.ts`). 룰렛 코드는 지웠다. 아래 항목의 룰렛 설명은 지난 내용이다.
 - 상자 그림은 `node tools/render/render.mjs box --samples=200`으로 다시 만든다(`tools/render/box.js`).
 - 메뉴판의 메뉴·맛·도수를 왼쪽으로 붙이고 오른쪽에 "명예의 전당"(`/fame`)을 두었다. 1~3등 시상대(`components/Podium.tsx`)와 손님별·모임별 기록(`components/Records.tsx`)이 나오며, 호스트의 기록 화면도 같은 것을 쓴다.
+- 사용자 요청으로 상자를 4분의 3 크기로 줄이고, 필터 줄을 12px 내리고, 명예의 전당 버튼을 트로피 그림(`public/trophy.webp`, `tools/render/trophy.js`)으로 바꿨다.
 - 확인: 테스트 55개와 빌드 통과. 가짜 Firebase로 크롬 1194, 834, 390px에서 뽑기, 시상대, 주문 흐름을 눌러 봤다. 실제 아이패드와 새 규칙은 확인하지 못했다.
 
 ### 설계 결정사항과 이유

@@ -8,6 +8,7 @@ import { makePaper } from "./paper.js";
 import { addInk, brush, noiseField, paint } from "./painter.js";
 import { buildBox } from "./box.js";
 import { buildDrift, buildTitle } from "./title.js";
+import { buildTrophy } from "./trophy.js";
 
 const W = 720, H = 864;
 const BACKDROP = 0.69; // 잔 뒤 배경의 밝기(선형값). 1보다 낮아야 흰 반사광이 구분된다
@@ -171,6 +172,7 @@ window.renderBulb = async (samples) => {
 window.renderTitle = async (samples) => renderWinter(await buildTitle(), [-9, 9, 5, -1.4], 1200, samples);
 window.renderDrift = async (samples) => renderWinter(buildDrift(), [-12, 12, 2.3, 0], 2400, samples);
 window.renderBox = async (samples) => renderWinter(buildBox(), [-4.95, 4.95, 5.4, -4.2], 640, samples);
+window.renderTrophy = async (samples) => renderWinter(buildTrophy(), [-3, 3, 4.6, -1.9], 320, samples);
 
 async function renderWinter(scene, view, outWidth, samples) {
   const w = Math.round((view[1] - view[0]) * 100), h = Math.round((view[2] - view[3]) * 100);

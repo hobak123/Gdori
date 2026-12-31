@@ -67,8 +67,8 @@ export default function MenuPage() {
       <header className="shrink-0 px-4">
         <BarTitle
           left={
-            <button aria-label="랜덤박스" disabled={!canDraw.length} onClick={() => setDrawing(true)} className="block w-full disabled:opacity-40">
-              <img src="/box.webp" alt="" className="h-auto w-full" />
+            <button aria-label="랜덤박스" disabled={!canDraw.length} onClick={() => setDrawing(true)} className="block min-h-11 w-full disabled:opacity-40">
+              <img src="/box.webp" alt="" className="mx-auto mb-2 h-auto w-3/4 min-w-11" />
             </button>
           }
         />
@@ -78,15 +78,20 @@ export default function MenuPage() {
             {ready ? `완성된 주문 ${ready}` : `주문 현황${going ? ` ${going}` : ""}`}
           </Link>
         </p>
-        {cloud && <Link to="/fame" className="float-right inline-flex min-h-11 items-center rounded-full border border-cocoa px-4 font-bold">명예의 전당</Link>}
+        {cloud && (
+          <Link to="/fame" className="fame-link float-right text-center text-sm leading-tight font-bold">
+            <img src="/trophy.webp" alt="" className="mx-auto h-14 w-auto" />
+            명예의 전당
+          </Link>
+        )}
         {guest.adult ? (
-          <div>
+          <div className="pt-3">
             <FilterRow title="메뉴" options={[[null, "칵테일"], ["whisky", "위스키"]]} selected={whisky ? "whisky" : null} onSelect={(v) => setParams(v ? { kind: v } : {}, { replace: true })} />
             {!whisky && <FilterRow title="맛" options={[[null, "전체"], ...Object.entries(TASTES)]} selected={taste} onSelect={(v) => update({ taste: v, page: null })} />}
             {!whisky && <FilterRow title="도수" options={[[null, "전체"], ...Object.entries(STRENGTHS).map(([k, s]): [string, string] => [k, s.label])]} selected={strength} onSelect={(v) => update({ strength: v, page: null })} />}
           </div>
         ) : (
-          <p className="flex min-h-11 items-center">무알코올 메뉴만 보여 드려요.</p>
+          <p className="flex min-h-11 items-center pt-3">무알코올 메뉴만 보여 드려요.</p>
         )}
       </header>
 
