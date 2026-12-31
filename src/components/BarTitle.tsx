@@ -1,4 +1,4 @@
-// 뒤에서 은은한 빛이 나는 '지도리 Bar' 겨울 간판 (그림은 tools/render로 제작)과 그 옆의 조명 트리. 왼쪽과 오른쪽 빈자리에는 left와 right를 놓는다
+// 뒤에서 은은한 빛이 나는 '지도리 Bar' 겨울 간판 (그림은 tools/render로 제작)과 그 옆의 조명 트리. 왼쪽 빈자리에는 left, 트리 아래에는 right를 놓는다
 import type { ReactNode } from "react";
 import LightTree from "./LightTree";
 

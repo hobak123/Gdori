@@ -80,7 +80,8 @@ export default function MenuPage() {
           </Link>
         </p>
         {guest.adult ? (
-          <div className="pt-3">
+          // 폭을 줄여 도수를 둘째 줄로 내리고, 트리 아래에 트로피 자리를 비운다
+          <div className="max-w-3xl pt-3">
             <FilterRow title="메뉴" options={[[null, "칵테일"], ["whisky", "위스키"]]} selected={whisky ? "whisky" : null} onSelect={(v) => setParams(v ? { kind: v } : {}, { replace: true })} />
             {!whisky && <FilterRow title="맛" options={[[null, "전체"], ...Object.entries(TASTES)]} selected={taste} onSelect={(v) => update({ taste: v, page: null })} />}
             {!whisky && <FilterRow title="도수" options={[[null, "전체"], ...Object.entries(STRENGTHS).map(([k, s]): [string, string] => [k, s.label])]} selected={strength} onSelect={(v) => update({ strength: v, page: null })} />}
