@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { room } from "../lib/room";
 
-const LINKS = [["/host", "주문"], ["/host/ingredients", "내 재료"], ["/host/recommend", "추천표"], ["/host/menu", "메뉴판 편집"], ["/menu", "손님 메뉴판"]];
+const LINKS = [["/host", "주문"], ["/host/ingredients", "내 재료"], ["/host/recommend", "추천표"], ["/host/menu", "메뉴판 편집"], ["/host/history", "기록"], ["/menu", "손님 메뉴판"]];
 
 export default function HostLayout({ title, children }: { title: string; children: ReactNode }) {
   const { orders, visitors } = room.use();
