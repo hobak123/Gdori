@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import CocktailArt from "../components/CocktailArt";
+import PickBadge from "../components/PickBadge";
 import { loadGuest } from "../lib/guest";
 import { abvText, artId, DRUNK_LEVELS, drunkLevel, TASTES, type TasteKey } from "../lib/menu";
 import { useGuestMenu } from "../lib/useGuestMenu";
@@ -38,6 +39,7 @@ export default function CocktailPage() {
         <div className="flex flex-wrap gap-x-8 gap-y-5 pt-5">
           <CocktailArt id={artId(item)} name={item.nameKo} className="max-h-[34rem] w-0 min-w-0 flex-[1_1_18rem] self-center" />
           <div className="min-w-0 flex-[1_1_18rem]">
+        {item.picks && <p className="mb-2 text-center"><PickBadge names={item.picks} /></p>}
         <p className="text-center font-title text-xl text-balance">“{item.bartenderNote}”</p>
 
         <dl className="mt-4 divide-y divide-ink/40 border-y border-ink/40 [&>div]:py-3 [&_dt]:font-title [&_dt]:text-xl [&_dd]:mt-1">

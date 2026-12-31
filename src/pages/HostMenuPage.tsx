@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import CocktailArt from "../components/CocktailArt";
 import HostLayout from "../components/HostLayout";
 import ShowSwitch from "../components/ShowSwitch";
-import { fullMenu, moveTo, setEdit, setShown, shownIds, type GuestItem } from "../lib/guestMenu";
+import { fullMenu, moveTo, PICKERS, setEdit, setPick, setShown, shownIds, type GuestItem } from "../lib/guestMenu";
 import { cloud } from "../lib/firebase";
 import { getIngredient } from "../lib/ingredients";
 import { addItems, restock } from "../lib/inventory";
@@ -110,6 +110,16 @@ export default function HostMenuPage() {
             <button aria-label={`${item.nameKo} 문구 수정`} aria-expanded={editing === item.id} onClick={() => setEditing(editing === item.id ? null : item.id)} className="min-h-11 text-cocoa underline underline-offset-4">
               문구 수정
             </button>
+            <span role="group" aria-label={`${item.nameKo} 추천`} className="flex flex-wrap gap-2">
+              {PICKERS.map((name) => {
+                const on = !!item.picks?.includes(name);
+                return (
+                  <button key={name} aria-pressed={on} onClick={() => update((b) => setPick(b, item.id, name, !on))} className="min-h-11 rounded-full border border-cocoa px-4 aria-pressed:border-order aria-pressed:bg-order aria-pressed:text-white">
+                    {on ? "♥" : "♡"} {name} 추천
+                  </button>
+                );
+              })}
+            </span>
           </div>
         </div>
       </div>

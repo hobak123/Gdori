@@ -19,6 +19,7 @@ export type Bar = {
   shown?: string[]; // 메뉴판에 올린 메뉴. 한 번도 고르지 않았으면 비어 있다(undefined)
   order?: string[]; // 호스트가 바꾼 순서
   edits?: Record<string, MenuEdit>; // 호스트가 고친 문구. 원본 레시피는 그대로 둔다
+  picks?: Record<string, string[]>; // 메뉴마다 추천한 사람
 };
 
 export function addItems(bar: Bar, entries: { name: string; abv?: number }[]): Bar {

@@ -3,8 +3,8 @@ import { guestMenu, type GuestCocktail, type GuestWhisky } from "./guestMenu";
 import type { Bar } from "./inventory";
 
 // 재료 보유 상황과 만드는 법은 넣지 않는다
-export type PublicCocktail = Pick<GuestCocktail, "id" | "nameKo" | "ingredientNames" | "taste" | "description" | "abv" | "origin" | "bartenderNote" | "allergens" | "available">;
-export type PublicWhisky = Pick<GuestWhisky, "id" | "nameKo" | "kind" | "abv" | "pour" | "tags" | "description" | "bartenderNote" | "available">;
+export type PublicCocktail = Pick<GuestCocktail, "id" | "nameKo" | "ingredientNames" | "taste" | "description" | "abv" | "origin" | "bartenderNote" | "allergens" | "available" | "picks">;
+export type PublicWhisky = Pick<GuestWhisky, "id" | "nameKo" | "kind" | "abv" | "pour" | "tags" | "description" | "bartenderNote" | "available" | "picks">;
 export type PublicItem = PublicCocktail | PublicWhisky;
 export type PublicMenu = { cocktails: PublicCocktail[]; whiskies: PublicWhisky[] };
 export type PublicDoc = PublicItem & { order: number };
@@ -13,10 +13,10 @@ export type PublicDocs = Record<string, PublicDoc>;
 export function publicDocs(bar: Bar): PublicDocs {
   const { cocktails, whiskies } = guestMenu(bar);
   const docs: PublicDoc[] = [
-    ...cocktails.map(({ id, nameKo, ingredientNames, taste, description, abv, origin, bartenderNote, allergens, available }, order) =>
-      ({ id, nameKo, ingredientNames, taste, description, abv, origin, bartenderNote, allergens, available, order })),
-    ...whiskies.map(({ id, nameKo, kind, abv, pour, tags, description, bartenderNote, available }, order) =>
-      ({ id, nameKo, kind, abv, pour, tags, description, bartenderNote, available, order })),
+    ...cocktails.map(({ id, nameKo, ingredientNames, taste, description, abv, origin, bartenderNote, allergens, available, picks }, order) =>
+      ({ id, nameKo, ingredientNames, taste, description, abv, origin, bartenderNote, allergens, available, order, ...(picks && { picks }) })),
+    ...whiskies.map(({ id, nameKo, kind, abv, pour, tags, description, bartenderNote, available, picks }, order) =>
+      ({ id, nameKo, kind, abv, pour, tags, description, bartenderNote, available, order, ...(picks && { picks }) })),
   ];
   return Object.fromEntries(docs.map((d) => [d.id, d]));
 }

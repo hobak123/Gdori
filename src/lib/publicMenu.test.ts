@@ -1,6 +1,6 @@
 // 손님에게 공개하는 메뉴 문서 테스트
 import { expect, test } from "vitest";
-import { guestMenu, moveTo, pinShown, setShown } from "./guestMenu";
+import { guestMenu, moveTo, pinShown, setPick, setShown } from "./guestMenu";
 import { patchItem, startingBar } from "./inventory";
 import { changes, publicDocs, toMenu } from "./publicMenu";
 
@@ -25,6 +25,16 @@ test("바뀐 문서만 저장하고 숨긴 문서는 지운다", () => {
   const out = changes(before, publicDocs(patchItem(bar, "제임슨", { inStock: false })));
   expect(out.save.find((d) => d.id === "jameson")?.available).toBe(false);
   expect(changes(before, publicDocs(setShown(bar, ["godfather"], false))).remove).toEqual(["godfather"]);
+});
+
+test("추천을 켜고 끄면 그 메뉴의 공개 문서만 바뀐다. 위스키도 되고 여러 명도 된다", () => {
+  const before = publicDocs(bar);
+  const both = setPick(setPick(setPick(bar, "jameson", "김도리", true), "jameson", "주인장", true), "godfather", "주인장", true);
+  const docs = publicDocs(both);
+  expect(docs.jameson.picks).toEqual(["주인장", "김도리"]);
+  expect(changes(before, docs).save.map((d) => d.id).sort()).toEqual(["godfather", "jameson"]);
+  const off = setPick(setPick(setPick(both, "jameson", "김도리", false), "jameson", "주인장", false), "godfather", "주인장", false);
+  expect(changes(before, publicDocs(off)).save).toEqual([]);
 });
 
 test("항목 순서만 다른 문서는 바뀐 것으로 보지 않는다", () => {

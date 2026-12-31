@@ -6,7 +6,10 @@ import { whiskies as allWhiskies } from "./menu";
 import { recommend, type Row } from "./recommend";
 import type { MenuEdit, Whisky } from "./types";
 
-type Available = { available: boolean };
+// 메뉴를 추천할 수 있는 사람. 여기 적은 순서대로 보인다
+export const PICKERS = ["주인장", "김도리"];
+
+type Available = { available: boolean; picks?: string[] };
 export type GuestCocktail = Row & Available;
 export type GuestWhisky = Whisky & Available;
 export type GuestItem = GuestCocktail | GuestWhisky;
@@ -16,7 +19,7 @@ export function fullMenu(bar: Bar): { cocktails: GuestCocktail[]; whiskies: Gues
   const place = new Map(bar.order?.map((id, i) => [id, i]));
   const arrange = <T extends { id: string }>(items: T[]) =>
     items
-      .map((item) => ({ ...item, ...bar.edits?.[item.id] }))
+      .map((item) => ({ ...item, ...bar.edits?.[item.id], ...(bar.picks?.[item.id]?.length && { picks: bar.picks[item.id] }) }))
       .sort((a, b) => (place.get(a.id) ?? Infinity) - (place.get(b.id) ?? Infinity) || 0);
   return {
     cocktails: arrange(recommend(bar).map((row) => ({ ...row, available: canMake(row.verdict) }))),
@@ -54,6 +57,11 @@ export function moveTo(bar: Bar, ids: string[], id: string, target: string): Bar
 export function setEdit(bar: Bar, id: string, edit: MenuEdit | null): Bar {
   const { [id]: _, ...rest } = bar.edits ?? {};
   return { ...bar, edits: edit ? { ...rest, [id]: edit } : rest };
+}
+
+export function setPick(bar: Bar, id: string, name: string, on: boolean): Bar {
+  const now = bar.picks?.[id] ?? [];
+  return { ...bar, picks: { ...bar.picks, [id]: PICKERS.filter((p) => (p === name ? on : now.includes(p))) } };
 }
 
 // 재료를 처음 바꾸기 전에 '지금 올라간 메뉴'를 정해 둔다. 그래야 떨어진 메뉴가 사라지지 않고 품절로 보인다
