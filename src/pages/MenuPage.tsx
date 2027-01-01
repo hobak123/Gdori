@@ -2,9 +2,11 @@
 import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
 import BarTitle from "../components/BarTitle";
+import GameSheet from "../components/GameSheet";
+import GameSign from "../components/GameSign";
+import LadderGame from "../components/LadderGame";
 import MenuPages from "../components/MenuPages";
 import RandomBox from "../components/RandomBox";
-import { cloud } from "../lib/firebase";
 import { loadGuest } from "../lib/guest";
 import { filterMenu, STRENGTHS, TASTES } from "../lib/menu";
 import { isActive } from "../lib/orders";
@@ -38,7 +40,8 @@ export default function MenuPage() {
   const [guest] = useState(loadGuest);
   const { menu, failed } = useGuestMenu();
   const { orders } = room.use();
-  const [drawing, setDrawing] = useState(false);
+  const [game, setGame] = useState<"menu" | "box" | "ladder" | null>(null);
+  const [closeGame] = useState(() => () => setGame(null));
   const [params, setParams] = useSearchParams();
   if (!guest) return <Navigate to="/" replace />;
 
@@ -67,11 +70,10 @@ export default function MenuPage() {
       <header className="shrink-0 px-4">
         <BarTitle
           left={
-            <button aria-label="랜덤박스" disabled={!canDraw.length} onClick={() => setDrawing(true)} className="block min-h-11 w-full disabled:opacity-40">
-              <img src="/box.webp" alt="" className="mx-auto mb-2 h-auto w-3/4 min-w-11" />
+            <button aria-label="GAME" onClick={() => setGame("menu")} className="flex min-h-11 w-full items-center justify-center">
+              <GameSign className="w-full max-w-30" />
             </button>
           }
-          right={cloud && <Link to="/fame" aria-label="명예의 전당" className="fame-link"><img src="/trophy.webp" alt="" className="h-auto w-full" /></Link>}
         />
         <p className="text-center text-cocoa">
           {guest.nickname}님, 오늘은 뭐로 드릴까요?{" "}
@@ -80,8 +82,7 @@ export default function MenuPage() {
           </Link>
         </p>
         {guest.adult ? (
-          // 폭을 줄여 도수를 둘째 줄로 내리고, 트리 아래에 트로피 자리를 비운다
-          <div className="max-w-3xl pt-3">
+          <div className="pt-3">
             <FilterRow title="메뉴" options={[[null, "칵테일"], ["whisky", "위스키"]]} selected={whisky ? "whisky" : null} onSelect={(v) => setParams(v ? { kind: v } : {}, { replace: true })} />
             {!whisky && <FilterRow title="맛" options={[[null, "전체"], ...Object.entries(TASTES)]} selected={taste} onSelect={(v) => update({ taste: v, page: null })} />}
             {!whisky && <FilterRow title="도수" options={[[null, "전체"], ...Object.entries(STRENGTHS).map(([k, s]): [string, string] => [k, s.label])]} selected={strength} onSelect={(v) => update({ strength: v, page: null })} />}
@@ -103,7 +104,9 @@ export default function MenuPage() {
       ) : (
         <MenuPages key={`${whisky}-${taste}-${strength}`} items={items} page={(Number(params.get("page")) || 1) - 1} onPage={(p) => update({ page: p ? String(p + 1) : null })} />
       )}
-      {drawing && canDraw.length > 0 && <RandomBox items={canDraw} onClose={() => setDrawing(false)} />}
+      {game === "menu" && <GameSheet canDraw={canDraw.length > 0} onDraw={() => setGame("box")} onLadder={() => setGame("ladder")} onClose={closeGame} />}
+      {game === "box" && canDraw.length > 0 && <RandomBox items={canDraw} onClose={closeGame} />}
+      {game === "ladder" && <LadderGame onClose={closeGame} />}
     </main>
   );
 }
