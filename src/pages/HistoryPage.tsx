@@ -5,7 +5,7 @@ import Records from "../components/Records";
 export default function HistoryPage() {
   return (
     <HostLayout title="기록">
-      <Records />
+      <Records canDelete />
     </HostLayout>
   );
 }

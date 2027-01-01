@@ -1,5 +1,5 @@
 // 영업 상태, 주문, 입장 요청을 실시간으로 읽고 바꾸는 파일. 주문 현황에서 손님은 자기 기기의 주문만, 호스트는 전부 본다
-import { collection, deleteDoc, doc, getDocs, limit, onSnapshot, orderBy, query, runTransaction, serverTimestamp, setDoc, updateDoc, where, type DocumentData, type QuerySnapshot } from "firebase/firestore";
+import { collection, deleteDoc, doc, getDocs, limit, onSnapshot, orderBy, query, runTransaction, serverTimestamp, setDoc, updateDoc, where, writeBatch, type DocumentData, type QuerySnapshot } from "firebase/firestore";
 import { ring } from "./alarm";
 import { entry, type EntryStatus } from "./entry";
 import { cloud } from "./firebase";
@@ -118,6 +118,13 @@ export async function sendOrder(id: string, order: Pick<Order, "nickname" | "men
 // 지난 모임까지의 주문. 볼 때마다 읽는 양이 늘지 않게 최근 것만 읽는다
 export const HISTORY_LIMIT = 500;
 export const loadHistory = async () => read<Order>(await getDocs(query(collection(db(), "orders"), orderBy("createdAt", "desc"), limit(HISTORY_LIMIT))));
+
+// 호스트만 지울 수 있다. 전부 지워지거나 하나도 지워지지 않는다
+export function removeOrders(orders: Order[]) {
+  const batch = writeBatch(db());
+  for (const { id } of orders) batch.delete(doc(db(), "orders", id));
+  return batch.commit();
+}
 
 export const cancelMine = (id: string) => updateDoc(doc(db(), "orders", id), { status: "canceled", updatedAt: serverTimestamp() });
 
