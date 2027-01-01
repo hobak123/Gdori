@@ -56,6 +56,16 @@ function EditForm({ item, edited, onSave, onReset }: { item: GuestItem; edited: 
   );
 }
 
+// 들어가는 재료를 모두 적는다. 늘 있는 얼음, 물, 설탕은 뺀다. 대체재를 쓰는 중이면 무엇 대신인지도 적는다
+function Ingredients({ item }: { item: GuestItem }) {
+  if (!("verdict" in item)) return null;
+  const names = item.ingredients.map((i) => getIngredient(i.typeId)).filter((type) => !type.isStaple).map(({ id, nameKo }) => {
+    const swap = item.verdict.substituted.find((s) => s.from === id);
+    return swap ? `${getIngredient(swap.to).nameKo}(${nameKo} 대신)` : nameKo;
+  });
+  return <p className="text-sm text-cocoa"><span className="sr-only">재료: </span>{names.join(" · ")}</p>;
+}
+
 // 못 내는 메뉴에 무엇이 부족한지 보여 주고, 누르면 내 재료에 바로 넣는다
 function Missing({ item, onHave }: { item: GuestItem; onHave: (typeId: string | null) => void }) {
   if (item.available) return null;
@@ -128,6 +138,7 @@ export default function HostMenuPage() {
           <h3 className="text-lg font-bold">
             {item.nameKo} {list && !item.available && <span className="inline-block text-base text-order">오늘은 품절</span>}
           </h3>
+          <Ingredients item={item} />
           <Missing item={item} onHave={(typeId) => have(item, typeId)} />
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <ShowSwitch name={item.nameKo} on={!!list} onChange={(on) => update((b) => setShown(b, [item.id], on))} />
